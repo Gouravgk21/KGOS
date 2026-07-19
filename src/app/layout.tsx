@@ -1,19 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ClientShell from "@/components/layout/ClientShell";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "KGOS X INFINITY — Kumar Gourav Operating System",
@@ -49,10 +36,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const htmlClass = `${inter.variable} ${jetbrainsMono.variable} h-full antialiased`;
-
   return (
-    <html lang="en" className={htmlClass}>
+    <html lang="en" className="h-full antialiased">
       <body className="h-full font-sans overflow-hidden" style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
         <a href="#main-content" className="skip-nav">Skip to main content</a>
         <ClientShell>{children}</ClientShell>
