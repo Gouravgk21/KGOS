@@ -9,7 +9,7 @@ export default function SearchPalette() {
   const { searchOpen, setSearchOpen } = useAppStore();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  
+
   const results = useGlobalSearch(query) || [];
   const overlayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,9 +56,9 @@ export default function SearchPalette() {
   if (!searchOpen) return null;
 
   return (
-    <div 
-      className="search-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[15vh]" 
-      ref={overlayRef} 
+    <div
+      className="search-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[15vh]"
+      ref={overlayRef}
       onClick={(e) => e.target === overlayRef.current && setSearchOpen(false)}
     >
       <div className="search-palette w-full max-w-lg bg-zinc-900/90 border border-zinc-800 rounded-xl overflow-hidden flex flex-col shadow-2xl">

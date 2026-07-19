@@ -33,13 +33,54 @@ export interface Lead {
   phone?: string;
   email?: string;
   productInterest?: string;
-  status: 'Lead' | 'Contacted' | 'Qualified' | 'Sample Sent' | 'Trial' | 'Proposal' | 'Customer';
+  industryId?: string;
+  applicationId?: string;
+  industryName?: string;
+  applicationName?: string;
+  products?: LeadProductLine[];
+  sampleRequests?: SampleRequest[];
+  status: 'Lead' | 'Contacted' | 'Qualified' | 'Sample Sent' | 'Trial' | 'Proposal' | 'Customer' | 'Lost';
   stage?: string;
   notes?: string;
   nextFollowUp?: string;
+  productSentDate?: string;
   opportunityValue?: number;
+  probability?: number;
+  source?: string;
   industry?: string;
   createdAt: string;
+}
+
+export interface LeadProductLine {
+  id?: string;
+  leadId: number;
+  productId?: string;
+  formulationId?: string;
+  customSolutionName?: string;
+  quantity: number;
+  quantityUnit: string;
+  unitPrice: number;
+  currency: string;
+  notes?: string;
+  product?: Product;
+  formulation?: Formulation;
+}
+
+export interface IndustryOption {
+  id: string;
+  industryCode: string;
+  industryName: string;
+  description?: string;
+  isActive: boolean;
+}
+
+export interface ApplicationOption {
+  id: string;
+  industryId: string;
+  applicationCode: string;
+  applicationName: string;
+  description?: string;
+  isActive: boolean;
 }
 
 export interface HealthLog {
@@ -153,11 +194,27 @@ export interface Skill {
 }
 
 export interface Product {
-  id?: number;
-  name: string;
+  id?: string;
+  productCode: string;
+  productName: string;
+  commercialName?: string;
   category: string;
-  isActive: boolean;
+  productFamily?: string;
+  productType?: string;
+  description?: string;
+  appearance?: string;
+  color?: string;
+  odor?: string;
+  shelfLifeMonths?: number;
+  packaging?: string;
+  storageCondition?: string;
+  basePricePerKg?: number;
+  isActive?: boolean;
+  metadata?: Record<string, unknown>;
+  version?: string;
   createdAt: string;
+  updatedAt?: string;
+  name?: string; // compatibility alias
 }
 
 export interface Supplier {
@@ -223,58 +280,112 @@ export interface TimeAllocation {
 // ─── UPGRADED INTERFACES (v2) ──────────────────────────────────────────────
 
 export interface Formulation {
-  id?: number;
-  leadId?: number;
+  id?: string;
+  formulationCode: string;
+  productId?: string;
+  customerId?: number;
+  applicationId?: string;
   name: string;
+  commercialName?: string;
+  category?: string;
+  productFamily?: string;
+  productType?: string;
   description?: string;
-  targetApplication: string;
-  processingNotes?: string;
-  targetViscosity?: number;
-  targetGelStrength?: number;
+  brand?: string;
+  productStatus?: string;
+  appearance?: string;
+  color?: string;
+  odor?: string;
+  packaging?: string;
+  storageCondition?: string;
+  application?: string;
+  applicationCategory?: string;
+  industry?: string;
+  process?: string;
+  version: string;
+  customerType?: string;
+  customerCategory?: string;
+  processingMethod?: string;
+  processType?: string;
+  additionSequence?: string;
+  hydrationTemperature?: number;
+  processingTemperature?: number;
+  mixingSpeedRpm?: number;
+  hydrationTimeMin?: number;
+  pHMin?: number;
+  pHMax?: number;
+  dosageMin?: number;
+  dosageRecommended?: number;
+  dosageMax?: number;
+  dosageUnit?: string;
+  shelfLifeMonths?: number;
+  batchSize?: number;
+  batchUnit?: string;
+  yieldPercent?: number;
+  storage?: string;
+  remarks?: string;
   status: 'Draft' | 'Active' | 'Archived';
-  costPerKg: number;
-  ingredientsList: string; // legacy compat
-  results?: string; // legacy compat
-  version: string; // legacy compat
+  approvalStatus?: string;
+  metadata?: Record<string, unknown>;
+  isActive?: boolean;
+  isStandard?: boolean;
   createdAt: string;
   updatedAt: string;
+  // compatibility aliases used by the formulation lab
+  targetApplication?: string;
+  processingNotes?: string;
+  costPerKg?: number;
+  ingredientsList?: string;
+  results?: string;
 }
 
 export interface Ingredient {
-  id?: number;
+  id?: string;
+  ingredientCode: string;
   name: string;
-  chemicalName?: string;
-  description?: string;
-  category: string; // 'Hydrocolloid' | 'Emulsifier' | 'Starch' etc.
-  type: string;
-  costPerKg: number; // legacy compat
-  properties?: string; // legacy compat
-  suppliers?: string; // legacy compat
-  moistureMax?: number;
-  ashMax?: number;
-  acidInsolubleMatterMax?: number;
-  leadPpm?: number;
-  arsenicPpm?: number;
-  cadmiumPpm?: number;
-  mercuryPpm?: number;
-  meshSizeSpec?: string;
-  phSpecRange?: string;
-  viscositySpecRange?: string;
-  gelStrengthSpecRange?: string;
-  microTvcCfuGMax?: number;
-  microYeastMoldCfuGMax?: number;
-  microColiformsCfuGMax?: number;
-  microSalmonellaNeg?: boolean;
-  microEcoliNeg?: boolean;
-  regulatoryStatus?: string;
+  commonName?: string;
+  scientificName?: string;
+  tradeName?: string;
+  insNumber?: string;
+  casNumber?: string;
+  category?: string;
+  functionalClass?: string;
+  source?: string;
+  botanicalSource?: string;
+  animalSource?: string;
+  originType?: 'NATURAL' | 'SYNTHETIC' | 'NATURE_IDENTICAL' | 'MIXED';
+  specification?: string;
+  foodGrade?: boolean;
+  color?: string;
+  odor?: string;
+  fssaiStatus?: string;
+  allergen?: boolean;
+  storage?: string;
+  shelfLifeMonths?: number;
   createdAt: string;
+  updatedAt?: string;
+  metadata?: Record<string, unknown>;
+  isActive?: boolean;
+  type?: string; // compatibility aliases used by the current ingredient table
+  costPerKg?: number;
+  regulatoryStatus?: string;
 }
 
 export interface FormulationIngredient {
-  id?: number;
-  formulationId: number;
-  ingredientId: number;
+  id?: string;
+  formulationId: string;
+  ingredientId: string;
+  sequence?: number;
   percentage: number;
+  quantity?: number;
+  unit?: string;
+  functionId?: string;
+  processingStage?: string;
+  additionTemperature?: number;
+  mixingTimeMin?: number;
+  hydrationTimeMin?: number;
+  criticalControlPoint?: boolean;
+  remarks?: string;
 }
 
 export interface FormulationVersion {
@@ -304,7 +415,7 @@ export interface FormulationVersion {
 export interface SupplierIngredient {
   id?: number;
   supplierId: number;
-  ingredientId: number;
+  ingredientId: string;
   pricePerKg: number;
   leadTimeDays: number;
   purityGrade: string;
@@ -315,7 +426,7 @@ export interface SupplierIngredient {
 export interface BatchRecord {
   id?: number;
   batchId: string;
-  formulationId?: number;
+  formulationId?: string;
   productName: string;
   targetWeight: number;
   actualWeight?: number;
@@ -352,11 +463,14 @@ export interface BatchIngredientLot {
 export interface SampleRequest {
   id?: number;
   leadId?: number;
-  formulationId?: number;
+  formulationId?: string;
+  productId?: string;
+  product?: Product;
   clientName: string;
-  quantity: string;
+  quantity?: string | number;
+  quantityUnit?: string;
   dispatchDate?: string;
-  status: 'Planned' | 'In Progress' | 'Completed' | 'Failed';
+  status: 'Planned' | 'In Progress' | 'Completed' | 'Failed' | 'PRODUCT_SENT' | 'IN_TESTING' | 'PASSED' | 'FAILED';
   applicationCategory: string;
   foodMatrixPh?: number;
   calciumContentPpm?: number;
@@ -375,6 +489,8 @@ export interface SampleRequest {
   failureMode?: string;
   trialOutcome?: string;
   nextStepAction?: string;
+  testingStartedAt?: string;
+  resultRecordedAt?: string;
   createdAt: string;
 }
 
@@ -625,6 +741,9 @@ class KGOSDexie extends Dexie {
   habits!: Table<Habit>;
   skills!: Table<Skill>;
   products!: Table<Product>;
+  leadProducts!: Table<LeadProductLine>;
+  industries!: Table<IndustryOption>;
+  applications!: Table<ApplicationOption>;
   suppliers!: Table<Supplier>;
   transactions!: Table<Transaction>;
   contacts!: Table<Contact>;
@@ -729,6 +848,11 @@ class QueryBuilder {
     const results = await this.toArray();
     return results.length;
   }
+
+  async get(id: any) {
+    const results = await executePrismaQuery(this.tableName, [{ field: 'id', op: 'equals', value: id }], [], 1);
+    return results[0];
+  }
 }
 
 class TableMock {
@@ -806,7 +930,8 @@ const TABLE_NAMES = [
   'budgetCategories', 'relationshipContacts', 'automationRules',
   'phdApplications', 'advisorContacts', 'flashcards', 'sampleRequests',
   'formulationIngredients', 'formulationVersions', 'supplierIngredients',
-  'batchIngredientLots', 'dailyLogs'
+  'batchIngredientLots', 'dailyLogs', 'quotations', 'industries', 'applications',
+  'leadProducts'
 ];
 
 export const db = new Proxy({

@@ -66,11 +66,11 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#2E3A47] pb-20">
-      
+
       {/* ─── Editorial Header ─── */}
       <section className="bg-[#1B2B3B] text-[#F9F8F5] py-24 px-6 md:px-12 relative overflow-hidden border-b border-[#F9F8F5]/10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,107,110,0.15),transparent_70%)] pointer-events-none" />
-        
+
         <div className="max-w-4xl mx-auto relative z-10 flex flex-col gap-6 text-center">
           <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#C4892A] font-bold">BIOGRAPHY // SYSTEM REPLICA</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif tracking-widest uppercase leading-tight">
@@ -90,7 +90,7 @@ export default function AboutPage() {
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold">01 / NARRATIVE ARCHITECTURE</span>
             <h2 className="text-2xl font-serif text-[#1B2B3B] font-bold uppercase mt-1">Gels, Synergy, and Digital Replicas</h2>
           </div>
-          
+
           <div className="font-serif text-[#2E3A47] text-lg leading-relaxed flex flex-col gap-6">
             <p className="first-letter:text-5xl first-letter:font-serif first-letter:text-[#C4892A] first-letter:float-left first-letter:mr-3 first-letter:font-bold first-letter:leading-none">
               To build a system is to understand how its interactions determine the macro state. In the study of macromolecular physics, a single polysaccharide chain is chaotic; yet, when Kappa Carrageenan forms a helical complex with milk proteins, it stabilizes suspension across millions of liters of beverage. This emergence of order from localized rules is the foundation of both food science and digital operating systems.
@@ -107,22 +107,22 @@ export default function AboutPage() {
 
       {/* ─── Interactive Timeline Section ─── */}
       <section className="py-16 px-6 md:px-12 max-w-5xl mx-auto border-t border-[#1B2B3B]/10">
-        
+
         {/* Timeline Control Bar */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-12">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold block">02 / INTERACTIVE TIMELINE</span>
             <h2 className="text-2xl font-serif text-[#1B2B3B] font-bold uppercase mt-1">Research & Career Ledger</h2>
           </div>
-          
+
           <div className="flex gap-2 bg-[#1B2B3B]/5 p-1 rounded-lg border border-[#1B2B3B]/10">
             {(['ALL', 'RESEARCH', 'BUSINESS'] as const).map(t => (
               <button
                 key={t}
                 onClick={() => setFilter(t)}
                 className={`px-4 py-1.5 rounded text-[10px] font-mono uppercase tracking-widest transition-all cursor-pointer ${
-                  filter === t 
-                    ? 'bg-[#1B2B3B] text-[#F9F8F5] shadow-sm' 
+                  filter === t
+                    ? 'bg-[#1B2B3B] text-[#F9F8F5] shadow-sm'
                     : 'text-[#2E3A47]/60 hover:text-[#2E3A47]'
                 }`}
               >
@@ -134,10 +134,10 @@ export default function AboutPage() {
 
         {/* Timeline Line */}
         <div className="relative border-l border-[#1B2B3B]/15 ml-4 md:ml-32 flex flex-col gap-12 pl-6 md:pl-10">
-          
+
           {filteredEvents.map((evt, idx) => (
             <div key={idx} className="relative group">
-              
+
               {/* Year marker left offset on desktop */}
               <div className="hidden md:block absolute -left-[140px] top-1.5 w-24 text-right">
                 <span className="font-mono text-sm font-bold text-[#C4892A] tracking-wider">{evt.year}</span>

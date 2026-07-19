@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type BudgetCategory } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
+import {
   IndianRupee, Plus, Target, Trash2, Edit2, TrendingUp, TrendingDown,
   Sparkles, CheckCircle2, ChevronRight, BarChart2, DollarSign, Wallet
 } from 'lucide-react';
@@ -20,7 +20,7 @@ export default function BudgetPlannerPage() {
   const transactions = useLiveQuery(() => db.transactions.toArray()) || [];
 
   const [activeMonth, setActiveMonth] = useState('2026-06');
-  
+
   // Add budget category form states
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newCatName, setNewCatName] = useState('CapEx Lab');
@@ -113,18 +113,18 @@ export default function BudgetPlannerPage() {
   }));
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100 font-sans">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100 font-sans">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-[#00B4D8] text-xs font-mono mb-1">
+          <div className="flex items-center gap-2 text-[#66d9bd] text-xs font-mono mb-1">
             <a href="/wealth" className="hover:underline">Wealth OS</a>
             <span>/</span>
             <span>Budget Planner</span>
           </div>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <Wallet className="w-8 h-8 text-[#00B4D8]" />
+            <Wallet className="w-8 h-8 text-[#66d9bd]" />
             BUDGET & VARIANCE
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -138,7 +138,7 @@ export default function BudgetPlannerPage() {
             type="month"
             value={activeMonth}
             onChange={e => setActiveMonth(e.target.value)}
-            className="py-1.5 px-3 bg-[#0F172A] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700 font-mono"
+            className="py-1.5 px-3 bg-[#202020] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700 font-mono"
           />
 
           <button
@@ -152,8 +152,8 @@ export default function BudgetPlannerPage() {
 
       {/* KPI Cards Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-[#0F172A] border border-slate-850 p-4 rounded-xl flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-[#006D77]/20 text-[#00B4D8]">
+        <div className="bg-[#202020] border border-slate-850 p-4 rounded-xl flex items-center gap-4">
+          <div className="p-3 rounded-lg bg-[#10a37f]/20 text-[#66d9bd]">
             <Target className="w-6 h-6" />
           </div>
           <div>
@@ -162,7 +162,7 @@ export default function BudgetPlannerPage() {
           </div>
         </div>
 
-        <div className="bg-[#0F172A] border border-slate-850 p-4 rounded-xl flex items-center gap-4">
+        <div className="bg-[#202020] border border-slate-850 p-4 rounded-xl flex items-center gap-4">
           <div className="p-3 rounded-lg bg-blue-500/20 text-blue-400">
             <TrendingDown className="w-6 h-6" />
           </div>
@@ -172,7 +172,7 @@ export default function BudgetPlannerPage() {
           </div>
         </div>
 
-        <div className="bg-[#0F172A] border border-slate-850 p-4 rounded-xl flex items-center gap-4">
+        <div className="bg-[#202020] border border-slate-850 p-4 rounded-xl flex items-center gap-4">
           <div className={`p-3 rounded-lg ${totalVariance >= 0 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}`}>
             <TrendingUp className="w-6 h-6" />
           </div>
@@ -187,7 +187,7 @@ export default function BudgetPlannerPage() {
 
       {/* Recharts Comparison & Variance Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Comparison Bar Chart (2/3 width) */}
         <div className="lg:col-span-2">
           <Card header={<span className="text-sm font-semibold text-slate-200">Budget Limit vs Actual Outflow</span>}>
@@ -197,10 +197,10 @@ export default function BudgetPlannerPage() {
                   <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <XAxis dataKey="name" stroke="#52525b" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
                     <YAxis stroke="#52525b" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ background: '#0F172A', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }} />
+                    <Tooltip contentStyle={{ background: '#202020', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }} />
                     <Legend verticalAlign="top" height={36} />
-                    <Bar dataKey="Limit" fill="#006D77" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="Actual" fill="#00B4D8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Limit" fill="#10a37f" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Actual" fill="#66d9bd" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -214,21 +214,21 @@ export default function BudgetPlannerPage() {
         <div className="lg:col-span-1">
           <Card header={<span className="text-sm font-semibold text-slate-200">Compounding CapEx Savings Buckets</span>}>
             <div className="flex flex-col gap-4">
-              
+
               {/* Lab equipment bucket */}
-              <div className="flex flex-col gap-2 p-3 border border-slate-850 bg-[#0B1220]/60 rounded-xl">
+              <div className="flex flex-col gap-2 p-3 border border-slate-850 bg-[#171717]/60 rounded-xl">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-slate-200 font-serif">Lab Centrifuge CapEx</span>
-                  <span className="text-[#00B4D8] font-mono">₹45,000 / ₹1,20,000</span>
+                  <span className="text-[#66d9bd] font-mono">₹45,000 / ₹1,20,000</span>
                 </div>
                 <div className="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-900">
-                  <div className="h-full rounded-full bg-[#00B4D8]" style={{ width: '37%' }} />
+                  <div className="h-full rounded-full bg-[#66d9bd]" style={{ width: '37%' }} />
                 </div>
                 <span className="text-[9px] font-mono text-slate-500 text-right">37% Goal Met • Target Oct 2026</span>
               </div>
 
               {/* R&D formulation pilot run bucket */}
-              <div className="flex flex-col gap-2 p-3 border border-slate-850 bg-[#0B1220]/60 rounded-xl">
+              <div className="flex flex-col gap-2 p-3 border border-slate-850 bg-[#171717]/60 rounded-xl">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-slate-200 font-serif">Carrageenan Pilot Batch</span>
                   <span className="text-emerald-400 font-mono">₹2,00,000 / ₹2,00,000</span>
@@ -240,7 +240,7 @@ export default function BudgetPlannerPage() {
               </div>
 
               {/* General PhD security cushion */}
-              <div className="flex flex-col gap-2 p-3 border border-slate-850 bg-[#0B1220]/60 rounded-xl">
+              <div className="flex flex-col gap-2 p-3 border border-slate-850 bg-[#171717]/60 rounded-xl">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-slate-200 font-serif">PhD Academic Contingency</span>
                   <span className="text-[#D4A017] font-mono">₹3,40,000 / ₹5,00,000</span>
@@ -260,8 +260,8 @@ export default function BudgetPlannerPage() {
       {/* Variance details Spreadsheet Grid */}
       <div className="grid grid-cols-1 gap-4">
         <h3 className="text-sm font-semibold text-slate-200">Monthly Budget Variance Audit spreadsheet</h3>
-        
-        <div className="bg-[#0F172A] border border-slate-850 rounded-2xl overflow-hidden p-4">
+
+        <div className="bg-[#202020] border border-slate-850 rounded-2xl overflow-hidden p-4">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -318,19 +318,19 @@ export default function BudgetPlannerPage() {
       {/* ADD CATEGORY LIMIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">Establish Category Budget Limit</h3>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer">✕</button>
             </div>
-            
+
             <form onSubmit={handleAddBudget} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">Category Name</label>
                 <select
                   value={newCatName}
                   onChange={e => setNewCatName(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-300 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-300 outline-none"
                 >
                   {DEFAULT_CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                 </select>
@@ -343,7 +343,7 @@ export default function BudgetPlannerPage() {
                   placeholder="e.g. 150000"
                   value={newCatLimit}
                   onChange={e => setNewCatLimit(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   required
                 />
               </div>

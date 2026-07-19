@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { db } from '@/db/database';
+import MarkdownMessage from '@/components/ui/MarkdownMessage';
 
 interface Message {
   id: string;
@@ -37,7 +38,7 @@ const AGENTS: Agent[] = [
     name: 'ARIA',
     title: 'COO',
     icon: Crown,
-    color: '#006D77',
+    color: '#10a37f',
     description: 'Business Strategy',
   },
   {
@@ -45,7 +46,7 @@ const AGENTS: Agent[] = [
     name: 'HELIX',
     title: 'Food Scientist',
     icon: FlaskConical,
-    color: '#00B4D8',
+    color: '#66d9bd',
     description: 'Food Science & Formulation',
   },
   {
@@ -75,7 +76,7 @@ const AGENTS: Agent[] = [
 ];
 
 function getDefaultAgent(pathname: string): Agent {
-  if (pathname.includes('/formulation') || pathname.includes('/kafs'))
+  if (pathname.includes('/formulation') || pathname.includes('/kafs') || pathname.includes('/science'))
     return AGENTS[1];
   if (pathname.includes('/research')) return AGENTS[2];
   if (pathname.includes('/exams')) return AGENTS[3];
@@ -87,7 +88,8 @@ function getDefaultAgent(pathname: string): Agent {
 function getContextActions(pathname: string): string[] {
   if (
     pathname.includes('/formulation') ||
-    pathname.includes('/kafs/ingredients')
+    pathname.includes('/kafs/ingredients') ||
+    pathname.includes('/science')
   ) {
     return [
       'Optimize this formulation',
@@ -278,7 +280,7 @@ export default function AIBar() {
     >
       {/* ── Collapsed Handle Bar ─────────────────────────────────────── */}
       <div
-        className="absolute bottom-0 w-full h-12 bg-[rgba(11,18,32,0.97)] backdrop-blur-md border-t border-[var(--border-subtle)] flex items-center px-4 md:px-6 cursor-pointer select-none"
+        className="absolute bottom-0 w-full h-12 bg-[rgba(17,17,17,0.96)] backdrop-blur-md border-t border-[var(--border-subtle)] flex items-center px-4 md:px-6 cursor-pointer select-none"
         onClick={handleCollapsedBarClick}
         role="button"
         tabIndex={0}
@@ -318,9 +320,9 @@ export default function AIBar() {
                 key={i}
                 className="hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold transition-colors"
                 style={{
-                  background: 'rgba(0,180,216,0.08)',
-                  color: 'var(--color-turquoise)',
-                  border: '1px solid rgba(0,180,216,0.15)',
+                  background: 'rgba(255,255,255,0.05)',
+                  color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-subtle)',
                 }}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -350,9 +352,9 @@ export default function AIBar() {
 
       {/* ── Expanded Panel ────────────────────────────────────────────── */}
       {isExpanded && (
-        <div className="absolute bottom-12 w-full h-[calc(100%-3rem)] flex bg-[#0B1220] border-t border-[var(--border-subtle)] shadow-[0_-10px_40px_rgba(0,0,0,0.6)]">
+        <div className="absolute bottom-12 w-full h-[calc(100%-3rem)] flex bg-[var(--bg-primary)] border-t border-[var(--border-subtle)] shadow-[0_-10px_40px_rgba(0,0,0,0.35)]">
           {/* Agent Selector Sidebar (desktop only) */}
-          <div className="hidden md:flex w-52 flex-col border-r border-[var(--border-subtle)] bg-[#021E26] flex-shrink-0 overflow-y-auto">
+          <div className="hidden md:flex w-52 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] flex-shrink-0 overflow-y-auto">
             <div className="p-3 pb-1">
               <div className="section-label px-1">AI Agents</div>
             </div>
@@ -366,7 +368,7 @@ export default function AIBar() {
                     onClick={() => setSelectedAgent(agent)}
                     className={`flex items-center gap-2.5 p-2 rounded-[var(--radius-sm)] text-left transition-all ${
                       isActive
-                        ? 'bg-[rgba(0,180,216,0.1)] border border-[rgba(0,180,216,0.2)]'
+                        ? 'bg-white/[0.08] border border-white/[0.12]'
                         : 'hover:bg-[rgba(255,255,255,0.03)] border border-transparent'
                     }`}
                     aria-pressed={isActive}
@@ -425,7 +427,7 @@ export default function AIBar() {
                       <button
                         key={i}
                         onClick={() => void sendMessage(action)}
-                        className="text-xs px-3 py-1.5 rounded-full border transition-colors font-mono hover:bg-[rgba(0,180,216,0.08)]"
+                        className="text-xs px-3 py-1.5 rounded-md border transition-colors hover:bg-white/[0.06]"
                         style={{
                           borderColor: 'var(--border-subtle)',
                           color: 'var(--text-secondary)',
@@ -457,7 +459,7 @@ export default function AIBar() {
                     <div
                       className={`max-w-[75%] rounded-[var(--radius-md)] px-3 py-2 text-sm leading-relaxed ${
                         msg.role === 'user'
-                          ? 'bg-[rgba(0,180,216,0.15)] text-white rounded-tr-sm'
+                          ? 'bg-white text-black rounded-tr-sm'
                           : 'bg-[var(--bg-elevated)] text-[var(--text-primary)] rounded-tl-sm'
                       }`}
                       style={{
@@ -465,7 +467,11 @@ export default function AIBar() {
                         wordBreak: 'break-word',
                       }}
                     >
-                      {msg.content || (
+                      {msg.content ? (
+                        msg.role === 'assistant'
+                          ? <MarkdownMessage content={msg.content} />
+                          : msg.content
+                      ) : (
                         /* Typing indicator dots */
                         <span
                           className="inline-flex items-center gap-1 py-0.5"

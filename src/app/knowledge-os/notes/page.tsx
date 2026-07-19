@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type KnowledgeNote } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  Search, Plus, Brain, Tag, Sparkles, BookOpen, Trash2, Edit2, 
+import {
+  Search, Plus, Brain, Tag, Sparkles, BookOpen, Trash2, Edit2,
   Bold, Italic, Heading1, Heading2, List, Eye, Code, ArrowRight
 } from 'lucide-react';
 
@@ -130,7 +130,7 @@ export default function NotesPage() {
     const replacement = before + selected + after;
 
     setEditorContent(text.substring(0, start) + replacement + text.substring(end));
-    
+
     // Reset cursor focus
     setTimeout(() => {
       textarea.focus();
@@ -175,7 +175,7 @@ export default function NotesPage() {
                   <button
                     key={index}
                     onClick={() => setSelectedNote(targetNote)}
-                    className="mx-1 px-1.5 py-0.5 rounded bg-[#00B4D8]/10 hover:bg-[#00B4D8]/20 border border-[#00B4D8]/20 text-[#00B4D8] font-mono text-xs cursor-pointer inline-flex items-center gap-1 font-bold"
+                    className="mx-1 px-1.5 py-0.5 rounded bg-[#66d9bd]/10 hover:bg-[#66d9bd]/20 border border-[#66d9bd]/20 text-[#66d9bd] font-mono text-xs cursor-pointer inline-flex items-center gap-1 font-bold"
                   >
                     <BookOpen className="w-3 h-3" /> {targetTitle}
                   </button>
@@ -210,11 +210,11 @@ export default function NotesPage() {
 
   // Filter note list
   const filteredNotes = notes.filter(n => {
-    const matchesSearch = n.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    const matchesSearch = n.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           (n.content && n.content.toLowerCase().includes(searchQuery.toLowerCase()));
-    
+
     const matchesCategory = selectedCategory === 'All' || n.category === selectedCategory;
-    
+
     // Tag overlap filter
     const matchesRelatedTag = !relatedTagFilter || n.tags.includes(relatedTagFilter);
 
@@ -222,14 +222,14 @@ export default function NotesPage() {
   });
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Obsidian Core</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Obsidian Core</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <Brain className="w-8 h-8 text-[#00B4D8]" />
+            <Brain className="w-8 h-8 text-[#66d9bd]" />
             SECOND BRAIN NOTES
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -247,16 +247,16 @@ export default function NotesPage() {
 
       {/* Workspace Split Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
-        
+
         {/* Left Column: Notes Directory (3/10 width) */}
-        <div className="lg:col-span-3 flex flex-col gap-4 bg-[#0F172A] p-4 rounded-2xl border border-slate-850 h-[650px]">
+        <div className="lg:col-span-3 flex flex-col gap-4 bg-[#202020] p-4 rounded-2xl border border-slate-850 h-[650px]">
           <div className="flex flex-col gap-2.5">
             <div className="flex justify-between items-center">
               <h3 className="text-xs font-mono font-bold uppercase text-slate-400 tracking-wider">Vault Files</h3>
               {relatedTagFilter && (
                 <button
                   onClick={() => setRelatedTagFilter(null)}
-                  className="text-[9px] text-[#00B4D8] hover:underline cursor-pointer"
+                  className="text-[9px] text-[#66d9bd] hover:underline cursor-pointer"
                 >
                   Clear Related
                 </button>
@@ -270,14 +270,14 @@ export default function NotesPage() {
                 placeholder="Search notes..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700 font-mono"
+                className="w-full pl-9 pr-3 py-1.5 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700 font-mono"
               />
             </div>
 
             <select
               value={selectedCategory}
               onChange={e => setSelectedCategory(e.target.value as any)}
-              className="w-full py-1.5 px-2.5 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+              className="w-full py-1.5 px-2.5 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
             >
               <option value="All">All Categories</option>
               {CATEGORIES.map(cat => (
@@ -295,16 +295,16 @@ export default function NotesPage() {
                   key={n.id}
                   onClick={() => { setSelectedNote(n); setEditorMode('edit'); }}
                   className={`p-3 border rounded-xl cursor-pointer transition-all flex flex-col gap-1.5 ${
-                    isSelected 
-                      ? 'bg-slate-900 border-[#00B4D8]/30 shadow-md' 
-                      : 'bg-[#0B1220]/60 border-slate-850 hover:border-slate-800'
+                    isSelected
+                      ? 'bg-slate-900 border-[#66d9bd]/30 shadow-md'
+                      : 'bg-[#171717]/60 border-slate-850 hover:border-slate-800'
                   }`}
                 >
                   <div className="flex justify-between items-start gap-2">
                     <span className="text-xs font-bold font-serif text-slate-100 truncate flex-1">{n.title}</span>
                     <span className="text-[8px] font-mono text-slate-500 uppercase flex-shrink-0">{n.category}</span>
                   </div>
-                  
+
                   <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed">
                     {n.content || <em className="text-slate-600">No content</em>}
                   </p>
@@ -322,7 +322,7 @@ export default function NotesPage() {
                 </div>
               );
             })}
-            
+
             {filteredNotes.length === 0 && (
               <div className="text-center py-16 text-slate-500 text-xs">No notes matching query found.</div>
             )}
@@ -330,10 +330,10 @@ export default function NotesPage() {
         </div>
 
         {/* Right Column: Editor Workspace (7/10 width) */}
-        <div className="lg:col-span-7 flex flex-col bg-[#0F172A] p-5 rounded-2xl border border-slate-850 h-[650px]">
+        <div className="lg:col-span-7 flex flex-col bg-[#202020] p-5 rounded-2xl border border-slate-850 h-[650px]">
           {selectedNote ? (
             <div className="flex-1 flex flex-col gap-4">
-              
+
               {/* Header Details */}
               <div className="flex flex-col md:flex-row gap-3 justify-between items-start md:items-center border-b border-slate-850 pb-3">
                 <div className="flex-1 flex flex-col gap-1.5 w-full">
@@ -348,7 +348,7 @@ export default function NotesPage() {
                     <select
                       value={editorCategory}
                       onChange={e => setEditorCategory(e.target.value as any)}
-                      className="py-1 px-2 bg-[#0B1220] border border-slate-800 rounded text-[10px] text-slate-300 focus:border-slate-700 outline-none font-mono uppercase font-bold"
+                      className="py-1 px-2 bg-[#171717] border border-slate-800 rounded text-[10px] text-slate-300 focus:border-slate-700 outline-none font-mono uppercase font-bold"
                     >
                       {CATEGORIES.map(cat => (
                         <option key={cat} value={cat}>{cat}</option>
@@ -369,7 +369,7 @@ export default function NotesPage() {
                 </div>
 
                 {/* Edit / Preview toggles */}
-                <div className="flex bg-[#0B1220] border border-slate-800 rounded-lg p-0.5 self-end md:self-auto">
+                <div className="flex bg-[#171717] border border-slate-800 rounded-lg p-0.5 self-end md:self-auto">
                   <button
                     onClick={() => setEditorMode('edit')}
                     className={`px-3 py-1 text-[10px] font-bold rounded cursor-pointer transition-all ${
@@ -391,7 +391,7 @@ export default function NotesPage() {
 
               {/* Formatting and suggestions bar (only in Edit mode) */}
               {editorMode === 'edit' && (
-                <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0B1220] p-2 border border-slate-850 rounded-lg">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[#171717] p-2 border border-slate-850 rounded-lg">
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => insertText('**', '**')}
@@ -428,27 +428,27 @@ export default function NotesPage() {
                     >
                       <List className="w-3.5 h-3.5" />
                     </button>
-                    
+
                     <span className="w-px h-4 bg-slate-800 mx-1" />
 
                     {/* Wiki linking shortcut button */}
                     <div className="relative">
                       <button
                         onClick={() => setShowLinkSuggestions(!showLinkSuggestions)}
-                        className="px-2 py-1 hover:bg-slate-800 rounded text-[#00B4D8] font-mono text-[10px] font-semibold flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 hover:bg-slate-800 rounded text-[#66d9bd] font-mono text-[10px] font-semibold flex items-center gap-1 cursor-pointer"
                         title="Link to another note"
                       >
                         [[Link]]
                       </button>
 
                       {showLinkSuggestions && (
-                        <div className="absolute left-0 top-7 w-48 bg-[#0F172A] border border-slate-800 shadow-2xl rounded-lg p-2 z-50 flex flex-col gap-1.5">
+                        <div className="absolute left-0 top-7 w-48 bg-[#202020] border border-slate-800 shadow-2xl rounded-lg p-2 z-50 flex flex-col gap-1.5">
                           <input
                             type="text"
                             placeholder="Find note..."
                             value={linkSearchQuery}
                             onChange={e => setLinkSearchQuery(e.target.value)}
-                            className="w-full bg-[#0B1220] border border-slate-800 rounded p-1 text-[10px] text-slate-200"
+                            className="w-full bg-[#171717] border border-slate-800 rounded p-1 text-[10px] text-slate-200"
                           />
                           <div className="max-h-[120px] overflow-y-auto flex flex-col gap-1">
                             {notes
@@ -473,7 +473,7 @@ export default function NotesPage() {
                   <div className="flex gap-2">
                     <button
                       onClick={handleSummarize}
-                      className="px-2 py-1 bg-[#00B4D8]/10 hover:bg-[#00B4D8]/20 border border-[#00B4D8]/20 text-[#00B4D8] rounded font-mono text-[9px] font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-2 py-1 bg-[#66d9bd]/10 hover:bg-[#66d9bd]/20 border border-[#66d9bd]/20 text-[#66d9bd] rounded font-mono text-[9px] font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3" /> Summarize
                     </button>
@@ -494,11 +494,11 @@ export default function NotesPage() {
                     id="note-textarea"
                     value={editorContent}
                     onChange={e => setEditorContent(e.target.value)}
-                    className="flex-1 w-full bg-[#0B1220]/50 border border-slate-850 p-4 rounded-xl text-slate-200 text-xs outline-none focus:border-slate-800 resize-none font-mono leading-relaxed overflow-y-auto"
+                    className="flex-1 w-full bg-[#171717]/50 border border-slate-850 p-4 rounded-xl text-slate-200 text-xs outline-none focus:border-slate-800 resize-none font-mono leading-relaxed overflow-y-auto"
                     placeholder="Start typing notes. Use [[Note Title]] to link other nodes..."
                   />
                 ) : (
-                  <div className="flex-1 w-full bg-[#0B1220]/30 border border-slate-850 p-4 rounded-xl overflow-y-auto">
+                  <div className="flex-1 w-full bg-[#171717]/30 border border-slate-850 p-4 rounded-xl overflow-y-auto">
                     {renderPreviewContent(editorContent)}
                   </div>
                 )}
@@ -506,9 +506,9 @@ export default function NotesPage() {
 
               {/* AI summary results panel */}
               {aiSummary && (
-                <div className="bg-[#1A2332]/50 border border-[#00B4D8]/20 p-4 rounded-xl text-xs font-mono text-[#00B4D8] whitespace-pre-line relative">
-                  <button 
-                    onClick={() => setAiSummary('')} 
+                <div className="bg-[#1A2332]/50 border border-[#66d9bd]/20 p-4 rounded-xl text-xs font-mono text-[#66d9bd] whitespace-pre-line relative">
+                  <button
+                    onClick={() => setAiSummary('')}
                     className="absolute top-2 right-3 text-slate-500 hover:text-slate-300"
                   >
                     ✕

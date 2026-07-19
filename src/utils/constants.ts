@@ -147,7 +147,7 @@ export const NAV_ITEMS: NavGroup[] = [
     group: 'Business',
     items: [
       { path: '/business', label: 'KAFS B2B ERP', icon: 'Building2' },
-      { path: '/formulation-lab', label: 'Formulation Lab', icon: 'FlaskConical' },
+      { path: '/science/formulations', label: 'Formulations', icon: 'FlaskConical' },
       { path: '/business/crm', label: 'CRM', icon: 'UserPlus' },
       { path: '/business/products', label: 'Products', icon: 'Package' },
       { path: '/business/suppliers', label: 'Suppliers', icon: 'Truck' }

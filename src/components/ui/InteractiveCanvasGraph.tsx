@@ -173,7 +173,7 @@ export default function InteractiveCanvasGraph() {
 
           if (dist < connectionLimit) {
             const alpha = (connectionLimit - dist) / connectionLimit;
-            ctx.strokeStyle = n1.isMain && n2.isMain 
+            ctx.strokeStyle = n1.isMain && n2.isMain
               ? `rgba(212, 160, 23, ${alpha * 0.45})` // Premium Gold for main connections
               : `rgba(0, 109, 119, ${alpha * 0.25})`; // Deep Teal for ambient connections
             ctx.beginPath();

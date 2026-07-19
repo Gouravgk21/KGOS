@@ -12,15 +12,15 @@ interface KPICardProps {
   onClick?: () => void;
 }
 
-export default function KPICard({ 
-  label, 
-  value, 
-  trend, 
-  trendValue, 
-  icon: Icon, 
-  color = '#3b82f6', 
-  colorDim = 'rgba(59, 130, 246, 0.15)', 
-  onClick 
+export default function KPICard({
+  label,
+  value,
+  trend,
+  trendValue,
+  icon: Icon,
+  color = '#3b82f6',
+  colorDim = 'rgba(59, 130, 246, 0.15)',
+  onClick
 }: KPICardProps) {
   const cardStyle = {
     '--kpi-color': color,

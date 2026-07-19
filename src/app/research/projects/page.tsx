@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -16,7 +16,7 @@ export default function ResearchProjectsPage() {
   const [targetJournal, setTargetJournal] = useState('');
   const [projectStatus, setProjectStatus] = useState('Idea');
   const [timeline, setTimeline] = useState('');
-  
+
   // Experiment logging states
   const [hypothesis, setHypothesis] = useState('');
   const [methodology, setMethodology] = useState('');
@@ -188,12 +188,12 @@ export default function ResearchProjectsPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
-      
+
       {/* Header */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <Beaker className="w-6 h-6 text-[#00B4D8]" /> RESEARCH PROJECTS
+            <Beaker className="w-6 h-6 text-[#66d9bd]" /> RESEARCH PROJECTS
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Manage experimental investigations, log lab hypotheses, and track publishing targets.
@@ -201,7 +201,7 @@ export default function ResearchProjectsPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+          className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
         >
           <Plus className="w-4 h-4" />
           {showForm ? 'CLOSE FORM' : 'START NEW PROJECT'}
@@ -209,15 +209,15 @@ export default function ResearchProjectsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Side: Projects Grid */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Add Project Form */}
           {showForm && (
             <Card header={
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-sm tracking-wider">
-                <Plus className="w-4 h-4 text-[#00B4D8]" /> INITIALIZE RESEARCH PROTOCOL
+                <Plus className="w-4 h-4 text-[#66d9bd]" /> INITIALIZE RESEARCH PROTOCOL
               </span>
             }>
               <form onSubmit={handleSaveProject} className="space-y-4 text-xs">
@@ -230,7 +230,7 @@ export default function ResearchProjectsPage() {
                       value={projectTitle}
                       onChange={e => setProjectTitle(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -241,7 +241,7 @@ export default function ResearchProjectsPage() {
                       placeholder="e.g. Journal of Food Hydrocolloids"
                       value={targetJournal}
                       onChange={e => setTargetJournal(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
                 </div>
@@ -254,7 +254,7 @@ export default function ResearchProjectsPage() {
                       placeholder="Viscoelastic transitions modeled..."
                       value={projectDesc}
                       onChange={e => setProjectDesc(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -263,7 +263,7 @@ export default function ResearchProjectsPage() {
                     <select
                       value={projectStatus}
                       onChange={e => setProjectStatus(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
                     >
                       <option value="Idea">Idea</option>
                       <option value="Lit Review">Literature Review</option>
@@ -285,7 +285,7 @@ export default function ResearchProjectsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     SAVE PROTOCOL
                   </button>
@@ -305,7 +305,7 @@ export default function ResearchProjectsPage() {
             ) : (
               projects.map(proj => (
                 <div key={proj.id} className={`p-4 rounded-xl border transition-all ${
-                  selectedProject?.id === proj.id ? 'border-[#00B4D8]/50 bg-zinc-900/40' : 'border-zinc-850 bg-zinc-950 hover:border-zinc-750'
+                  selectedProject?.id === proj.id ? 'border-[#66d9bd]/50 bg-zinc-900/40' : 'border-zinc-850 bg-zinc-950 hover:border-zinc-750'
                 }`}>
                   <div className="flex justify-between items-start">
                     <div>
@@ -315,7 +315,7 @@ export default function ResearchProjectsPage() {
                     <select
                       value={proj.status}
                       onChange={e => handleUpdateStatus(proj, e.target.value)}
-                      className="bg-zinc-900 border border-zinc-850 text-[#00B4D8] rounded px-2 py-0.5 text-[9px] focus:outline-none cursor-pointer"
+                      className="bg-zinc-900 border border-zinc-850 text-[#66d9bd] rounded px-2 py-0.5 text-[9px] focus:outline-none cursor-pointer"
                     >
                       <option value="Idea">Idea</option>
                       <option value="Lit Review">Lit Review</option>
@@ -338,7 +338,7 @@ export default function ResearchProjectsPage() {
                     <div className="flex justify-end items-end">
                       <button
                         onClick={() => loadExperimentLogs(proj)}
-                        className="text-[#00B4D8] hover:text-white flex items-center gap-0.5 font-mono text-[9px] cursor-pointer"
+                        className="text-[#66d9bd] hover:text-white flex items-center gap-0.5 font-mono text-[9px] cursor-pointer"
                       >
                         OPEN LAB LOGBOOK <ChevronRight className="w-3 h-3" />
                       </button>
@@ -372,7 +372,7 @@ export default function ResearchProjectsPage() {
                     value={hypothesis}
                     onChange={e => setHypothesis(e.target.value)}
                     rows={2}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8]"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd]"
                   />
                 </div>
 
@@ -383,7 +383,7 @@ export default function ResearchProjectsPage() {
                     value={methodology}
                     onChange={e => setMethodology(e.target.value)}
                     rows={2}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8]"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd]"
                   />
                 </div>
 
@@ -394,7 +394,7 @@ export default function ResearchProjectsPage() {
                     value={results}
                     onChange={e => setResults(e.target.value)}
                     rows={2}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8]"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd]"
                   />
                 </div>
 
@@ -405,7 +405,7 @@ export default function ResearchProjectsPage() {
                     value={conclusions}
                     onChange={e => setConclusions(e.target.value)}
                     rows={2}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8]"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd]"
                   />
                 </div>
 
@@ -414,7 +414,7 @@ export default function ResearchProjectsPage() {
                   <select
                     value={linkedFormulationId}
                     onChange={e => setLinkedFormulationId(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] cursor-pointer"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] cursor-pointer"
                   >
                     <option value="">-- Select formulation blend --</option>
                     {formulations.map(form => (
@@ -433,7 +433,7 @@ export default function ResearchProjectsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     SAVE LAB ENTRY
                   </button>

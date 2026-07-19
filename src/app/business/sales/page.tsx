@@ -1,17 +1,17 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import KPICard from '@/components/ui/KPICard';
-import { 
-  TrendingUp, Sparkles, Building2, Send, Copy, Check, 
+import {
+  TrendingUp, Sparkles, Building2, Send, Copy, Check,
   MessageSquare, FileText, BarChart2, DollarSign, Target, Award, Briefcase
 } from 'lucide-react';
-import { 
-  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, 
-  BarChart, Bar, Legend, Cell 
+import {
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  BarChart, Bar, Legend, Cell
 } from 'recharts';
 import { formatCurrency } from '@/utils/formatters';
 import Link from 'next/link';
@@ -38,7 +38,7 @@ export default function SalesIntelligencePage() {
       .reduce((s, l) => s + (l.opportunityValue ?? 0), 0);
 
     const conversionRate = totalLeads > 0 ? (closedWon.length / totalLeads) * 100 : 0;
-    
+
     return {
       pipelineValue: activePipelineVal,
       closedWonValue: closedWonVal,
@@ -68,7 +68,7 @@ export default function SalesIntelligencePage() {
 
     // Simulate small timing
     setTimeout(() => {
-      const prodName = products.find(p => p.id === Number(selectedProduct))?.name || 'Stabilizer Blend';
+      const prodName = products.find(p => p.id === selectedProduct)?.productName || 'Stabilizer Blend';
       let script = '';
 
       if (outreachTone === 'Technical') {
@@ -76,7 +76,7 @@ export default function SalesIntelligencePage() {
 
 Dear Procurement and R&D Teams,
 
-I hope this email finds you well. 
+I hope this email finds you well.
 
 My name is Kumar Gourav, Agricultural Engineer and Food Technologist at Kumar Agri & Food Systems (KAFS). We specialize in biopolymer synergies and custom stabilizer blends, specifically seaweed-derived hydrocolloids.
 
@@ -119,7 +119,7 @@ I hope you are having a productive week.
 
 I have been following your progress in the ${targetIndustry} sector. At KAFS, we are working with processing plants across India to secure supply chains for high-purity Carrageenan and Locust Bean Gum stabilizer blends.
 
-Our newest formulation, ${prodName}, has shown excellent mouthfeel parameters in trials. I would love to connect with your R&D lead to see if we can support your upcoming product development pipeline. 
+Our newest formulation, ${prodName}, has shown excellent mouthfeel parameters in trials. I would love to connect with your R&D lead to see if we can support your upcoming product development pipeline.
 
 Are you available for a quick introductory call?
 
@@ -193,7 +193,7 @@ Founder, KAFS`;
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* AI Outreach Generator (2 cols) */}
         <div className="lg:col-span-2 space-y-6">
           <Card header={
@@ -212,7 +212,7 @@ Founder, KAFS`;
                   >
                     <option value="">-- Choose Blend --</option>
                     {products.map(p => (
-                      <option key={p.id} value={p.id}>{p.name}</option>
+                      <option key={p.id} value={p.id}>{p.productName}</option>
                     ))}
                   </select>
                 </div>
@@ -295,8 +295,8 @@ Founder, KAFS`;
                     <BarChart data={forecastData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                       <XAxis dataKey="name" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill: '#71717a', fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v/1000}k`} />
-                      <Tooltip 
-                        contentStyle={{ background: '#09090b', borderColor: '#27272a' }} 
+                      <Tooltip
+                        contentStyle={{ background: '#09090b', borderColor: '#27272a' }}
                         labelStyle={{ color: '#e4e4e7', fontSize: 11 }}
                         itemStyle={{ fontSize: 11 }}
                       />
@@ -326,7 +326,7 @@ Founder, KAFS`;
                 <span className="text-zinc-400">Avg Deal Size</span>
                 <span className="font-bold text-zinc-200">
                   {formatCurrency(
-                    leads.length > 0 
+                    leads.length > 0
                       ? Math.round(leads.reduce((s, l) => s + (l.opportunityValue ?? 0), 0) / leads.length)
                       : 0
                   )}

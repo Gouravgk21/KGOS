@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import Link from 'next/link';
@@ -110,12 +110,12 @@ export default function CompaniesPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
-      
+
       {/* Header */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <Building2 className="w-6 h-6 text-[#00B4D8]" /> B2B CLIENT DIRECTORY
+            <Building2 className="w-6 h-6 text-[#66d9bd]" /> B2B CLIENT DIRECTORY
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Consolidated profiles aggregated from CRM Pipeline and Network Contacts.
@@ -132,7 +132,7 @@ export default function CompaniesPage() {
             placeholder="Search companies by name or location..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+            className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
           />
         </div>
 
@@ -142,7 +142,7 @@ export default function CompaniesPage() {
           <select
             value={industryFilter}
             onChange={e => setIndustryFilter(e.target.value)}
-            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
           >
             {industries.map(ind => (
               <option key={ind} value={ind}>{ind}</option>
@@ -152,7 +152,7 @@ export default function CompaniesPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Side: Companies Directory Table */}
         <div className="lg:col-span-2">
           <Card header={
@@ -250,7 +250,7 @@ export default function CompaniesPage() {
                             <span className="font-semibold text-zinc-300 block">{c.name}</span>
                             <span className="text-[9px] text-zinc-500 font-mono">{c.role}</span>
                           </div>
-                          <Link href="/business/crm/contacts" className="text-[#00B4D8] hover:text-white text-[9px] font-mono">Profile</Link>
+                          <Link href="/business/crm/contacts" className="text-[#66d9bd] hover:text-white text-[9px] font-mono">Profile</Link>
                         </div>
                       ))}
                     </div>
@@ -268,7 +268,7 @@ export default function CompaniesPage() {
                         <div key={l.id} className="p-2 rounded bg-zinc-950 border border-zinc-850 flex justify-between items-center">
                           <div>
                             <span className="font-semibold text-zinc-300 block">{l.productInterest || 'Stabilizer blend'}</span>
-                            <span className="text-[9px] text-[#00B4D8] font-mono uppercase font-bold">{l.status}</span>
+                            <span className="text-[9px] text-[#66d9bd] font-mono uppercase font-bold">{l.status}</span>
                           </div>
                           <span className="text-[10px] font-bold font-mono text-emerald-400">₹{(l.opportunityValue || 0).toLocaleString()}</span>
                         </div>
@@ -281,14 +281,14 @@ export default function CompaniesPage() {
                 <div className="space-y-2 border-t border-zinc-850 pt-3">
                   <span className="text-[10px] text-zinc-500 font-mono uppercase block font-bold">Recommended R&D Stabilizer</span>
                   {getRecommendedFormulation(selectedCompany.industry) ? (
-                    <div className="p-2.5 border border-[#00B4D8]/20 bg-[#00B4D8]/5 rounded flex items-center gap-2.5">
-                      <FlaskConical className="w-5 h-5 text-[#00B4D8] flex-shrink-0" />
+                    <div className="p-2.5 border border-[#66d9bd]/20 bg-[#66d9bd]/5 rounded flex items-center gap-2.5">
+                      <FlaskConical className="w-5 h-5 text-[#66d9bd] flex-shrink-0" />
                       <div className="text-xs">
                         <span className="font-semibold text-zinc-200 block">
                           {getRecommendedFormulation(selectedCompany.industry).name}
                         </span>
-                        <Link href="/formulation-lab" className="text-[#00B4D8] hover:text-white text-[9px] font-mono mt-0.5 inline-block">
-                          Open Formulation Lab
+                        <Link href="/science/formulations" className="text-[#66d9bd] hover:text-white text-[9px] font-mono mt-0.5 inline-block">
+                          Open Formulations
                         </Link>
                       </div>
                     </div>

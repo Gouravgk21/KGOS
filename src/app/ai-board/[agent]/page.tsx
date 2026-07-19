@@ -2,10 +2,12 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import Card from '@/components/ui/Card';
 import { db } from '@/db/database';
 import { useAppStore } from '@/store/useAppStore';
+import { requestAI } from '@/lib/aiClient';
+import MarkdownMessage from '@/components/ui/MarkdownMessage';
 import {
   Cpu, Terminal, ShieldAlert, Sparkles, Send, Bot, ChevronLeft,
   Brain, TrendingUp, Users, Beaker, BookOpen, Heart, DollarSign,
@@ -250,10 +252,11 @@ const AGENTS: Agent[] = [
 export default function AgentConsolePage({ params }: { params: Promise<{ agent: string }> }) {
   const resolvedParams = React.use(params);
   const agentId = resolvedParams.agent;
-  
+
   const [chatLogs, setChatLogs] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState('');
   const [runningTool, setRunningTool] = useState<string | null>(null);
+  const [isChatLoading, setIsChatLoading] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState<string>('');
   const chatEndRef = useRef<HTMLDivElement>(null);
 
@@ -306,51 +309,95 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
     );
   }
 
-  const handleSend = (e: React.FormEvent) => {
+  const agentContext = `You are ${agent.name}. Role: ${agent.role} Domain: ${agent.domain}. Memory: ${agent.memory} Inputs: ${agent.inputs} Rules: ${agent.rules} Escalation: ${agent.escalation} Give direct, actionable guidance. Clearly state when live data or an external integration is unavailable; never claim a tool actually inspected systems unless results were supplied.`;
+
+  const persistLogs = (logs: ChatMessage[]) => {
+    setChatLogs(logs);
+    localStorage.setItem(`kgos_agent_chat_${agent.id}`, JSON.stringify(logs));
+  };
+
+  const aiHistory = (logs: ChatMessage[]) => logs
+    .filter(log => log.from !== 'system')
+    .slice(-6)
+    .map(log => ({
+      role: log.from === 'user' ? 'user' as const : 'assistant' as const,
+      content: log.text,
+    }));
+
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!chatInput.trim()) return;
+    if (!chatInput.trim() || isChatLoading) return;
+
+    const message = chatInput.trim();
 
     const userMsg: ChatMessage = {
       from: 'user',
-      text: chatInput,
+      text: message,
       timestamp: new Date().toLocaleTimeString(),
     };
 
-    // Simulate AI thinking and reply
-    const simulatedReply = `${agent.name}: Acknowledged. Query evaluated against rules. Current local parameter is aligned.`;
-    const agentMsg: ChatMessage = {
-      from: 'agent',
-      text: simulatedReply,
-      timestamp: new Date().toLocaleTimeString(),
-    };
-
-    const newLogs = [...chatLogs, userMsg, agentMsg];
-    setChatLogs(newLogs);
-    localStorage.setItem(`kgos_agent_chat_${agent.id}`, JSON.stringify(newLogs));
+    const baseLogs = [...chatLogs, userMsg];
+    persistLogs(baseLogs);
     setChatInput('');
+    setIsChatLoading(true);
+
+    try {
+      const response = await requestAI({
+        message,
+        agentId: 'atlas',
+        agentName: agent.name,
+        context: agentContext,
+        history: aiHistory(chatLogs),
+      });
+      persistLogs([...baseLogs, {
+        from: 'agent',
+        text: response,
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } catch (error) {
+      persistLogs([...baseLogs, {
+        from: 'system',
+        text: error instanceof Error ? error.message : 'AI request failed.',
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } finally {
+      setIsChatLoading(false);
+    }
   };
 
-  const handleRunTool = (tool: typeof agent.tools[0]) => {
+  const handleRunTool = async (tool: typeof agent.tools[0]) => {
+    if (runningTool) return;
     setRunningTool(tool.name);
-    
-    // Simulate run delay
-    setTimeout(() => {
-      const runLog: ChatMessage = {
-        from: 'system',
-        text: `Executing tool: [${tool.name}]...`,
-        timestamp: new Date().toLocaleTimeString()
-      };
-      const responseLog: ChatMessage = {
+    const runLog: ChatMessage = {
+      from: 'system',
+      text: `Running AI capability: [${tool.name}]...`,
+      timestamp: new Date().toLocaleTimeString(),
+    };
+    const baseLogs = [...chatLogs, runLog];
+    persistLogs(baseLogs);
+
+    try {
+      const response = await requestAI({
+        message: `Run the capability "${tool.name}". Purpose: ${tool.description}. Analyze only the information available in your supplied memory and this conversation. Return findings, assumptions, and recommended next actions. Do not claim that you scanned storage, databases, telemetry, or external services.`,
+        agentId: 'atlas',
+        agentName: agent.name,
+        context: agentContext,
+        history: aiHistory(chatLogs),
+      });
+      persistLogs([...baseLogs, {
         from: 'agent',
-        text: tool.response,
-        timestamp: new Date().toLocaleTimeString()
-      };
-      
-      const newLogs = [...chatLogs, runLog, responseLog];
-      setChatLogs(newLogs);
-      localStorage.setItem(`kgos_agent_chat_${agent.id}`, JSON.stringify(newLogs));
+        text: response,
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } catch (error) {
+      persistLogs([...baseLogs, {
+        from: 'system',
+        text: error instanceof Error ? error.message : 'AI capability failed.',
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } finally {
       setRunningTool(null);
-    }, 800);
+    }
   };
 
   const handleAssignTask = async (e: React.FormEvent) => {
@@ -366,17 +413,10 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
       timestamp: new Date().toLocaleTimeString()
     };
 
-    const acceptLog: ChatMessage = {
-      from: 'agent',
-      text: `Task accepted. I have logged this to my active stack. I will monitor standard limits and trigger alerts if rules are violated.`,
-      timestamp: new Date().toLocaleTimeString()
-    };
-
-    const newLogs = [...chatLogs, assignLog, acceptLog];
-    setChatLogs(newLogs);
-    localStorage.setItem(`kgos_agent_chat_${agent.id}`, JSON.stringify(newLogs));
+    const baseLogs = [...chatLogs, assignLog];
+    persistLogs(baseLogs);
     setSelectedTaskId('');
-    
+
     // Add record to agent memory
     try {
       await db.agentMemory.add({
@@ -389,6 +429,30 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
       });
     } catch (err) {
       console.error(err);
+    }
+
+    setIsChatLoading(true);
+    try {
+      const response = await requestAI({
+        message: `A task was assigned to you: "${task.title}" (priority: ${task.priority}). Provide a concise execution plan, the first action, and any constraint or escalation risk.`,
+        agentId: 'atlas',
+        agentName: agent.name,
+        context: agentContext,
+        history: aiHistory(chatLogs),
+      });
+      persistLogs([...baseLogs, {
+        from: 'agent',
+        text: response,
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } catch (error) {
+      persistLogs([...baseLogs, {
+        from: 'system',
+        text: error instanceof Error ? error.message : 'Could not analyze the assigned task.',
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } finally {
+      setIsChatLoading(false);
     }
   };
 
@@ -506,7 +570,7 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
                 className={`w-full py-2.5 rounded-lg text-xs font-semibold font-mono tracking-wide flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   !selectedTaskId
                     ? 'bg-zinc-900 border border-zinc-850 text-zinc-500 cursor-not-allowed'
-                    : 'bg-[#006D77] hover:bg-[#00B4D8] border border-transparent text-white'
+                    : 'bg-[#10a37f] hover:bg-[#66d9bd] border border-transparent text-white'
                 }`}
               >
                 <CheckSquare className="w-3.5 h-3.5" />
@@ -548,7 +612,7 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
                               {agent.shortName}
                             </span>
                           )}
-                          {log.text}
+                          {log.from === 'agent' ? <MarkdownMessage content={log.text} /> : log.text}
                         </div>
                         <div className="text-[8px] text-zinc-600 mt-1 font-mono">{log.timestamp}</div>
                       </div>
@@ -564,15 +628,17 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
                   type="text"
                   value={chatInput}
                   onChange={e => setChatInput(e.target.value)}
-                  className="bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-3 text-xs text-zinc-200 outline-none flex-1 focus:border-[#00B4D8] transition-colors font-mono"
+                  className="bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-3 text-xs text-zinc-200 outline-none flex-1 focus:border-[#66d9bd] transition-colors font-mono"
                   placeholder={`Send parameters to ${agent.shortName} diagnostic buffer...`}
+                  disabled={isChatLoading}
                 />
                 <button
                   type="submit"
+                  disabled={isChatLoading}
                   className="px-4 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 text-xs font-semibold font-mono cursor-pointer transition-all"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  SEND
+                  {isChatLoading ? 'THINKING…' : 'SEND'}
                 </button>
               </form>
 
@@ -597,7 +663,7 @@ export default function AgentConsolePage({ params }: { params: Promise<{ agent: 
                     <span className="font-semibold text-zinc-200 font-mono">{tool.name}</span>
                     <p className="text-[10px] text-zinc-500 mt-1 leading-normal">{tool.description}</p>
                   </div>
-                  
+
                   <div className="flex justify-end">
                     <button
                       onClick={() => handleRunTool(tool)}

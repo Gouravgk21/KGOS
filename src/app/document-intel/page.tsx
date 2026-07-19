@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type DocumentItem } from '@/db/database';
 import { useDocumentStore } from '@/store/useDocumentStore';
 import Card from '@/components/ui/Card';

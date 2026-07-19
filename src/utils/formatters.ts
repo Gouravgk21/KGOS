@@ -13,15 +13,15 @@ export function formatRelativeDate(date: string | Date | undefined): string {
   if (!date) return '';
   const d = new Date(date);
   if (isNaN(d.getTime())) return '';
-  
+
   const now = new Date();
   const diffTime = d.getTime() - now.getTime();
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  
+
   if (diffDays === 0) return 'Today';
   if (diffDays === 1) return 'Tomorrow';
   if (diffDays === -1) return 'Yesterday';
-  
+
   if (diffDays > 1) return `In ${diffDays} days`;
   return `${Math.abs(diffDays)} days ago`;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -17,7 +17,7 @@ export default function SamplesPage() {
   const [dispatchDate, setDispatchDate] = useState('');
   const [status, setStatus] = useState('Planned');
   const [trialOutcome, setTrialOutcome] = useState('');
-  
+
   // Filter states
   const [statusFilter, setStatusFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -44,7 +44,7 @@ export default function SamplesPage() {
     try {
       await db.sampleRequests.add({
         clientName: clientName.trim(),
-        formulationId: parseInt(selectedFormulationId),
+        formulationId: selectedFormulationId,
         quantity: sampleQuantity.trim(),
         dispatchDate,
         status: status as any,
@@ -110,7 +110,7 @@ export default function SamplesPage() {
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <FlaskConical className="w-6 h-6 text-[#00B4D8]" /> B2B SAMPLE LOGS
+            <FlaskConical className="w-6 h-6 text-[#66d9bd]" /> B2B SAMPLE LOGS
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Track commercial sample dispatches, monitor shipping status, and log trial outcomes.
@@ -118,7 +118,7 @@ export default function SamplesPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+          className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
         >
           <Plus className="w-4 h-4" />
           {showForm ? 'CLOSE FORM' : 'LOG NEW SAMPLE'}
@@ -128,8 +128,8 @@ export default function SamplesPage() {
       {/* KPI Widgets */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-850 flex items-center gap-4 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-1 h-full bg-[#00B4D8]" />
-          <Send className="w-8 h-8 text-[#00B4D8]/20 flex-shrink-0" />
+          <div className="absolute top-0 left-0 w-1 h-full bg-[#66d9bd]" />
+          <Send className="w-8 h-8 text-[#66d9bd]/20 flex-shrink-0" />
           <div>
             <span className="text-[10px] font-mono text-zinc-500 uppercase block">Total Dispatched Samples</span>
             <span className="text-lg font-bold font-mono text-white mt-1">{totalDispatched} dispatches</span>
@@ -156,15 +156,15 @@ export default function SamplesPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Workspace: Sample Forms & Requests */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* New Sample Form */}
           {showForm && (
             <Card header={
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-sm tracking-wider">
-                <Plus className="w-4 h-4 text-[#00B4D8]" /> CREATE SAMPLE DISPATCH SHEET
+                <Plus className="w-4 h-4 text-[#66d9bd]" /> CREATE SAMPLE DISPATCH SHEET
               </span>
             }>
               <form onSubmit={handleSaveSample} className="space-y-4 text-xs">
@@ -177,7 +177,7 @@ export default function SamplesPage() {
                       value={clientName}
                       onChange={e => setClientName(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -187,7 +187,7 @@ export default function SamplesPage() {
                       value={selectedFormulationId}
                       onChange={e => setSelectedFormulationId(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
                     >
                       <option value="">-- Select KAFS Stabilizer --</option>
                       {formulations.map(form => (
@@ -206,7 +206,7 @@ export default function SamplesPage() {
                       value={sampleQuantity}
                       onChange={e => setSampleQuantity(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -217,7 +217,7 @@ export default function SamplesPage() {
                       value={dispatchDate}
                       onChange={e => setDispatchDate(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors font-mono"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors font-mono"
                     />
                   </div>
 
@@ -226,7 +226,7 @@ export default function SamplesPage() {
                     <select
                       value={status}
                       onChange={e => setStatus(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
                     >
                       <option value="Planned">Planned</option>
                       <option value="Dispatched">Dispatched</option>
@@ -245,7 +245,7 @@ export default function SamplesPage() {
                     value={trialOutcome}
                     onChange={e => setTrialOutcome(e.target.value)}
                     rows={2}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                   />
                 </div>
 
@@ -259,7 +259,7 @@ export default function SamplesPage() {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     SAVE DISPATCH
                   </button>
@@ -277,7 +277,7 @@ export default function SamplesPage() {
                 placeholder="Search sample requests by client or product..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
               />
             </div>
 
@@ -287,7 +287,7 @@ export default function SamplesPage() {
               <select
                 value={statusFilter}
                 onChange={e => setStatusFilter(e.target.value)}
-                className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
               >
                 <option value="All">All Statuses</option>
                 <option value="Planned">Planned</option>
@@ -319,7 +319,7 @@ export default function SamplesPage() {
                            stabilizer: <span className="text-zinc-200">{sample.formulationName}</span>
                         </p>
                       </div>
-                      
+
                       <div className="flex items-center gap-2">
                         <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                           (sample.status as string) === 'Completed' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' :
@@ -416,7 +416,7 @@ export default function SamplesPage() {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     LOG FEEDBACK
                   </button>

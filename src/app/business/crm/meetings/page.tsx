@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -29,7 +29,7 @@ export default function MeetingsPage() {
       .where('category')
       .equals('Business Knowledge')
       .toArray();
-    
+
     return notes
       .filter(n => n.tags && n.tags.includes('meeting'))
       .map(n => {
@@ -129,12 +129,12 @@ export default function MeetingsPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
-      
+
       {/* Header */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <Users className="w-6 h-6 text-[#00B4D8]" /> MEETING MEMORANDUMS
+            <Users className="w-6 h-6 text-[#66d9bd]" /> MEETING MEMORANDUMS
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Log strategic conversations, compile AI summaries, and track critical follow-up tasks.
@@ -142,7 +142,7 @@ export default function MeetingsPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+          className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
         >
           <Plus className="w-4 h-4" />
           {showForm ? 'CLOSE FORM' : 'LOG NEW MEETING'}
@@ -152,12 +152,12 @@ export default function MeetingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Columns (Meetings Log & AI Summary Assistant) */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* New Meeting Form */}
           {showForm && (
             <Card header={
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-sm tracking-wider">
-                <Plus className="w-4 h-4 text-[#00B4D8]" /> RECORD CONVERSATION BRIEFING
+                <Plus className="w-4 h-4 text-[#66d9bd]" /> RECORD CONVERSATION BRIEFING
               </span>
             }>
               <form onSubmit={handleSaveMeeting} className="space-y-4 text-xs">
@@ -170,7 +170,7 @@ export default function MeetingsPage() {
                       value={meetingTitle}
                       onChange={e => setMeetingTitle(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -181,7 +181,7 @@ export default function MeetingsPage() {
                       value={meetingDate}
                       onChange={e => setMeetingDate(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors font-mono"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors font-mono"
                     />
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export default function MeetingsPage() {
                     placeholder="Kumar Gourav, Dr. Ramesh Kumar, ..."
                     value={meetingAttendees}
                     onChange={e => setMeetingAttendees(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                   />
                 </div>
 
@@ -204,7 +204,7 @@ export default function MeetingsPage() {
                     value={meetingAgenda}
                     onChange={e => setMeetingAgenda(e.target.value)}
                     rows={2}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                   />
                 </div>
 
@@ -215,7 +215,7 @@ export default function MeetingsPage() {
                     value={meetingOutcomes}
                     onChange={e => setMeetingOutcomes(e.target.value)}
                     rows={3}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                   />
                 </div>
 
@@ -226,7 +226,7 @@ export default function MeetingsPage() {
                     placeholder="Actionable tasks..."
                     value={followUpActions}
                     onChange={e => setFollowUpActions(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                    className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                   />
                 </div>
 
@@ -240,7 +240,7 @@ export default function MeetingsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     SAVE BRIEFING
                   </button>

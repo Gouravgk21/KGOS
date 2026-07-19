@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Task } from '@/db/database';
 import { useTaskStore } from '@/store/useTaskStore';
 import Card from '@/components/ui/Card';
@@ -92,7 +92,7 @@ export default function TasksPage() {
           </h1>
           <p className="text-sm text-zinc-400">Organize operational tasks, study routines, and business formulations.</p>
         </div>
-        <button 
+        <button
           onClick={() => {
             setEditId(null);
             setIsFormOpen(!isFormOpen);
@@ -107,19 +107,19 @@ export default function TasksPage() {
       {/* View Selectors */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-3">
         <div className="flex gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-850">
-          <button 
+          <button
             onClick={() => setView('kanban')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${view === 'kanban' ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
           >
             <Kanban className="w-3.5 h-3.5" /> Kanban
           </button>
-          <button 
+          <button
             onClick={() => setView('list')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${view === 'list' ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
           >
             <List className="w-3.5 h-3.5" /> List
           </button>
-          <button 
+          <button
             onClick={() => setView('calendar')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${view === 'calendar' ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
           >
@@ -134,20 +134,20 @@ export default function TasksPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Task Title</label>
-                <input 
-                  type="text" 
-                  value={title} 
-                  onChange={e => setTitle(e.target.value)} 
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700" 
+                <input
+                  type="text"
+                  value={title}
+                  onChange={e => setTitle(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700"
                   placeholder="e.g. Test Kappa gel formulation"
                   required
                 />
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Category</label>
-                <select 
-                  value={category} 
-                  onChange={e => setCategory(e.target.value as any)} 
+                <select
+                  value={category}
+                  onChange={e => setCategory(e.target.value as any)}
                   className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-450 focus:border-zinc-700"
                 >
                   <option value="Business">Business</option>
@@ -163,9 +163,9 @@ export default function TasksPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Priority</label>
-                <select 
-                  value={priority} 
-                  onChange={e => setPriority(e.target.value as any)} 
+                <select
+                  value={priority}
+                  onChange={e => setPriority(e.target.value as any)}
                   className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-450 focus:border-zinc-700"
                 >
                   <option value="LOW">Low</option>
@@ -175,9 +175,9 @@ export default function TasksPage() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Status</label>
-                <select 
-                  value={status} 
-                  onChange={e => setStatus(e.target.value as any)} 
+                <select
+                  value={status}
+                  onChange={e => setStatus(e.target.value as any)}
                   className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-450 focus:border-zinc-700"
                 >
                   <option value="TODO">To Do</option>
@@ -187,33 +187,33 @@ export default function TasksPage() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Due Date</label>
-                <input 
-                  type="date" 
-                  value={dueDate} 
-                  onChange={e => setDueDate(e.target.value)} 
+                <input
+                  type="date"
+                  value={dueDate}
+                  onChange={e => setDueDate(e.target.value)}
                   className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-450 focus:border-zinc-700"
                 />
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
               <label className="text-xs text-zinc-400 font-medium">Description</label>
-              <textarea 
-                value={description} 
-                onChange={e => setDescription(e.target.value)} 
+              <textarea
+                value={description}
+                onChange={e => setDescription(e.target.value)}
                 className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700 h-20 resize-none"
                 placeholder="Details or notes about this action item..."
               />
             </div>
             <div className="flex justify-end gap-2">
-              <button 
-                type="button" 
-                onClick={() => setIsFormOpen(false)} 
+              <button
+                type="button"
+                onClick={() => setIsFormOpen(false)}
                 className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-850 hover:bg-zinc-800 text-zinc-400"
               >
                 Cancel
               </button>
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white"
               >
                 {editId !== null ? 'Apply Changes' : 'Create Task'}
@@ -260,7 +260,7 @@ export default function TasksPage() {
                         }`}>{task.priority}</span>
                       </div>
                       {col !== 'DONE' && (
-                        <button 
+                        <button
                           onClick={() => moveTaskStatus(task.id, col === 'TODO' ? 'IN_PROGRESS' : 'DONE')}
                           className="mt-2 py-1 bg-zinc-950 hover:bg-zinc-900 text-[9px] font-semibold text-zinc-400 hover:text-zinc-200 rounded border border-zinc-850 transition-colors text-center"
                         >

@@ -36,7 +36,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
     <div className="app-shell flex h-screen w-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] relative">
       {/* Lock Overlay Screen */}
       {isLocked && (
-        <div className="absolute inset-0 bg-[#021E26]/95 backdrop-blur-xl z-[9999] flex flex-col items-center justify-center text-white p-6">
+        <div className="absolute inset-0 bg-[#111111]/95 backdrop-blur-xl z-[9999] flex flex-col items-center justify-center text-white p-6">
           <div className="flex flex-col items-center text-center gap-6 max-w-sm">
             {/* Elegant Monogram Logo */}
             <svg viewBox="0 0 100 100" className="w-20 h-20 text-[#D4A017] animate-pulse">
@@ -47,26 +47,26 @@ export default function ClientShell({ children }: { children: React.ReactNode })
               <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="currentColor" strokeWidth="0.75" transform="rotate(90 50 50)" />
               <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="currentColor" strokeWidth="0.75" transform="rotate(0 50 50)" />
             </svg>
-            
+
             <div className="flex flex-col items-center">
               <h2 className="text-lg font-extrabold tracking-[0.22em] text-white font-serif uppercase">KGOS 2031</h2>
               <span className="text-[9px] text-zinc-400 font-mono tracking-widest uppercase mt-0.5 block">
                 Kumar Gourav
               </span>
-              <span className="text-[8px] text-[#00B4D8] font-mono tracking-[0.2em] uppercase mt-0.5 block font-bold">
+              <span className="text-[8px] text-[#66d9bd] font-mono tracking-[0.2em] uppercase mt-0.5 block font-bold">
                 Operating System Locked
               </span>
             </div>
 
-            <img 
-              src="/avatar_kumar.png" 
-              alt="Kumar Gourav" 
+            <img
+              src="/avatar_kumar.png"
+              alt="Kumar Gourav"
               className="w-20 h-20 rounded-full border border-[#D4A017] object-cover bg-zinc-800 shadow-[0_0_12px_rgba(212,160,23,0.25)]"
             />
 
-            <button 
+            <button
               onClick={() => setLocked(false)}
-              className="mt-2 px-6 py-2.5 bg-[#D4A017] hover:bg-[#D4A017]/90 text-[#021E26] text-[10px] font-mono font-bold rounded-full transition-colors cursor-pointer shadow-md uppercase tracking-wider"
+              className="mt-2 px-6 py-2.5 bg-[#D4A017] hover:bg-[#D4A017]/90 text-[#111111] text-[10px] font-mono font-bold rounded-full transition-colors cursor-pointer shadow-md uppercase tracking-wider"
             >
               Unlock Console
             </button>
@@ -82,13 +82,13 @@ export default function ClientShell({ children }: { children: React.ReactNode })
       {/* Main Panel */}
       <div className="main-area flex-1 flex flex-col min-w-0 h-full relative">
         <Topbar onSearchOpen={() => setCmdOpen(true)} />
-        
+
         {/* Scrollable content area */}
         {/* Add padding bottom to make room for AI Bar */}
-        <div className="main-content flex-1 overflow-y-auto pb-[4rem] p-6 relative">
+        <main id="main-content" className="main-content flex-1 overflow-y-auto pb-[4rem] p-4 sm:p-6 lg:p-8 relative">
           {children}
-        </div>
-        
+        </main>
+
         {/* AI Dock */}
         <AIBar />
       </div>

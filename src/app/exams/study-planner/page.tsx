@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -23,11 +23,11 @@ const SLOTS = [
 ];
 
 const SUBJECT_COLORS: Record<string, string> = {
-  'Food Science': '#006D77',
+  'Food Science': '#10a37f',
   'Food Safety': '#D4A017',
   'Food Microbiology': '#10b981',
   'General Science': '#8b5cf6',
-  'General Awareness': '#00B4D8',
+  'General Awareness': '#66d9bd',
 };
 
 const POMODORO_DURATION = 25 * 60; // 25 minutes in seconds
@@ -77,7 +77,7 @@ function PomodoroTimer({ onComplete }: { onComplete: () => void }) {
   const offset = circ - progress * circ;
   const mm = Math.floor(seconds / 60).toString().padStart(2, '0');
   const ss = (seconds % 60).toString().padStart(2, '0');
-  const color = completed ? '#10b981' : running ? '#D4A017' : '#006D77';
+  const color = completed ? '#10b981' : running ? '#D4A017' : '#10a37f';
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -247,7 +247,7 @@ export default function StudyPlannerPage() {
     return Object.entries(map).map(([name, value]) => ({ name, value }));
   }, [sessions]);
 
-  const PIE_COLORS_LIST = ['#006D77', '#D4A017', '#10b981', '#8b5cf6', '#00B4D8', '#f43f5e'];
+  const PIE_COLORS_LIST = ['#10a37f', '#D4A017', '#10b981', '#8b5cf6', '#66d9bd', '#f43f5e'];
 
   const handleCellClick = (cellKey: string) => {
     setAssignCell(cellKey);
@@ -262,7 +262,7 @@ export default function StudyPlannerPage() {
       [assignCell]: {
         subject: assignSubject,
         examName: exam?.name || '',
-        color: SUBJECT_COLORS[assignSubject] || '#006D77',
+        color: SUBJECT_COLORS[assignSubject] || '#10a37f',
       },
     }));
     setAssignCell(null);

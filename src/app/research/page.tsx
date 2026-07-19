@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type ResearchPaper, type KnowledgeNote } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  Microscope, Plus, BookOpen, Award, GraduationCap, Trash2, Edit2, 
-  ChevronRight, ArrowRight, Eye, Star, FileText, CheckCircle2, 
+import {
+  Microscope, Plus, BookOpen, Award, GraduationCap, Trash2, Edit2,
+  ChevronRight, ArrowRight, Eye, Star, FileText, CheckCircle2,
   Search, Filter, Briefcase, Calendar, Link as LinkIcon, DollarSign, Brain, FileCheck, Clipboard
 } from 'lucide-react';
 
@@ -51,13 +51,13 @@ const PUBLIC_PUBLICATIONS = [
 
 export default function ResearchPage() {
   const [activeTab, setActiveTab] = useState<'papers' | 'projects' | 'phd' | 'publications'>('papers');
-  
+
   // DEXIE Live Queries
   const papers = useLiveQuery(() => db.researchPapers.toArray()) || [];
-  const projects = useLiveQuery(() => 
+  const projects = useLiveQuery(() =>
     db.knowledgeNotes.where('category').equals('Research').toArray()
   ) || [];
-  
+
   // Extract project-tagged and phd-application notes
   const researchProjects = projects.filter(p => p.tags && p.tags.includes('project'));
   const phdApplications = projects.filter(p => p.tags && p.tags.includes('phd-application'));
@@ -165,7 +165,7 @@ export default function ResearchPage() {
     const sentences = p.abstract.match(/[^.!?]+[.!?]+/g) || [p.abstract];
     const bulletPoints = sentences.slice(0, 3).map(s => `• ${s.trim()}`).join('\n');
     const finalSummary = `AI-GENERATED SYNTHESIS (SIMULATED GPT-4o):\n\nKey Core Findings:\n${bulletPoints}\n\nRelevance to KAFS:\n• Establishes baseline formulation bounds for ${p.topic}.\n• Highlights critical processing parameters for seaweed-derived stabilizers.`;
-    
+
     setAiSummaryContent(finalSummary);
     setAiSummaryPaperId(p.id || null);
   };
@@ -250,7 +250,7 @@ export default function ResearchPage() {
 
   // Statement editor state
   const [statementText, setStatementText] = useState('Kumar Gourav - Statement of Purpose Draft. My research focus is on the molecular dynamics of carrageenan fractions and their synergistic gelation profiles with plant proteins. Over the next 5 years, I plan to develop next-generation food hydrocolloids that are resilient to thermal pasteurization and exhibit low syneresis. Kumar Advanced Food Systems (KAFS) serves as my private experimental lab...');
-  
+
   const handleUniSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!uniName.trim()) return;
@@ -326,7 +326,7 @@ export default function ResearchPage() {
   }))];
 
   const totalCitations = allPubs.reduce((acc, curr) => acc + curr.citations, 0);
-  
+
   // Simple h-index calculator: sort citations descending, find where citations >= index
   const sortedCits = allPubs.map(p => p.citations).sort((a, b) => b - a);
   let hIndex = 0;
@@ -340,7 +340,7 @@ export default function ResearchPage() {
 
   // Filter papers
   const filteredPapers = papers.filter(p => {
-    const matchesSearch = p.title.toLowerCase().includes(paperSearchQuery.toLowerCase()) || 
+    const matchesSearch = p.title.toLowerCase().includes(paperSearchQuery.toLowerCase()) ||
                           (p.abstract && p.abstract.toLowerCase().includes(paperSearchQuery.toLowerCase())) ||
                           (p.authors && p.authors.toLowerCase().includes(paperSearchQuery.toLowerCase()));
     const matchesTopic = paperFilterTopic === 'All' || p.topic === paperFilterTopic;
@@ -349,30 +349,30 @@ export default function ResearchPage() {
   });
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">KAFS RESEARCH MATRIX</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">KAFS RESEARCH MATRIX</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 tracking-wider flex items-center gap-3">
-            <Microscope className="w-8 h-8 text-[#00B4D8]" />
+            <Microscope className="w-8 h-8 text-[#66d9bd]" />
             RESEARCH OS
           </h1>
           <p className="text-sm text-slate-400 mt-1 max-w-xl">
             Integrate literature, manage research projects, track PhD applications and index publication citations.
           </p>
         </div>
-        
+
         {/* Navigation Tabs */}
-        <div className="flex bg-[#0F172A] border border-slate-800 p-1.5 rounded-xl">
+        <div className="flex bg-[#202020] border border-slate-800 p-1.5 rounded-xl">
           {(['papers', 'projects', 'phd', 'publications'] as const).map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                activeTab === tab 
-                  ? 'bg-gradient-to-r from-[#006D77] to-[#00B4D8] text-white shadow-md' 
+                activeTab === tab
+                  ? 'bg-gradient-to-r from-[#10a37f] to-[#66d9bd] text-white shadow-md'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -384,12 +384,12 @@ export default function ResearchPage() {
 
       {/* CORE WORKSPACE GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        
+
         {/* SIDEBAR STATISTICS */}
         <div className="lg:col-span-1 flex flex-col gap-6">
           <Card header={<span className="text-xs font-mono tracking-widest text-[#D4A017] uppercase">System Overview</span>}>
             <div className="flex flex-col gap-4">
-              <div className="border-l-2 border-[#00B4D8] pl-3 py-1">
+              <div className="border-l-2 border-[#66d9bd] pl-3 py-1">
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Total Literature</span>
                 <span className="text-2xl font-bold text-slate-100">{totalPapers} Papers</span>
               </div>
@@ -401,7 +401,7 @@ export default function ResearchPage() {
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Summarized & Synced</span>
                 <span className="text-2xl font-bold text-slate-100">{summarizedPapers} Papers</span>
               </div>
-              <div className="border-l-2 border-[#006D77] pl-3 py-1">
+              <div className="border-l-2 border-[#10a37f] pl-3 py-1">
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Active Projects</span>
                 <span className="text-2xl font-bold text-slate-100">{activeProjectsCount} Milestones</span>
               </div>
@@ -413,10 +413,10 @@ export default function ResearchPage() {
           </Card>
 
           {/* Quick link shortcuts */}
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl p-5 flex flex-col gap-4">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl p-5 flex flex-col gap-4">
             <h4 className="text-xs font-mono font-bold uppercase text-slate-400 tracking-wider">Quick Actions</h4>
             {activeTab === 'papers' && (
-              <button 
+              <button
                 onClick={() => { setPaperEditId(null); setIsPaperModalOpen(true); }}
                 className="w-full btn-primary text-xs text-center flex items-center justify-center gap-2"
               >
@@ -424,7 +424,7 @@ export default function ResearchPage() {
               </button>
             )}
             {activeTab === 'projects' && (
-              <button 
+              <button
                 onClick={() => { setProjectEditId(null); setIsProjectModalOpen(true); }}
                 className="w-full btn-primary text-xs text-center flex items-center justify-center gap-2"
               >
@@ -432,16 +432,16 @@ export default function ResearchPage() {
               </button>
             )}
             {activeTab === 'phd' && (
-              <button 
+              <button
                 onClick={() => { setUniEditId(null); setIsPhdModalOpen(true); }}
                 className="w-full btn-primary text-xs text-center flex items-center justify-center gap-2"
               >
                 <Plus className="w-4 h-4" /> Add University Target
               </button>
             )}
-            <a 
+            <a
               href="/research/papers"
-              className="w-full border border-[#00B4D8]/20 bg-[#00B4D8]/5 text-[#00B4D8] hover:bg-[#00B4D8]/10 text-xs py-2.5 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all text-center"
+              className="w-full border border-[#66d9bd]/20 bg-[#66d9bd]/5 text-[#66d9bd] hover:bg-[#66d9bd]/10 text-xs py-2.5 rounded-lg font-semibold flex items-center justify-center gap-2 transition-all text-center"
             >
               <FileText className="w-4 h-4" /> Open Papers Library →
             </a>
@@ -454,9 +454,9 @@ export default function ResearchPage() {
           {/* TAB 1: PAPERS VIEW */}
           {activeTab === 'papers' && (
             <div className="flex flex-col gap-6">
-              
+
               {/* Filter controls */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-[#0F172A] p-4 rounded-xl border border-slate-800">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-[#202020] p-4 rounded-xl border border-slate-800">
                 <div className="relative md:col-span-2">
                   <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-500" />
                   <input
@@ -464,14 +464,14 @@ export default function ResearchPage() {
                     placeholder="Search titles, abstracts, authors..."
                     value={paperSearchQuery}
                     onChange={e => setPaperSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700"
+                    className="w-full pl-9 pr-4 py-2 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700"
                   />
                 </div>
                 <div>
                   <select
                     value={paperFilterTopic}
                     onChange={e => setPaperFilterTopic(e.target.value)}
-                    className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                    className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                   >
                     <option value="All">All Topics</option>
                     {TOPICS.map(topic => (
@@ -483,7 +483,7 @@ export default function ResearchPage() {
                   <select
                     value={paperFilterStatus}
                     onChange={e => setPaperFilterStatus(e.target.value)}
-                    className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                    className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                   >
                     <option value="All">All Statuses</option>
                     <option value="Planned">Planned</option>
@@ -500,10 +500,10 @@ export default function ResearchPage() {
               <div className="grid grid-cols-1 gap-4">
                 {filteredPapers.length > 0 ? (
                   filteredPapers.map(paper => (
-                    <div key={paper.id} className="bg-[#0F172A] border border-slate-850 hover:border-slate-750 transition-all rounded-xl p-5 flex flex-col md:flex-row justify-between gap-4">
+                    <div key={paper.id} className="bg-[#202020] border border-slate-850 hover:border-slate-750 transition-all rounded-xl p-5 flex flex-col md:flex-row justify-between gap-4">
                       <div className="flex-1 flex flex-col gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2 py-0.5 text-[9px] font-mono tracking-wider bg-[#006D77]/20 border border-[#006D77]/30 text-[#00B4D8] rounded">
+                          <span className="px-2 py-0.5 text-[9px] font-mono tracking-wider bg-[#10a37f]/20 border border-[#10a37f]/30 text-[#66d9bd] rounded">
                             {paper.topic}
                           </span>
                           <span className={`px-2 py-0.5 text-[9px] font-mono tracking-wider rounded border ${
@@ -517,18 +517,18 @@ export default function ResearchPage() {
                             <span className="text-[10px] text-slate-500 font-mono">DOI: {paper.doi}</span>
                           )}
                         </div>
-                        
+
                         <h3 className="text-base font-bold text-slate-100 font-serif leading-snug">{paper.title}</h3>
                         <p className="text-xs text-slate-400 italic">Authors: {paper.authors || 'Unknown'}</p>
-                        
+
                         {paper.abstract && (
-                          <div className="text-xs text-slate-400 line-clamp-3 bg-[#0B1220]/50 p-3 rounded-lg border border-slate-850">
+                          <div className="text-xs text-slate-400 line-clamp-3 bg-[#171717]/50 p-3 rounded-lg border border-slate-850">
                             <strong>Abstract Preview:</strong> {paper.abstract}
                           </div>
                         )}
 
                         {aiSummaryPaperId === paper.id && (
-                          <div className="text-xs bg-[#1A2332]/50 p-4 border border-[#00B4D8]/20 rounded-lg text-[#00B4D8] font-mono whitespace-pre-line animate-fade-in">
+                          <div className="text-xs bg-[#1A2332]/50 p-4 border border-[#66d9bd]/20 rounded-lg text-[#66d9bd] font-mono whitespace-pre-line animate-fade-in">
                             {aiSummaryContent}
                           </div>
                         )}
@@ -542,20 +542,20 @@ export default function ResearchPage() {
                         </div>
 
                         <div className="flex flex-wrap gap-2 justify-end">
-                          <button 
+                          <button
                             onClick={() => generateAISummary(paper)}
                             className="bg-slate-800 hover:bg-slate-750 text-slate-200 text-[10px] px-2 py-1 rounded font-mono border border-slate-700 cursor-pointer flex items-center gap-1"
                           >
-                            <Brain className="w-3 h-3 text-[#00B4D8]" /> AI Summary
+                            <Brain className="w-3 h-3 text-[#66d9bd]" /> AI Summary
                           </button>
-                          <button 
+                          <button
                             onClick={() => handleEditPaper(paper)}
                             className="bg-slate-800 hover:bg-slate-750 text-slate-300 text-[10px] p-1.5 rounded cursor-pointer"
                             title="Edit"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
-                          <button 
+                          <button
                             onClick={() => handleDeletePaper(paper.id!)}
                             className="bg-[#DC2626]/10 hover:bg-[#DC2626]/20 text-red-400 text-[10px] p-1.5 rounded cursor-pointer"
                             title="Delete"
@@ -567,7 +567,7 @@ export default function ResearchPage() {
                     </div>
                   ))
                 ) : (
-                  <div className="bg-[#0F172A] border border-slate-850 p-12 text-center text-slate-400 rounded-xl text-xs">
+                  <div className="bg-[#202020] border border-slate-850 p-12 text-center text-slate-400 rounded-xl text-xs">
                     No papers found matching filters or search queries. Click "Add Literature" to insert record.
                   </div>
                 )}
@@ -589,7 +589,7 @@ export default function ResearchPage() {
                   });
 
                   return (
-                    <div key={stage} className="bg-[#0F172A] border border-slate-850 rounded-xl p-3 flex flex-col gap-3 min-h-[300px]">
+                    <div key={stage} className="bg-[#202020] border border-slate-850 rounded-xl p-3 flex flex-col gap-3 min-h-[300px]">
                       <div className="flex justify-between items-center border-b border-slate-800 pb-2">
                         <span className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">{stage}</span>
                         <span className="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded text-[10px] font-bold">
@@ -605,23 +605,23 @@ export default function ResearchPage() {
                           } catch {}
 
                           return (
-                            <div key={p.id} className="bg-[#0B1220] border border-slate-800 hover:border-slate-700 p-3 rounded-lg flex flex-col gap-2 transition-all">
+                            <div key={p.id} className="bg-[#171717] border border-slate-800 hover:border-slate-700 p-3 rounded-lg flex flex-col gap-2 transition-all">
                               <h4 className="text-xs font-bold text-slate-200 font-serif leading-tight">{p.title}</h4>
                               <p className="text-[10px] text-slate-400 line-clamp-2">{details.description}</p>
-                              
+
                               <div className="flex justify-between items-center text-[9px] font-mono text-slate-500 pt-2 border-t border-slate-850/50">
                                 <span>{details.targetJournal || 'No Target'}</span>
                                 <span>{details.timeline || 'No Date'}</span>
                               </div>
 
                               <div className="flex justify-end gap-1.5 pt-1.5">
-                                <button 
+                                <button
                                   onClick={() => handleEditProject(p)}
-                                  className="text-[9px] text-[#00B4D8] hover:underline cursor-pointer"
+                                  className="text-[9px] text-[#66d9bd] hover:underline cursor-pointer"
                                 >
                                   Edit
                                 </button>
-                                <button 
+                                <button
                                   onClick={async () => {
                                     if(confirm('Delete this project milestone?')) await db.knowledgeNotes.delete(p.id!);
                                   }}
@@ -644,7 +644,7 @@ export default function ResearchPage() {
           {/* TAB 3: PhD TRACKER VIEW */}
           {activeTab === 'phd' && (
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-              
+
               {/* Left Column: Applications Table & List */}
               <div className="xl:col-span-2 flex flex-col gap-6">
                 <Card header={<span className="text-sm font-semibold text-slate-200">University Application Targets</span>}>
@@ -699,7 +699,7 @@ export default function ResearchPage() {
                                       setUniStatus(data.status as any);
                                       setIsPhdModalOpen(true);
                                     }}
-                                    className="text-[10px] text-[#00B4D8] hover:underline cursor-pointer"
+                                    className="text-[10px] text-[#66d9bd] hover:underline cursor-pointer"
                                   >
                                     Edit
                                   </button>
@@ -740,7 +740,7 @@ export default function ResearchPage() {
                       .filter(a => a.deadline)
                       .sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime())
                       .map((a, idx) => (
-                        <div key={idx} className="flex gap-4 items-center bg-[#0B1220] border border-slate-850 p-3 rounded-lg">
+                        <div key={idx} className="flex gap-4 items-center bg-[#171717] border border-slate-850 p-3 rounded-lg">
                           <Calendar className="w-5 h-5 text-slate-500" />
                           <div className="flex-1">
                             <span className="text-xs font-bold text-slate-200 block">{a.title}</span>
@@ -762,7 +762,7 @@ export default function ResearchPage() {
                     <textarea
                       value={statementText}
                       onChange={e => setStatementText(e.target.value)}
-                      className="w-full h-44 bg-[#0B1220] border border-slate-800 rounded-lg p-3 text-xs outline-none text-slate-300 focus:border-slate-700 leading-relaxed font-mono"
+                      className="w-full h-44 bg-[#171717] border border-slate-800 rounded-lg p-3 text-xs outline-none text-slate-300 focus:border-slate-700 leading-relaxed font-mono"
                     />
                     <div className="flex justify-between items-center text-[10px] text-slate-500 font-mono">
                       <span>Characters: {statementText.length}</span>
@@ -779,7 +779,7 @@ export default function ResearchPage() {
                       placeholder="Scholarship Name"
                       value={fundName}
                       onChange={e => setFundName(e.target.value)}
-                      className="w-full bg-[#0B1220] border border-slate-800 rounded p-2 text-xs text-slate-200"
+                      className="w-full bg-[#171717] border border-slate-800 rounded p-2 text-xs text-slate-200"
                       required
                     />
                     <div className="grid grid-cols-2 gap-2">
@@ -788,13 +788,13 @@ export default function ResearchPage() {
                         placeholder="Amount (e.g. $40k/yr)"
                         value={fundAmount}
                         onChange={e => setFundAmount(e.target.value)}
-                        className="bg-[#0B1220] border border-slate-800 rounded p-2 text-xs text-slate-200"
+                        className="bg-[#171717] border border-slate-800 rounded p-2 text-xs text-slate-200"
                       />
                       <input
                         type="date"
                         value={fundDeadline}
                         onChange={e => setFundDeadline(e.target.value)}
-                        className="bg-[#0B1220] border border-slate-800 rounded p-2 text-xs text-slate-200 font-mono"
+                        className="bg-[#171717] border border-slate-800 rounded p-2 text-xs text-slate-200 font-mono"
                       />
                     </div>
                     <button type="submit" className="btn-primary py-1.5 text-xs">
@@ -808,7 +808,7 @@ export default function ResearchPage() {
                       try { data = JSON.parse(s.content || '{}'); } catch {}
 
                       return (
-                        <div key={s.id} className="p-2 border border-slate-850 bg-[#0B1220] rounded flex justify-between items-center text-xs">
+                        <div key={s.id} className="p-2 border border-slate-850 bg-[#171717] rounded flex justify-between items-center text-xs">
                           <div>
                             <span className="font-semibold text-slate-200 block">{s.title}</span>
                             <span className="text-[10px] text-slate-500 font-mono">Amt: {data.amount} • Deadline: {data.deadline}</span>
@@ -829,18 +829,18 @@ export default function ResearchPage() {
           {/* TAB 4: PUBLICATIONS VIEW */}
           {activeTab === 'publications' && (
             <div className="flex flex-col gap-6">
-              
+
               {/* Analytics row */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-[#0F172A] border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                <div className="bg-[#202020] border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-sm">
                   <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-1">TOTAL CITATIONS</span>
                   <span className="text-4xl font-serif font-bold text-[#D4A017]">{totalCitations}</span>
                 </div>
-                <div className="bg-[#0F172A] border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                <div className="bg-[#202020] border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-sm">
                   <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-1">H-INDEX SCORE</span>
-                  <span className="text-4xl font-serif font-bold text-[#00B4D8]">{hIndex}</span>
+                  <span className="text-4xl font-serif font-bold text-[#66d9bd]">{hIndex}</span>
                 </div>
-                <div className="bg-[#0F172A] border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                <div className="bg-[#202020] border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-sm">
                   <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-1">TOTAL PORTFOLIO</span>
                   <span className="text-4xl font-serif font-bold text-emerald-400">{allPubs.length} Works</span>
                 </div>
@@ -865,7 +865,7 @@ export default function ResearchPage() {
                           </span>
                         </div>
                         {pub.abstract && (
-                          <p className="text-xs text-slate-400 bg-[#0B1220] border border-slate-850 p-3 rounded-lg leading-relaxed">
+                          <p className="text-xs text-slate-400 bg-[#171717] border border-slate-850 p-3 rounded-lg leading-relaxed">
                             {pub.abstract}
                           </p>
                         )}
@@ -885,13 +885,13 @@ export default function ResearchPage() {
       {/* PAPER ADD/EDIT MODAL */}
       {isPaperModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-2xl p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-2xl p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {paperEditId !== null ? 'Modify Literature Record' : 'Index New Research Literature'}
               </h3>
-              <button 
-                onClick={() => setIsPaperModalOpen(false)} 
+              <button
+                onClick={() => setIsPaperModalOpen(false)}
                 className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer"
               >
                 ✕ Close
@@ -906,7 +906,7 @@ export default function ResearchPage() {
                     type="text"
                     value={paperTitle}
                     onChange={e => setPaperTitle(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
                     placeholder="e.g. Synergistic effects of alginate mixtures"
                     required
                   />
@@ -917,7 +917,7 @@ export default function ResearchPage() {
                     type="text"
                     value={paperAuthors}
                     onChange={e => setPaperAuthors(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
                     placeholder="e.g. Kumar Gourav, A. Gupta"
                   />
                 </div>
@@ -930,7 +930,7 @@ export default function ResearchPage() {
                     type="text"
                     value={paperJournal}
                     onChange={e => setPaperJournal(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                     placeholder="e.g. Food Hydrocolloids"
                   />
                 </div>
@@ -940,7 +940,7 @@ export default function ResearchPage() {
                     type="text"
                     value={paperYear}
                     onChange={e => setPaperYear(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -949,7 +949,7 @@ export default function ResearchPage() {
                     type="text"
                     value={paperDoi}
                     onChange={e => setPaperDoi(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                     placeholder="e.g. 10.1016/..."
                   />
                 </div>
@@ -959,7 +959,7 @@ export default function ResearchPage() {
                     type="number"
                     value={paperCitations}
                     onChange={e => setPaperCitations(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                   />
                 </div>
               </div>
@@ -970,7 +970,7 @@ export default function ResearchPage() {
                   <select
                     value={paperTopic}
                     onChange={e => setPaperTopic(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
                   >
                     {TOPICS.map(t => (
                       <option key={t} value={t}>{t}</option>
@@ -982,7 +982,7 @@ export default function ResearchPage() {
                   <select
                     value={paperStatus}
                     onChange={e => setPaperStatus(e.target.value as any)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
                   >
                     <option value="Planned">Planned</option>
                     <option value="Reading">Reading</option>
@@ -999,7 +999,7 @@ export default function ResearchPage() {
                 <textarea
                   value={paperAbstract}
                   onChange={e => setPaperAbstract(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 h-28 text-xs text-slate-200 focus:border-zinc-700 outline-none resize-none leading-relaxed font-mono"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 h-28 text-xs text-slate-200 focus:border-zinc-700 outline-none resize-none leading-relaxed font-mono"
                   placeholder="Paste abstract or outline key scientific equations and sensory properties here..."
                 />
               </div>
@@ -1027,7 +1027,7 @@ export default function ResearchPage() {
       {/* PROJECT ADD/EDIT MODAL */}
       {isProjectModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {projectEditId !== null ? 'Modify Research Project' : 'Log New Research Milestone'}
@@ -1044,7 +1044,7 @@ export default function ResearchPage() {
                   type="text"
                   value={projectTitle}
                   onChange={e => setProjectTitle(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                   placeholder="e.g. Rheological studies of Carrageenan Blends"
                   required
                 />
@@ -1054,7 +1054,7 @@ export default function ResearchPage() {
                 <textarea
                   value={projectDesc}
                   onChange={e => setProjectDesc(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 h-20 text-xs text-slate-200 resize-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 h-20 text-xs text-slate-200 resize-none"
                   placeholder="Objectives, methodologies..."
                 />
               </div>
@@ -1065,7 +1065,7 @@ export default function ResearchPage() {
                     type="text"
                     value={projectJournal}
                     onChange={e => setProjectJournal(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                     placeholder="e.g. Food Tech"
                   />
                 </div>
@@ -1075,7 +1075,7 @@ export default function ResearchPage() {
                     type="text"
                     value={projectTimeline}
                     onChange={e => setProjectTimeline(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                     placeholder="e.g. Q3 2026"
                   />
                 </div>
@@ -1085,7 +1085,7 @@ export default function ResearchPage() {
                 <select
                   value={projectStatus}
                   onChange={e => setProjectStatus(e.target.value as any)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-300"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-300"
                 >
                   <option value="Idea">Idea</option>
                   <option value="Literature Review">Literature Review</option>
@@ -1112,7 +1112,7 @@ export default function ResearchPage() {
       {/* PhD TRACKER TARGET MODAL */}
       {isPhdModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {uniEditId !== null ? 'Modify target University' : 'Index new target University'}
@@ -1129,7 +1129,7 @@ export default function ResearchPage() {
                   type="text"
                   value={uniName}
                   onChange={e => setUniName(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                   placeholder="e.g. IIT Kharagpur"
                   required
                 />
@@ -1141,7 +1141,7 @@ export default function ResearchPage() {
                     type="text"
                     value={uniCountry}
                     onChange={e => setUniCountry(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                     placeholder="e.g. India"
                   />
                 </div>
@@ -1151,7 +1151,7 @@ export default function ResearchPage() {
                     type="text"
                     value={uniProgram}
                     onChange={e => setUniProgram(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                     placeholder="e.g. Food Technology"
                   />
                 </div>
@@ -1163,7 +1163,7 @@ export default function ResearchPage() {
                     type="text"
                     value={uniProf}
                     onChange={e => setUniProf(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                     placeholder="e.g. Dr. A. Sen"
                   />
                 </div>
@@ -1173,7 +1173,7 @@ export default function ResearchPage() {
                     type="email"
                     value={uniEmail}
                     onChange={e => setUniEmail(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200"
                     placeholder="e.g. asen@iit.ac.in"
                   />
                 </div>
@@ -1185,7 +1185,7 @@ export default function ResearchPage() {
                     type="date"
                     value={uniDeadline}
                     onChange={e => setUniDeadline(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 font-mono"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 font-mono"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -1193,7 +1193,7 @@ export default function ResearchPage() {
                   <select
                     value={uniStatus}
                     onChange={e => setUniStatus(e.target.value as any)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-300"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-300"
                   >
                     <option value="Researching">Researching</option>
                     <option value="Contacted">Contacted</option>

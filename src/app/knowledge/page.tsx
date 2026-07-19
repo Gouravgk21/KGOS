@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type KnowledgeNode } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  Network, Plus, Search, Trash2, Edit, Tag, ZoomIn, ZoomOut, RotateCcw, 
+import {
+  Network, Plus, Search, Trash2, Edit, Tag, ZoomIn, ZoomOut, RotateCcw,
   User, Microscope, Building, BookOpen, GraduationCap, Lightbulb, FileText, Briefcase, Link2
 } from 'lucide-react';
 
@@ -34,7 +34,7 @@ interface PhysicsNode {
 
 export default function KnowledgeGraphPage() {
   const nodes = useLiveQuery(() => db.knowledgeNodes.toArray()) || [];
-  
+
   // Left Panel list states
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTypeFilter, setSelectedTypeFilter] = useState('All');
@@ -76,13 +76,13 @@ export default function KnowledgeGraphPage() {
           { title: 'LinkedIn Brand', type: 'Idea' as const, content: 'Thought leadership content factory.', tags: 'marketing,linkedIn', linkedIds: '[]', createdAt: new Date().toISOString() },
           { title: 'Health & Energy', type: 'Idea' as const, content: 'Sleep tracking, hydration, and gym velocity logs.', tags: 'health,biohacking', linkedIds: '[]', createdAt: new Date().toISOString() }
         ];
-        
+
         const ids: number[] = [];
         for (const node of starterNodes) {
           const id = await db.knowledgeNodes.add(node);
           ids.push(id as number);
         }
-        
+
         // Connect Kumar Gourav to all others
         const founderId = ids[0];
         const connections = ids.slice(1);
@@ -159,7 +159,7 @@ export default function KnowledgeGraphPage() {
           const dx = nodeB.x - nodeA.x;
           const dy = nodeB.y - nodeA.y;
           const dist = Math.sqrt(dx * dx + dy * dy) || 0.1;
-          
+
           if (dist < 320) {
             const force = kRepulsion / (dist * dist);
             const ax = force * (dx / dist);
@@ -275,7 +275,7 @@ export default function KnowledgeGraphPage() {
         // Main circle
         ctx.beginPath();
         ctx.arc(node.x, node.y, 18, 0, Math.PI * 2);
-        ctx.fillStyle = isDragged ? '#1a2332' : '#0F172A';
+        ctx.fillStyle = isDragged ? '#2a2a2a' : '#202020';
         ctx.fill();
         ctx.strokeStyle = color;
         ctx.lineWidth = 3;
@@ -336,7 +336,7 @@ export default function KnowledgeGraphPage() {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
-    
+
     // Transform coordinates based on zoom and pan
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
@@ -350,7 +350,7 @@ export default function KnowledgeGraphPage() {
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const pos = getCanvasMousePos(e);
     const sNodes = simNodesRef.current;
-    
+
     // Check if clicked a node
     const hitNode = sNodes.find(node => {
       const dx = node.x - pos.x;
@@ -410,7 +410,7 @@ export default function KnowledgeGraphPage() {
 
     if (editId !== null) {
       await db.knowledgeNodes.update(editId, data);
-      
+
       // Update active selected node view
       if (selectedNode?.id === editId) {
         setSelectedNode({ ...selectedNode, ...data });
@@ -443,7 +443,7 @@ export default function KnowledgeGraphPage() {
   const handleDelete = async (id: number) => {
     if (confirm('Delete this knowledge node? This will clear its connections as well.')) {
       await db.knowledgeNodes.delete(id);
-      
+
       // Clean up linked connections in other nodes
       const allNodes = await db.knowledgeNodes.toArray();
       for (const node of allNodes) {
@@ -494,13 +494,13 @@ export default function KnowledgeGraphPage() {
     // Refresh active selected view
     const updatedFrom = await db.knowledgeNodes.get(fromId);
     if (updatedFrom) setSelectedNode(updatedFrom);
-    
+
     setTargetConnectId('');
   };
 
   // Search filter list
   const filteredNodes = nodes.filter(n => {
-    const matchesSearch = n.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    const matchesSearch = n.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           (n.content && n.content.toLowerCase().includes(searchQuery.toLowerCase())) ||
                           (n.tags && n.tags.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesType = selectedTypeFilter === 'All' || n.type === selectedTypeFilter;
@@ -508,14 +508,14 @@ export default function KnowledgeGraphPage() {
   });
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Obsidian Brain Synapses</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Obsidian Brain Synapses</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <Network className="w-8 h-8 text-[#00B4D8]" />
+            <Network className="w-8 h-8 text-[#66d9bd]" />
             KNOWLEDGE GRAPH ENGINE
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -533,12 +533,12 @@ export default function KnowledgeGraphPage() {
 
       {/* Main Display Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
-        
+
         {/* Left Panel: Search & List (3/10 width) */}
-        <div className="lg:col-span-3 flex flex-col gap-4 bg-[#0F172A] p-4 rounded-2xl border border-slate-850 h-[600px]">
+        <div className="lg:col-span-3 flex flex-col gap-4 bg-[#202020] p-4 rounded-2xl border border-slate-850 h-[600px]">
           <div className="flex flex-col gap-3">
             <h3 className="text-xs font-mono font-bold uppercase text-slate-400 tracking-wider">Concept Node Registry</h3>
-            
+
             <div className="relative">
               <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-slate-500" />
               <input
@@ -546,7 +546,7 @@ export default function KnowledgeGraphPage() {
                 placeholder="Search nodes..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700 font-mono"
+                className="w-full pl-9 pr-3 py-1.5 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700 font-mono"
               />
             </div>
 
@@ -554,7 +554,7 @@ export default function KnowledgeGraphPage() {
               <select
                 value={selectedTypeFilter}
                 onChange={e => setSelectedTypeFilter(e.target.value)}
-                className="w-full py-1.5 px-2.5 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                className="w-full py-1.5 px-2.5 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
               >
                 <option value="All">All Types</option>
                 {Object.keys(NODE_COLORS).map(type => (
@@ -567,8 +567,8 @@ export default function KnowledgeGraphPage() {
           {/* Node Legend */}
           <div className="flex flex-wrap gap-1.5 border-t border-b border-slate-850 py-2.5 my-1">
             {Object.entries(NODE_COLORS).map(([type, color]) => (
-              <span 
-                key={type} 
+              <span
+                key={type}
                 onClick={() => setSelectedTypeFilter(type)}
                 className="text-[8px] font-semibold font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border border-slate-800 cursor-pointer hover:bg-slate-800"
                 style={{ borderLeft: `3px solid ${color}` }}
@@ -583,7 +583,7 @@ export default function KnowledgeGraphPage() {
             {filteredNodes.map(n => {
               const color = NODE_COLORS[n.type] || '#fff';
               const isSelected = selectedNode?.id === n.id;
-              
+
               return (
                 <div
                   key={n.id}
@@ -600,13 +600,13 @@ export default function KnowledgeGraphPage() {
                     }
                   }}
                   className={`p-2.5 border rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-all ${
-                    isSelected 
-                      ? 'bg-slate-900 border-[#00B4D8]/30 shadow-md' 
-                      : 'bg-[#0B1220]/60 border-slate-850 hover:border-slate-800'
+                    isSelected
+                      ? 'bg-slate-900 border-[#66d9bd]/30 shadow-md'
+                      : 'bg-[#171717]/60 border-slate-850 hover:border-slate-800'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 overflow-hidden">
-                    <span 
+                    <span
                       className="w-2 h-2 rounded-full flex-shrink-0"
                       style={{ backgroundColor: color }}
                     />
@@ -627,20 +627,20 @@ export default function KnowledgeGraphPage() {
         </div>
 
         {/* Center: Graph Canvas (7/10 width) */}
-        <div className="lg:col-span-5 flex flex-col gap-4 bg-[#0F172A] p-4 rounded-2xl border border-slate-850 h-[600px] relative overflow-hidden">
-          
+        <div className="lg:col-span-5 flex flex-col gap-4 bg-[#202020] p-4 rounded-2xl border border-slate-850 h-[600px] relative overflow-hidden">
+
           {/* Simulation HUD Toolbar */}
           <div className="absolute top-4 right-4 z-10 flex gap-2">
             <button
               onClick={() => setZoom(z => Math.min(2, z + 0.1))}
-              className="p-1.5 bg-[#0B1220] border border-slate-800 rounded hover:bg-slate-800 cursor-pointer"
+              className="p-1.5 bg-[#171717] border border-slate-800 rounded hover:bg-slate-800 cursor-pointer"
               title="Zoom In"
             >
               <ZoomIn className="w-4 h-4 text-slate-300" />
             </button>
             <button
               onClick={() => setZoom(z => Math.max(0.5, z - 0.1))}
-              className="p-1.5 bg-[#0B1220] border border-slate-800 rounded hover:bg-slate-800 cursor-pointer"
+              className="p-1.5 bg-[#171717] border border-slate-800 rounded hover:bg-slate-800 cursor-pointer"
               title="Zoom Out"
             >
               <ZoomOut className="w-4 h-4 text-slate-300" />
@@ -650,7 +650,7 @@ export default function KnowledgeGraphPage() {
                 setZoom(1);
                 setPan({ x: 0, y: 0 });
               }}
-              className="p-1.5 bg-[#0B1220] border border-slate-800 rounded hover:bg-slate-800 cursor-pointer"
+              className="p-1.5 bg-[#171717] border border-slate-800 rounded hover:bg-slate-800 cursor-pointer"
               title="Reset View"
             >
               <RotateCcw className="w-4 h-4 text-slate-300" />
@@ -658,11 +658,11 @@ export default function KnowledgeGraphPage() {
           </div>
 
           {/* Node count stats */}
-          <div className="absolute bottom-4 left-4 z-10 text-[10px] font-mono text-slate-500 bg-[#0B1220]/80 px-2 py-1 rounded">
+          <div className="absolute bottom-4 left-4 z-10 text-[10px] font-mono text-slate-500 bg-[#171717]/80 px-2 py-1 rounded">
             System Graph: {nodes.length} Nodes | Zoom: {Math.round(zoom * 100)}%
           </div>
 
-          <div className="flex-1 w-full bg-[#0B1220]/60 rounded-xl border border-slate-900 cursor-grab active:cursor-grabbing">
+          <div className="flex-1 w-full bg-[#171717]/60 rounded-xl border border-slate-900 cursor-grab active:cursor-grabbing">
             <canvas
               ref={canvasRef}
               onMouseDown={handleMouseDown}
@@ -675,14 +675,14 @@ export default function KnowledgeGraphPage() {
         </div>
 
         {/* Right Panel: Selection & Connections (2/10 width) */}
-        <div className="lg:col-span-2 flex flex-col gap-4 bg-[#0F172A] p-4 rounded-2xl border border-slate-850 h-[600px] overflow-y-auto scrollbar-thin">
-          
+        <div className="lg:col-span-2 flex flex-col gap-4 bg-[#202020] p-4 rounded-2xl border border-slate-850 h-[600px] overflow-y-auto scrollbar-thin">
+
           {selectedNode ? (
             <div className="flex flex-col gap-4 text-xs">
               <div className="flex justify-between items-start border-b border-slate-850 pb-3">
                 <div>
                   <h3 className="text-sm font-bold font-serif text-slate-200">{selectedNode.title}</h3>
-                  <span 
+                  <span
                     className="inline-block text-[8px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border border-slate-800 mt-1"
                     style={{ borderLeft: `3px solid ${NODE_COLORS[selectedNode.type] || '#fff'}`, color: NODE_COLORS[selectedNode.type] }}
                   >
@@ -694,7 +694,7 @@ export default function KnowledgeGraphPage() {
               {/* Notes content */}
               <div className="flex flex-col gap-1">
                 <span className="text-[9px] font-mono text-slate-500 uppercase">Description / Content</span>
-                <p className="bg-[#0B1220]/60 border border-slate-850 p-2.5 rounded-lg text-slate-300 leading-relaxed max-h-[140px] overflow-y-auto scrollbar-thin">
+                <p className="bg-[#171717]/60 border border-slate-850 p-2.5 rounded-lg text-slate-300 leading-relaxed max-h-[140px] overflow-y-auto scrollbar-thin">
                   {selectedNode.content || 'No details provided.'}
                 </p>
               </div>
@@ -705,7 +705,7 @@ export default function KnowledgeGraphPage() {
                   <span className="text-[9px] font-mono text-slate-500 uppercase">Tags</span>
                   <div className="flex flex-wrap gap-1">
                     {selectedNode.tags.split(',').map((t, idx) => (
-                      <span key={idx} className="px-1.5 py-0.5 rounded bg-[#0B1220] border border-slate-850 text-[9px] font-mono text-slate-400">
+                      <span key={idx} className="px-1.5 py-0.5 rounded bg-[#171717] border border-slate-850 text-[9px] font-mono text-slate-400">
                         {t.trim()}
                       </span>
                     ))}
@@ -726,14 +726,14 @@ export default function KnowledgeGraphPage() {
                       if (!targetNode) return null;
 
                       return (
-                        <div key={targetId} className="flex justify-between items-center bg-[#0B1220] p-1.5 border border-slate-850 rounded text-[11px]">
+                        <div key={targetId} className="flex justify-between items-center bg-[#171717] p-1.5 border border-slate-850 rounded text-[11px]">
                           <span className="font-semibold text-slate-300 truncate max-w-[120px]">{targetNode.title}</span>
                           <button
                             onClick={async () => {
                               // Break connection bidirectionally
                               const fromId = selectedNode.id!;
                               const toId = targetNode.id!;
-                              
+
                               let fLinks: number[] = [];
                               let tLinks: number[] = [];
                               try { fLinks = JSON.parse(selectedNode.linkedIds || '[]'); } catch {}
@@ -768,7 +768,7 @@ export default function KnowledgeGraphPage() {
                   <select
                     value={targetConnectId}
                     onChange={e => setTargetConnectId(e.target.value)}
-                    className="flex-1 py-1 px-2 bg-[#0B1220] border border-slate-800 rounded text-xs text-slate-300 focus:border-slate-700 outline-none"
+                    className="flex-1 py-1 px-2 bg-[#171717] border border-slate-800 rounded text-xs text-slate-300 focus:border-slate-700 outline-none"
                   >
                     <option value="">Select node...</option>
                     {nodes
@@ -779,7 +779,7 @@ export default function KnowledgeGraphPage() {
                   </select>
                   <button
                     onClick={handleAddConnection}
-                    className="p-1 bg-[#006D77] hover:bg-[#00B4D8] text-white rounded cursor-pointer"
+                    className="p-1 bg-[#10a37f] hover:bg-[#66d9bd] text-white rounded cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -790,7 +790,7 @@ export default function KnowledgeGraphPage() {
               <div className="flex gap-2 pt-3 border-t border-slate-850">
                 <button
                   onClick={() => handleEdit(selectedNode)}
-                  className="flex-1 py-1.5 border border-[#00B4D8]/20 bg-[#00B4D8]/5 hover:bg-[#00B4D8]/10 text-[#00B4D8] rounded text-center cursor-pointer font-semibold"
+                  className="flex-1 py-1.5 border border-[#66d9bd]/20 bg-[#66d9bd]/5 hover:bg-[#66d9bd]/10 text-[#66d9bd] rounded text-center cursor-pointer font-semibold"
                 >
                   Edit
                 </button>
@@ -817,7 +817,7 @@ export default function KnowledgeGraphPage() {
       {/* ADD/EDIT NODE DIALOG */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {editId !== null ? 'Modify Knowledge Node' : 'Define New Knowledge Node'}
@@ -832,7 +832,7 @@ export default function KnowledgeGraphPage() {
                   type="text"
                   value={nodeTitle}
                   onChange={e => setNodeTitle(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   placeholder="e.g. Kappa-2 Carrageenan"
                   required
                 />
@@ -843,7 +843,7 @@ export default function KnowledgeGraphPage() {
                 <select
                   value={nodeType}
                   onChange={e => setNodeType(e.target.value as KnowledgeNode['type'])}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-300 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-300 focus:border-slate-700 outline-none"
                 >
                   {Object.keys(NODE_COLORS).map(type => (
                     <option key={type} value={type}>{type}</option>
@@ -857,7 +857,7 @@ export default function KnowledgeGraphPage() {
                   type="text"
                   value={nodeTags}
                   onChange={e => setNodeTags(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   placeholder="e.g. red-seaweed, stabilizing, gel-physics"
                 />
               </div>
@@ -867,7 +867,7 @@ export default function KnowledgeGraphPage() {
                 <textarea
                   value={nodeContent}
                   onChange={e => setNodeContent(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 h-24 text-xs text-slate-200 focus:border-slate-700 outline-none resize-none leading-relaxed font-mono"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 h-24 text-xs text-slate-200 focus:border-slate-700 outline-none resize-none leading-relaxed font-mono"
                   placeholder="Summarize key properties, clinical studies or business details..."
                 />
               </div>

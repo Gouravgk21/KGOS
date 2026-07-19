@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -29,7 +29,7 @@ export default function BrandAnalyticsPage() {
   const totalPosts = publishedPosts.length;
   const totalImpressions = publishedPosts.reduce((sum, p) => sum + (p.impressions || 0), 0);
   const totalEngagements = publishedPosts.reduce((sum, p) => sum + (p.engagements || 0), 0);
-  const avgEngagementRate = totalImpressions > 0 
+  const avgEngagementRate = totalImpressions > 0
     ? ((totalEngagements / totalImpressions) * 100).toFixed(1)
     : '4.8';
 
@@ -47,7 +47,7 @@ export default function BrandAnalyticsPage() {
     const imps = parseInt(impressions) || 0;
     const engs = parseInt(engagements) || 0;
     // We can save leads generated in content text or a custom field if it is upgraded
-    
+
     try {
       await db.contentPieces.update(post.id!, {
         impressions: imps,
@@ -83,12 +83,12 @@ export default function BrandAnalyticsPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
-      
+
       {/* Header */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <Globe className="w-6 h-6 text-[#00B4D8]" /> BRAND AUDIENCE INTEL
+            <Globe className="w-6 h-6 text-[#66d9bd]" /> BRAND AUDIENCE INTEL
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Monitor social impressions, newsletter growth trends, and conversion attribution.
@@ -96,7 +96,7 @@ export default function BrandAnalyticsPage() {
         </div>
         <button
           onClick={() => setShowLogForm(!showLogForm)}
-          className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+          className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
         >
           <Plus className="w-4 h-4" />
           {showLogForm ? 'CLOSE FORM' : 'LOG POST METRICS'}
@@ -105,7 +105,7 @@ export default function BrandAnalyticsPage() {
 
       {/* KPI Row */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        
+
         {/* Followers */}
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-850 flex items-center gap-4 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-1 h-full bg-blue-500" />
@@ -149,15 +149,15 @@ export default function BrandAnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Side: Charts & Tables */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Log metrics form */}
           {showLogForm && (
             <Card header={
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-sm tracking-wider">
-                <Plus className="w-4 h-4 text-[#00B4D8]" /> RECORD PUBLISHED CONTENT PERFORMANCE
+                <Plus className="w-4 h-4 text-[#66d9bd]" /> RECORD PUBLISHED CONTENT PERFORMANCE
               </span>
             }>
               <form onSubmit={handleLogMetrics} className="space-y-4 text-xs">
@@ -170,7 +170,7 @@ export default function BrandAnalyticsPage() {
                       value={selectedPostId}
                       onChange={e => setSelectedPostId(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
                     >
                       <option value="">-- Choose Draft/Scheduled Post --</option>
                       {contentPieces.map(c => (
@@ -191,7 +191,7 @@ export default function BrandAnalyticsPage() {
                       value={impressions}
                       onChange={e => setImpressions(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -203,7 +203,7 @@ export default function BrandAnalyticsPage() {
                       value={engagements}
                       onChange={e => setEngagements(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -214,7 +214,7 @@ export default function BrandAnalyticsPage() {
                       placeholder="Attributed leads count"
                       value={leadsGenerated}
                       onChange={e => setLeadsGenerated(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
                 </div>
@@ -230,7 +230,7 @@ export default function BrandAnalyticsPage() {
                   <button
                     type="submit"
                     disabled={contentPieces.length === 0}
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     LOG PERFORMANCE
                   </button>
@@ -251,7 +251,7 @@ export default function BrandAnalyticsPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#222" />
                   <XAxis dataKey="name" stroke="#64748B" fontSize={10} />
                   <YAxis stroke="#64748B" fontSize={10} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0B1220', borderColor: '#1F2937' }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#171717', borderColor: '#1F2937' }} />
                   <defs>
                     <linearGradient id="colorFoll" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.4}/>
@@ -285,8 +285,8 @@ export default function BrandAnalyticsPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#222" />
                   <XAxis dataKey="name" stroke="#64748B" fontSize={8} />
                   <YAxis stroke="#64748B" fontSize={10} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0B1220', borderColor: '#1F2937' }} />
-                  <Bar dataKey="reach" fill="#00B4D8" name="Reach" />
+                  <Tooltip contentStyle={{ backgroundColor: '#171717', borderColor: '#1F2937' }} />
+                  <Bar dataKey="reach" fill="#66d9bd" name="Reach" />
                   <Bar dataKey="eng" fill="#D4A017" name="Engagements" />
                 </BarChart>
               </ResponsiveContainer>
@@ -316,7 +316,7 @@ export default function BrandAnalyticsPage() {
                       <div className="grid grid-cols-3 gap-2 text-[9px] font-mono text-zinc-550">
                         <div>Views: <span className="text-zinc-350">{post.impressions || 0}</span></div>
                         <div>Eng: <span className="text-zinc-350">{post.engagements || 0}</span></div>
-                        <div className="text-right text-[#00B4D8] font-bold">{rate}% ER</div>
+                        <div className="text-right text-[#66d9bd] font-bold">{rate}% ER</div>
                       </div>
                     </div>
                   );

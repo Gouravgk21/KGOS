@@ -14,7 +14,7 @@ export async function exportAllData(): Promise<void> {
   const jsonString = JSON.stringify(exportData, null, 2);
   const blob = new Blob([jsonString], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
-  
+
   const link = document.createElement('a');
   link.href = url;
   link.download = `KGOS_Backup_${new Date().toISOString().split('T')[0]}.json`;
@@ -57,7 +57,7 @@ export async function importAllData(jsonData: Record<string, any[]>): Promise<vo
  */
 export async function clearAllData(): Promise<void> {
   const confirmed = window.confirm('WARNING: This will permanently delete ALL data inside KGOS 2031. Are you absolutely sure you want to perform a factory reset?');
-  
+
   if (confirmed) {
     await db.transaction('rw', db.tables, async () => {
       for (const table of db.tables) {

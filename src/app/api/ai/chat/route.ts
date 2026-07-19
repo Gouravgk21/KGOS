@@ -30,11 +30,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Validate API key
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey || apiKey.includes('your-openai')) {
+  // Gemini credentials stay server-side and are never exposed to the browser.
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const model = process.env.GEMINI_MODEL?.trim() || 'gemini-flash-lite-latest';
+  if (!apiKey || apiKey.includes('your-gemini')) {
     return NextResponse.json(
-      { error: 'AI service not configured. Please add your OpenAI API key.' },
+      {
+        error:
+          'Gemini is not configured. Create a free Gemini API key in Google AI Studio, add GEMINI_API_KEY to .env.local, and restart the app.',
+      },
       { status: 503 }
     );
   }
@@ -120,37 +124,66 @@ Think at the highest level. Connect dots between domains. Be the thinking partne
     ? `${systemPrompt}\n\nCurrent page context:\n${context.slice(0, 1000)}`
     : systemPrompt;
 
-  // Prepare messages
-  const messages = [
-    { role: 'system' as const, content: contextualSystem },
+  // Gemini uses "model" for assistant history and accepts the system prompt separately.
+  const contents = [
     ...history
       .slice(-6)
-      .map((h) => ({ role: h.role as 'user' | 'assistant', content: h.content })),
-    { role: 'user' as const, content: sanitizedMessage },
+      .map((h) => ({
+        role: h.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: h.content.slice(0, 4000) }],
+      })),
+    { role: 'user', parts: [{ text: sanitizedMessage }] },
   ];
 
   try {
-    // Call OpenAI with streaming
-    const openAIResponse = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages,
-        stream: true,
-        max_tokens: 1000,
-        temperature: 0.7,
-      }),
-    });
+    const geminiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: contextualSystem }] },
+          contents,
+          generationConfig: {
+            maxOutputTokens: 1000,
+            temperature: 0.7,
+          },
+        }),
+      }
+    );
 
-    if (!openAIResponse.ok) {
-      const err = await openAIResponse.text();
-      console.error('[KGOS AI] OpenAI error:', err);
+    if (!geminiResponse.ok) {
+      const err = await geminiResponse.text();
+      console.error('[KGOS AI] Gemini error:', err);
+      let clientMessage = 'Gemini service error. Please try again.';
+      try {
+        const parsed = JSON.parse(err) as {
+          error?: { code?: number; status?: string; message?: string };
+        };
+        const status = parsed.error?.status;
+        const message = parsed.error?.message?.toLowerCase() ?? '';
+        if (geminiResponse.status === 429 || status === 'RESOURCE_EXHAUSTED') {
+          clientMessage =
+            'Gemini free-tier limit reached. Wait for the quota window to reset, then retry.';
+        } else if (
+          status === 'API_KEY_INVALID' ||
+          message.includes('api key not valid') ||
+          message.includes('invalid api key')
+        ) {
+          clientMessage =
+            'The configured Gemini API key is invalid. Replace GEMINI_API_KEY in .env.local and restart the app.';
+        } else if (geminiResponse.status === 404 || status === 'NOT_FOUND') {
+          clientMessage =
+            'The configured Gemini model is unavailable. Set GEMINI_MODEL=gemini-flash-lite-latest and restart the app.';
+        }
+      } catch {
+        // Use the generic message for an unexpected upstream response.
+      }
       return NextResponse.json(
-        { error: 'AI service error. Please try again.' },
+        { error: clientMessage },
         { status: 502 }
       );
     }
@@ -158,43 +191,54 @@ Think at the highest level. Connect dots between domains. Be the thinking partne
     // Stream response back to client
     const stream = new ReadableStream({
       async start(controller) {
-        const reader = openAIResponse.body!.getReader();
+        const reader = geminiResponse.body!.getReader();
         const decoder = new TextDecoder();
+        const encoder = new TextEncoder();
+        let buffer = '';
+
+        const forwardEvent = (event: string): void => {
+          for (const line of event.split('\n')) {
+            if (!line.startsWith('data: ')) continue;
+            const data = line.slice(6).trim();
+            if (!data) continue;
+
+            try {
+              const parsed = JSON.parse(data) as {
+                candidates?: Array<{
+                  content?: { parts?: Array<{ text?: string }> };
+                }>;
+              };
+              const content = parsed.candidates?.[0]?.content?.parts
+                ?.map((part) => part.text ?? '')
+                .join('');
+              if (content) {
+                controller.enqueue(
+                  encoder.encode(`data: ${JSON.stringify({ content })}\n\n`)
+                );
+              }
+            } catch {
+              console.warn('[KGOS AI] Ignored malformed upstream SSE event.');
+            }
+          }
+        };
 
         try {
           while (true) {
             const { done, value } = await reader.read();
             if (done) {
-              controller.enqueue(new TextEncoder().encode('data: [DONE]\n\n'));
+              buffer += decoder.decode();
+              if (buffer.trim()) forwardEvent(buffer);
+              controller.enqueue(encoder.encode('data: [DONE]\n\n'));
               controller.close();
               break;
             }
 
-            const chunk = decoder.decode(value);
-            const lines = chunk.split('\n').filter((l) => l.startsWith('data: '));
+            buffer += decoder.decode(value, { stream: true });
+            const events = buffer.split('\n\n');
+            buffer = events.pop() ?? '';
 
-            for (const line of lines) {
-              const data = line.slice(6);
-              if (data === '[DONE]') {
-                controller.enqueue(new TextEncoder().encode('data: [DONE]\n\n'));
-                controller.close();
-                return;
-              }
-              try {
-                const parsed = JSON.parse(data) as {
-                  choices?: Array<{ delta?: { content?: string } }>;
-                };
-                const content = parsed.choices?.[0]?.delta?.content;
-                if (content) {
-                  controller.enqueue(
-                    new TextEncoder().encode(
-                      `data: ${JSON.stringify({ content })}\n\n`
-                    )
-                  );
-                }
-              } catch {
-                // Skip malformed chunks
-              }
+            for (const event of events) {
+              forwardEvent(event);
             }
           }
         } catch (err) {

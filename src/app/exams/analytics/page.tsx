@@ -1,15 +1,15 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type MockTest, type StudySession } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  BarChart3, TrendingUp, Hourglass, Target, AlertTriangle, ArrowRight, 
+import {
+  BarChart3, TrendingUp, Hourglass, Target, AlertTriangle, ArrowRight,
   Award, Calendar, CheckCircle2, ShieldAlert
 } from 'lucide-react';
-import { 
-  LineChart, Line, BarChart, Bar, RadarChart, PolarGrid, PolarAngleAxis, 
+import {
+  LineChart, Line, BarChart, Bar, RadarChart, PolarGrid, PolarAngleAxis,
   PolarRadiusAxis, Radar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
 
@@ -89,7 +89,7 @@ export default function ExamAnalyticsPage() {
   const totalStudyMinutes = sessions.reduce((sum, s) => sum + s.durationMinutes, 0);
   const totalHours = parseFloat((totalStudyMinutes / 60).toFixed(1));
   const totalTests = mockTests.length;
-  
+
   const avgAccuracy = useMemo(() => {
     if (mockTests.length === 0) return 0;
     const accuracies = mockTests.map(t => (t.correctAnswers / t.totalQuestions) * 100);
@@ -107,7 +107,7 @@ export default function ExamAnalyticsPage() {
     if (targetExamHours === 0) return 0;
     const studyRatio = Math.min(1, totalHours / targetExamHours);
     const testRatio = totalTests > 0 ? (avgAccuracy / 100) : 0.5;
-    
+
     // Weighted readiness: 40% study hours completion, 60% average mock test accuracy
     return Math.round((studyRatio * 40) + (testRatio * 60));
   }, [totalHours, targetExamHours, totalTests, avgAccuracy]);
@@ -131,7 +131,7 @@ export default function ExamAnalyticsPage() {
       d.setDate(d.getDate() - i);
       const dateStr = d.toISOString().split('T')[0];
       const label = d.toLocaleDateString('en', { weekday: 'short' });
-      
+
       const mins = sessions
         .filter(s => s.date === dateStr)
         .reduce((sum, s) => sum + s.durationMinutes, 0);
@@ -167,7 +167,7 @@ export default function ExamAnalyticsPage() {
   const weakAreas = useMemo(() => {
     return SUBJECTS.map(subj => {
       const subjectTests = mockTests.filter(t => t.subject === subj);
-      const acc = subjectTests.length > 0 
+      const acc = subjectTests.length > 0
         ? Math.round(subjectTests.map(t => (t.correctAnswers / t.totalQuestions) * 100).reduce((a, b) => a + b) / subjectTests.length)
         : null;
 
@@ -181,18 +181,18 @@ export default function ExamAnalyticsPage() {
   const confidenceUpper = Math.min(examMaxMarks, predictedScore + 15);
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-[#00B4D8] text-xs font-mono mb-1">
+          <div className="flex items-center gap-2 text-[#66d9bd] text-xs font-mono mb-1">
             <a href="/exams" className="hover:underline">Exam OS</a>
             <span>/</span>
             <span>Analytics Dashboard</span>
           </div>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <BarChart3 className="w-8 h-8 text-[#00B4D8]" />
+            <BarChart3 className="w-8 h-8 text-[#66d9bd]" />
             EXAM ANALYTICS
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -205,12 +205,12 @@ export default function ExamAnalyticsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {[
           { label: 'Total Hours logged', value: `${totalHours}h`, icon: Hourglass, color: '#D4A017' },
-          { label: 'Average Mock Score', value: `${avgAccuracy}%`, icon: Award, color: '#00B4D8' },
+          { label: 'Average Mock Score', value: `${avgAccuracy}%`, icon: Award, color: '#66d9bd' },
           { label: 'Highest Practice Score', value: `${bestScorePercent}%`, icon: Target, color: '#10b981' },
           { label: 'Tests Attempted', value: `${totalTests}`, icon: BarChart3, color: '#8b5cf6' },
           { label: 'Overall Readiness', value: `${overallReadiness}%`, icon: CheckCircle2, color: '#ec4899' },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="p-4 rounded-xl border border-slate-850 bg-[#0F172A]/50">
+          <div key={label} className="p-4 rounded-xl border border-slate-850 bg-[#202020]/50">
             <div className="flex items-center gap-2 mb-2">
               <Icon className="w-4 h-4" style={{ color }} />
               <span className="text-[9px] text-slate-500 uppercase tracking-widest font-mono font-medium">{label}</span>
@@ -222,10 +222,10 @@ export default function ExamAnalyticsPage() {
 
       {/* Main Charts Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left: Score Prediction & Weak Area Alert Cards */}
         <div className="flex flex-col gap-6 lg:col-span-1">
-          
+
           {/* Circular Gauge for Readiness */}
           <Card header={<span className="text-sm font-semibold text-slate-200">System Readiness Matrix</span>}>
             <div className="flex flex-col items-center justify-center py-6 gap-3">
@@ -259,8 +259,8 @@ export default function ExamAnalyticsPage() {
               <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block mb-1">PREDICTED TEST SCORE</span>
               <span className="text-4xl font-serif font-bold text-[#D4A017]">{predictedScore}</span>
               <span className="text-[10px] text-slate-500 uppercase block mt-1">out of {examMaxMarks} marks</span>
-              
-              <div className="w-full bg-[#0B1220] border border-slate-850 p-3.5 rounded-xl mt-4 text-left">
+
+              <div className="w-full bg-[#171717] border border-slate-850 p-3.5 rounded-xl mt-4 text-left">
                 <span className="text-[9px] font-mono text-slate-500 block">CONFIDENCE RANGE (95%)</span>
                 <span className="text-xs font-semibold text-slate-300 block font-mono mt-0.5">{confidenceLower} – {confidenceUpper} Marks</span>
                 <span className="text-[10px] text-slate-500 block leading-relaxed mt-1 font-sans">
@@ -273,7 +273,7 @@ export default function ExamAnalyticsPage() {
 
         {/* Center: Charts details (2/3 width) */}
         <div className="lg:col-span-2 flex flex-col gap-6">
-          
+
           {/* Accuracy Trend over Last 10 Mock Tests */}
           <Card header={<span className="text-sm font-semibold text-slate-200">Mock Practice Accuracy Trend</span>}>
             <div className="h-[220px]">
@@ -282,8 +282,8 @@ export default function ExamAnalyticsPage() {
                   <LineChart data={accuracyTrendData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
                     <XAxis dataKey="index" stroke="#52525b" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
                     <YAxis domain={[0, 100]} stroke="#52525b" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ background: '#0F172A', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }} />
-                    <Line type="monotone" dataKey="accuracy" stroke="#00B4D8" strokeWidth={3} dot={{ fill: '#00B4D8', r: 4 }} activeDot={{ r: 6 }} name="Accuracy %" />
+                    <Tooltip contentStyle={{ background: '#202020', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }} />
+                    <Line type="monotone" dataKey="accuracy" stroke="#66d9bd" strokeWidth={3} dot={{ fill: '#66d9bd', r: 4 }} activeDot={{ r: 6 }} name="Accuracy %" />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
@@ -293,7 +293,7 @@ export default function ExamAnalyticsPage() {
           </Card>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* Study hours logged per day */}
             <Card header={<span className="text-sm font-semibold text-slate-200">Study Velocity (7 Days)</span>}>
               <div className="h-[200px]">
@@ -301,7 +301,7 @@ export default function ExamAnalyticsPage() {
                   <BarChart data={studyHoursByDayData} margin={{ top: 5, right: 0, left: -25, bottom: 0 }}>
                     <XAxis dataKey="label" stroke="#52525b" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
                     <YAxis stroke="#52525b" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ background: '#0F172A', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }} />
+                    <Tooltip contentStyle={{ background: '#202020', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }} />
                     <Bar dataKey="hours" fill="#D4A017" radius={[4, 4, 0, 0]} name="Study Hours" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -317,7 +317,7 @@ export default function ExamAnalyticsPage() {
                     <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 8 }} />
                     <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 8 }} />
                     <Radar name="Accuracy" dataKey="accuracy" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.25} />
-                    <Tooltip contentStyle={{ background: '#0F172A', border: '1px solid #1e293b', borderRadius: 8, fontSize: 10 }} />
+                    <Tooltip contentStyle={{ background: '#202020', border: '1px solid #1e293b', borderRadius: 8, fontSize: 10 }} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
@@ -334,7 +334,7 @@ export default function ExamAnalyticsPage() {
         <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
           <ShieldAlert className="w-4 h-4 text-rose-400" /> Auto-Detected Syllabus Weakness Matrix
         </h3>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {weakAreas.map((item, idx) => (
             <div key={idx} className="p-4 border border-rose-500/20 bg-rose-500/5 rounded-2xl flex flex-col gap-2 justify-between">
@@ -342,14 +342,14 @@ export default function ExamAnalyticsPage() {
                 <span className="text-[8px] font-mono text-rose-400 uppercase tracking-widest block font-bold">SYLLABUS ACTION ALARM</span>
                 <h4 className="text-xs font-bold text-slate-100 font-serif leading-tight mt-1">{item.subject}</h4>
                 <p className="text-[10px] text-slate-400 mt-1">
-                  {item.accuracy !== null 
-                    ? `Mean accuracy is currently at ${item.accuracy}%, falling below the 60% threshold limit.` 
+                  {item.accuracy !== null
+                    ? `Mean accuracy is currently at ${item.accuracy}%, falling below the 60% threshold limit.`
                     : `No mock tests recorded for this subject area yet. Recommend initiating baseline tests.`}
                 </p>
               </div>
-              <a 
+              <a
                 href="/exams/topics"
-                className="text-[10px] font-mono text-[#00B4D8] hover:underline flex items-center gap-1 mt-2.5 font-bold"
+                className="text-[10px] font-mono text-[#66d9bd] hover:underline flex items-center gap-1 mt-2.5 font-bold"
               >
                 Study Syllabus Topics <ArrowRight className="w-3.5 h-3.5" />
               </a>

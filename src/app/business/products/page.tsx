@@ -1,15 +1,16 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Product } from '@/db/database';
 import { useProductStore } from '@/store/useProductStore';
 import Card from '@/components/ui/Card';
-import { 
-  Package, Search, Plus, Trash2, Power, Eye, EyeOff, 
+import {
+  Package, Search, Plus, Trash2, Power, Eye, EyeOff,
   ChevronLeft, Sparkles, Filter, Droplets, Waves, ChefHat, Sprout, Lightbulb
 } from 'lucide-react';
 import Link from 'next/link';
+import { formatCurrency } from '@/utils/formatters';
 
 const CATEGORIES = [
   { key: 'HYDROCOLLOIDS', label: 'Hydrocolloids', icon: Droplets, color: 'text-blue-400' },
@@ -20,13 +21,16 @@ const CATEGORIES = [
 ];
 
 export default function ProductsPage() {
-  const products = useLiveQuery(() => db.products.toArray()) ?? [];
+  const productsResult = useLiveQuery<Product[] | undefined>(() => db.products.toArray());
+  const products = productsResult ?? [];
+  const isLoadingProducts = productsResult === undefined;
   const { addProduct, updateProduct, deleteProduct } = useProductStore();
 
   // State
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [formCode, setFormCode] = useState('');
   const [formName, setFormName] = useState('');
   const [formCategory, setFormCategory] = useState('HYDROCOLLOIDS');
   const [formActive, setFormActive] = useState(true);
@@ -34,7 +38,7 @@ export default function ProductsPage() {
   // Filtered Products
   const filteredProducts = useMemo(() => {
     return products.filter(p => {
-      const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch = p.productName.toLowerCase().includes(searchQuery.toLowerCase()) || p.productCode.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === 'ALL' || p.category === selectedCategory;
       return matchesSearch && matchesCategory;
     });
@@ -42,14 +46,16 @@ export default function ProductsPage() {
 
   const handleAddProduct = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formName.trim()) return;
+    if (!formCode.trim() || !formName.trim()) return;
 
     try {
       await addProduct({
-        name: formName.trim(),
+        productCode: formCode.trim(),
+        productName: formName.trim(),
         category: formCategory,
         isActive: formActive
       });
+      setFormCode('');
       setFormName('');
       setIsAddOpen(false);
     } catch (err) {
@@ -57,7 +63,7 @@ export default function ProductsPage() {
     }
   };
 
-  const handleToggleActive = async (id: number, currentStatus: boolean) => {
+  const handleToggleActive = async (id: string, currentStatus: boolean) => {
     try {
       await updateProduct(id, { isActive: !currentStatus });
     } catch (err) {
@@ -65,7 +71,7 @@ export default function ProductsPage() {
     }
   };
 
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id: string) => {
     if (!window.confirm('Are you sure you want to remove this product?')) return;
     try {
       await deleteProduct(id);
@@ -99,7 +105,11 @@ export default function ProductsPage() {
       {/* Add Product Modal Overlay */}
       {isAddOpen && (
         <Card header={<span className="text-zinc-200 font-semibold">New Product Formulation</span>}>
-          <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+            <div className="space-y-1">
+              <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Product Code</label>
+              <input type="text" placeholder="e.g. KB-22" value={formCode} onChange={e => setFormCode(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-blue-500 transition-colors" required />
+            </div>
             <div className="md:col-span-2 space-y-1">
               <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Formulation Name</label>
               <input
@@ -191,7 +201,18 @@ export default function ProductsPage() {
       </div>
 
       {/* Grid of Products */}
-      {filteredProducts.length === 0 ? (
+      {isLoadingProducts ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading products">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div key={index} className="h-44 animate-pulse rounded-xl border border-zinc-850 bg-zinc-950/40 p-4">
+              <div className="h-5 w-28 rounded bg-zinc-900" />
+              <div className="mt-5 h-4 w-3/4 rounded bg-zinc-900" />
+              <div className="mt-3 h-3 w-24 rounded bg-zinc-900" />
+              <div className="mt-5 h-10 rounded-lg bg-zinc-900" />
+            </div>
+          ))}
+        </div>
+      ) : filteredProducts.length === 0 ? (
         <div className="text-center py-20 border border-dashed border-zinc-800 rounded-2xl bg-zinc-950/40">
           <Package className="w-10 h-10 text-zinc-650 mx-auto mb-3" />
           <p className="text-sm font-medium text-zinc-400">No product formulations found</p>
@@ -216,7 +237,7 @@ export default function ProductsPage() {
                       {cat.label}
                     </span>
                     <button
-                      onClick={() => handleToggleActive(prod.id!, prod.isActive)}
+                      onClick={() => handleToggleActive(prod.id!, prod.isActive ?? true)}
                       title={prod.isActive ? 'Deactivate formulation' : 'Activate formulation'}
                       className={`p-1.5 rounded-lg border transition-all ${
                         prod.isActive
@@ -227,7 +248,12 @@ export default function ProductsPage() {
                       <Power className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <h3 className="text-sm font-bold text-zinc-200 leading-snug">{prod.name}</h3>
+                  <h3 className="text-sm font-bold text-zinc-200 leading-snug">{prod.productName}</h3>
+                  <p className="text-[10px] font-mono text-zinc-600">{prod.productCode}</p>
+                  <div className="mt-3 flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/50 px-3 py-2">
+                    <span className="text-[10px] uppercase tracking-wider text-zinc-500">Base price</span>
+                    <span className="text-xs font-semibold text-amber-400">{formatCurrency(prod.basePricePerKg ?? 750)}/kg</span>
+                  </div>
                 </div>
 
                 <div className="flex justify-between items-center mt-6 pt-3 border-t border-zinc-900">

@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type StudyTopic } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  BookOpen, CheckCircle, Clock, AlertTriangle, ArrowRight, RefreshCw, 
+import {
+  BookOpen, CheckCircle, Clock, AlertTriangle, ArrowRight, RefreshCw,
   ChevronRight, Award, Plus, Trash2, Calendar
 } from 'lucide-react';
 
@@ -112,7 +112,7 @@ export default function TopicsPage() {
   const handleUpdateImportance = async (subject: string, topicName: string, imp: 1 | 2 | 3) => {
     if (!examId) return;
     const existing = dbTopics.find(t => t.examId === examId && t.subject === subject && t.name === topicName);
-    
+
     if (existing) {
       await db.studyTopics.update(existing.id!, { importance: imp });
     } else {
@@ -150,14 +150,14 @@ export default function TopicsPage() {
   };
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Syllabus Tracker</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Syllabus Tracker</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <BookOpen className="w-8 h-8 text-[#00B4D8]" />
+            <BookOpen className="w-8 h-8 text-[#66d9bd]" />
             SYLLABUS & TOPICS
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -170,7 +170,7 @@ export default function TopicsPage() {
           <select
             value={selectedExamId}
             onChange={e => setSelectedExamId(e.target.value)}
-            className="py-2 px-3 bg-[#0F172A] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700"
+            className="py-2 px-3 bg-[#202020] border border-slate-800 rounded-lg text-xs outline-none text-slate-200 focus:border-slate-700"
           >
             {exams.map(e => (
               <option key={e.id} value={e.id}>{e.name}</option>
@@ -188,7 +188,7 @@ export default function TopicsPage() {
 
       {activeExam ? (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          
+
           {/* Sidebar Filters & Progress Summary */}
           <div className="lg:col-span-1 flex flex-col gap-6">
             <Card header={<span className="text-xs font-mono tracking-widest text-[#D4A017] uppercase">Filter View</span>}>
@@ -198,8 +198,8 @@ export default function TopicsPage() {
                     key={mode}
                     onClick={() => setFilterMode(mode)}
                     className={`text-left px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      filterMode === mode 
-                        ? 'bg-[#00B4D8]/10 border border-[#00B4D8]/30 text-[#00B4D8]' 
+                      filterMode === mode
+                        ? 'bg-[#66d9bd]/10 border border-[#66d9bd]/30 text-[#66d9bd]'
                         : 'text-slate-400 hover:text-slate-200 border border-transparent'
                     }`}
                   >
@@ -212,7 +212,7 @@ export default function TopicsPage() {
             </Card>
 
             {/* Subject Completion Progress */}
-            <Card header={<span className="text-xs font-mono tracking-widest text-[#00B4D8] uppercase">Completion Metrics</span>}>
+            <Card header={<span className="text-xs font-mono tracking-widest text-[#66d9bd] uppercase">Completion Metrics</span>}>
               <div className="flex flex-col gap-4">
                 {HARDCODED_SYLLABUS.map((subj, idx) => {
                   const examSubjTopics = dbTopics.filter(t => t.examId === examId && t.subject === subj.subject);
@@ -227,8 +227,8 @@ export default function TopicsPage() {
                         <span className="text-slate-300 font-bold">{completedCount}/{totalCount} ({pct}%)</span>
                       </div>
                       <div className="h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                        <div 
-                          className="h-full rounded-full bg-gradient-to-r from-[#006D77] to-[#00B4D8]"
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#10a37f] to-[#66d9bd]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -242,7 +242,7 @@ export default function TopicsPage() {
           {/* Syllabus topics list (3/4 width) */}
           <div className="lg:col-span-3 flex flex-col gap-6">
             {HARDCODED_SYLLABUS.map((subj, sIdx) => {
-              
+
               // Filter topics in this subject based on filterMode
               const displayTopics = subj.topics.filter(topic => {
                 const meta = getTopicMeta(subj.subject, topic);
@@ -262,7 +262,7 @@ export default function TopicsPage() {
               if (displayTopics.length === 0) return null;
 
               return (
-                <Card 
+                <Card
                   key={sIdx}
                   header={
                     <div className="flex justify-between items-center w-full">
@@ -274,10 +274,10 @@ export default function TopicsPage() {
                   <div className="flex flex-col gap-3">
                     {displayTopics.map((topic, tIdx) => {
                       const meta = getTopicMeta(subj.subject, topic);
-                      
+
                       return (
-                        <div key={tIdx} className="p-3 border border-slate-850 bg-[#0B1220]/60 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-3 hover:border-slate-800 transition-all">
-                          
+                        <div key={tIdx} className="p-3 border border-slate-850 bg-[#171717]/60 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-3 hover:border-slate-800 transition-all">
+
                           <div className="flex-1 flex items-center gap-3">
                             <button
                               onClick={() => handleToggleStatus(subj.subject, topic, meta.status)}
@@ -302,7 +302,7 @@ export default function TopicsPage() {
                                 <Calendar className="w-3.5 h-3.5 text-amber-500" />
                                 Revise: {meta.nextRevision || 'Not set'}
                               </span>
-                              
+
                               <div className="flex gap-1">
                                 {[1, 7, 30].map(days => (
                                   <button
@@ -351,7 +351,7 @@ export default function TopicsPage() {
 
         </div>
       ) : (
-        <div className="bg-[#0F172A] border border-slate-850 rounded-2xl p-16 text-center text-slate-400 text-xs">
+        <div className="bg-[#202020] border border-slate-850 rounded-2xl p-16 text-center text-slate-400 text-xs">
           No exams tracked yet. Track an exam to initialize topics list.
         </div>
       )}
@@ -359,7 +359,7 @@ export default function TopicsPage() {
       {/* TRACK EXAM DIALOG */}
       {isExamModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">Track Government Exam</h3>
               <button onClick={() => setIsExamModalOpen(false)} className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer">✕</button>
@@ -372,7 +372,7 @@ export default function TopicsPage() {
                   placeholder="e.g. FSSAI Technical Officer 2026"
                   value={newExamName}
                   onChange={e => setNewExamName(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   required
                 />
               </div>

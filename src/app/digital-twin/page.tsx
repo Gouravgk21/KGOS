@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  Brain, Sparkles, MessageSquare, Send, HelpCircle, 
-  User, ShieldAlert, Zap, BookOpen, Briefcase, 
+import {
+  Brain, Sparkles, MessageSquare, Send, HelpCircle,
+  User, ShieldAlert, Zap, BookOpen, Briefcase,
   Activity, DollarSign, Users, Award, FileText
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/formatters';
@@ -21,10 +21,10 @@ export default function DigitalTwinPage() {
   const [activeTab, setActiveTab] = useState<'profile' | 'gpt' | 'history'>('gpt');
   const [chatInput, setChatInput] = useState('');
   const [chatLog, setChatLog] = useState<Array<{ sender: 'user' | 'twin'; text: string; time: string }>>([
-    { 
-      sender: 'twin', 
+    {
+      sender: 'twin',
       text: 'SYSTEM INITIALIZED. I am the digital replica of your goals, operations, and knowledge. Ask me anything about your current workload, bottlenecks, or strategies.',
-      time: 'Just now' 
+      time: 'Just now'
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -71,57 +71,57 @@ export default function DigitalTwinPage() {
     let responseText = '';
 
     const todayStr = new Date().toISOString().split('T')[0];
-    
+
     if (queryType === 'focus') {
       questionText = 'What should I focus on?';
-      
+
       // Determine focus area based on lowest scores/highest priorities
       const lowSleep = avgSleep < 6.8;
       const lowResearch = research.filter(r => r.status === 'In Progress').length === 0;
-      
+
       responseText = `Based on current telemetry, your primary focus should be split between two high-leverage domains:\n\n` +
         `1. **PhD Research Writing**: Your publication drafts require active writing blocks. This is a critical path for credibility.\n` +
         `2. **KAFS Active CRM Pipelines**: Follow up with clients in Trial stages (e.g. Heritage Foods). Trial momentum decays fast if untouched for >5 days.\n\n` +
         (lowSleep ? `⚠️ *Health Warning*: Sleep is averaging ${avgSleep.toFixed(1)}h. Your focus window is constrained by cognitive debt. Prioritize rest cycles tonight.` : `✓ *Health Index*: Sleep and energy cycles are stable.`);
-    } 
+    }
     else if (queryType === 'bottleneck') {
       questionText = 'What is my biggest bottleneck?';
-      
+
       const overdueTasksCount = tasks.filter(t => t.status !== 'DONE' && t.dueDate && t.dueDate < todayStr).length;
       const waitingTasks = tasks.filter(t => t.status !== 'DONE' && t.title.toLowerCase().includes('wait'));
-      
+
       responseText = `The primary bottleneck in your workflow is currently **Multi-context Scheduling Overhead**.\n\n` +
         `* **Task Backlog**: You have ${overdueTasksCount} overdue tasks. These are clogging the daily priority deck.\n` +
         `* **PhD Lit Review Delay**: Literature compilation is 2 weeks behind, holding up experimental design parameters.\n` +
         `* **Physical Recovery**: Sleep deficit is reducing morning high-cognitive focus windows (normally 09:00 - 12:00).\n\n` +
         `*AI Recommendation*: Clear the overdue items list by delegating or moving them to a 'Future Horizon' backlog. Protect your morning study windows.`;
-    } 
+    }
     else if (queryType === 'ignoring') {
       questionText = 'What am I ignoring?';
-      
+
       const lastPostTask = tasks.filter(t => t.category === 'Content' && t.status === 'DONE').length;
-      
+
       responseText = `You are currently ignoring **Personal Brand Syndication**.\n\n` +
         `* **LinkedIn Outreach**: It has been 14 days since your last social post. Your brand architecture states thought leadership builds credibility. You are ignoring the LinkedIn Content Factory.\n` +
         `* **Relationship Capital**: Mentors and advisors in your directory have not been pinged in 30 days. Maintain periodic contact with academic advisors.\n\n` +
         `*Quick Win*: Generate a Carrageenan formulation article template in Content Factory and publish it today.`;
-    } 
+    }
     else if (queryType === 'roi') {
       questionText = 'What generates maximum ROI?';
-      
+
       const topOpp = [...opportunities].sort((a, b) => b.roiScore - a.roiScore)[0];
-      
+
       responseText = `Your maximum ROI actions are categorized by operational layers:\n\n` +
         `1. **Strategic (Long-Term)**: PhD Thesis Completion. This unlocks international consulting credibility and government research grants.\n` +
         `2. **Commercial (KAFS)**: Converting active trials. A successful Carrageenan test at Heritage Foods represents a potential multi-year supply contract.\n` +
-        (topOpp 
-          ? `3. **Opportunity Radar**: "${topOpp.title}" (${topOpp.source}) shows an ROI score of ${topOpp.roiScore}/100 with a potential revenue impact of ${formatCurrency(topOpp.revenueImpact)}.` 
+        (topOpp
+          ? `3. **Opportunity Radar**: "${topOpp.title}" (${topOpp.source}) shows an ROI score of ${topOpp.roiScore}/100 with a potential revenue impact of ${formatCurrency(topOpp.revenueImpact)}.`
           : `3. **Opportunity Radar**: Review your research funding channels.`);
     }
 
     setTimeout(() => {
       setChatLog(prev => [
-        ...prev, 
+        ...prev,
         { sender: 'user', text: questionText, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
         { sender: 'twin', text: responseText, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
       ]);
@@ -140,7 +140,7 @@ export default function DigitalTwinPage() {
     const userMsgTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     setChatLog(prev => [
-      ...prev, 
+      ...prev,
       { sender: 'user', text: query, time: userMsgTime }
     ]);
 
@@ -163,7 +163,7 @@ export default function DigitalTwinPage() {
       }
 
       setChatLog(prev => [
-        ...prev, 
+        ...prev,
         { sender: 'twin', text: reply, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
       ]);
       setIsTyping(false);
@@ -172,7 +172,7 @@ export default function DigitalTwinPage() {
 
   return (
     <div className="page flex flex-col gap-6 animate-fade-in text-[var(--text-primary)]">
-      
+
       {/* Page Header */}
       <div className="page-header flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-[var(--border-primary)] pb-4">
         <div>
@@ -196,8 +196,8 @@ export default function DigitalTwinPage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono transition-all ${
-                activeTab === tab.id 
-                  ? 'bg-[var(--accent-primary)] text-white font-semibold' 
+                activeTab === tab.id
+                  ? 'bg-[var(--accent-primary)] text-white font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/10'
               }`}
             >
@@ -213,7 +213,7 @@ export default function DigitalTwinPage() {
           ──────────────────────────────────────────────────────────────────────── */}
       {activeTab === 'gpt' && (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          
+
           {/* Quick Questions Board */}
           <div className="lg:col-span-1 flex flex-col gap-4">
             <Card header={
@@ -279,8 +279,8 @@ export default function DigitalTwinPage() {
                   <div key={idx} className={`flex gap-3 max-w-[85%] ${isTwin ? 'self-start' : 'self-end flex-row-reverse'}`}>
                     {/* Icon */}
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border ${
-                      isTwin 
-                        ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border-[var(--accent-primary)]/20' 
+                      isTwin
+                        ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border-[var(--accent-primary)]/20'
                         : 'bg-zinc-100 text-zinc-600 border-zinc-200'
                     }`}>
                       {isTwin ? <Brain className="w-4 h-4" /> : <User className="w-4 h-4" />}
@@ -288,8 +288,8 @@ export default function DigitalTwinPage() {
 
                     {/* Speech Bubble */}
                     <div className={`p-3 rounded-xl border text-xs leading-relaxed shadow-sm ${
-                      isTwin 
-                        ? 'bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)]' 
+                      isTwin
+                        ? 'bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-primary)]'
                         : 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white'
                     }`}>
                       <div className="whitespace-pre-line font-medium">{msg.text}</div>
@@ -338,7 +338,7 @@ export default function DigitalTwinPage() {
           ──────────────────────────────────────────────────────────────────────── */}
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
+
           {/* Identity Core */}
           <Card header={
             <span className="text-sm font-serif font-bold text-[var(--text-primary)] flex items-center gap-1.5">
@@ -414,7 +414,7 @@ export default function DigitalTwinPage() {
           ──────────────────────────────────────────────────────────────────────── */}
       {activeTab === 'history' && (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          
+
           {/* History Selection Sidebar */}
           <div className="lg:col-span-1 flex flex-col gap-2">
             <span className="text-[10px] font-mono text-[var(--text-secondary)] uppercase tracking-widest block mb-2 px-1">Twin Contexts</span>
@@ -428,8 +428,8 @@ export default function DigitalTwinPage() {
                 key={cat.id}
                 onClick={() => setHistoryCategory(cat.id as any)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-xs font-mono text-left transition-all ${
-                  historyCategory === cat.id 
-                    ? 'bg-[var(--accent-primary)]/10 border border-[var(--accent-primary)]/30 text-[var(--accent-primary)] font-bold' 
+                  historyCategory === cat.id
+                    ? 'bg-[var(--accent-primary)]/10 border border-[var(--accent-primary)]/30 text-[var(--accent-primary)] font-bold'
                     : 'border border-transparent text-[var(--text-secondary)] hover:bg-[var(--border-primary)]/10 hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -447,7 +447,7 @@ export default function DigitalTwinPage() {
               </span>
             }>
               <div className="text-xs leading-relaxed flex flex-col gap-4">
-                
+
                 {historyCategory === 'career' && (
                   <>
                     <p className="text-[var(--text-secondary)]">Telemetry data recording your professional positions, certification path, and Ag-tech skills matrix.</p>

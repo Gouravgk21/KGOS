@@ -3,11 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  LayoutDashboard, Compass, Briefcase, Target, FlaskConical, 
-  Microscope, Factory, BookOpen, Network, Brain, Calendar, 
+import {
+  LayoutDashboard, Compass, Briefcase, Target, FlaskConical,
+  Microscope, Factory, BookOpen, Network, Brain, Calendar,
   FileText, Heart, DollarSign, Users, ChevronLeft, ChevronRight, UserCircle,
-  FolderOpen, Bot, Zap, Sparkles
+  FolderOpen, Bot, Zap, Sparkles, Package, Database, Gauge, ClipboardCheck, ShieldCheck
 } from 'lucide-react';
 import { Linkedin } from '@/components/icons/Linkedin';
 import { useAppStore } from '@/store/useAppStore';
@@ -29,10 +29,16 @@ const NAV_GROUPS = [
     ]
   },
   {
-    name: 'SCIENCE',
+    name: 'KAFS HUB',
     items: [
-      { name: 'KAFS Hub', href: '/kafs', icon: Microscope },
-      { name: 'Formulation Lab', href: '/formulation-lab', icon: FlaskConical },
+      { name: 'Overview', href: '/science', icon: Microscope },
+      { name: 'Products', href: '/science/products', icon: Package },
+      { name: 'Ingredients', href: '/science/ingredients', icon: Database },
+      { name: 'Formulations', href: '/science/formulations', icon: FlaskConical },
+      { name: 'Applications & Dosage', href: '/science/applications', icon: Gauge },
+      { name: 'Specifications', href: '/science/specifications', icon: ClipboardCheck },
+      { name: 'Compliance', href: '/science/compliance', icon: ShieldCheck },
+      { name: 'Documents', href: '/science/documents', icon: FolderOpen },
       { name: 'Hydrocolloids', href: '/kafs/hydrocolloids', icon: Network },
     ]
   },
@@ -83,16 +89,16 @@ export default function Sidebar() {
   return (
     <div className={`sidebar flex flex-col ${sidebarCollapsed ? 'collapsed' : ''}`}>
       {/* Brand Header */}
-      <div className="h-14 flex items-center justify-between px-4 border-b border-[rgba(0,180,216,0.1)]">
+      <div className="h-14 flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
         {!sidebarCollapsed && (
-          <div className="font-display font-bold text-lg tracking-widest text-[#D4A017] truncate uppercase">
-            KGOS<span className="text-[#00B4D8] ml-1">X</span>
+          <div className="font-display font-semibold text-[15px] tracking-tight text-white truncate">
+            KGOS<span className="text-[var(--text-muted)] ml-1">Workspace</span>
           </div>
         )}
         {sidebarCollapsed && (
-          <div className="w-full flex justify-center text-[#D4A017] font-display font-bold text-xl">K</div>
+          <div className="w-full flex justify-center text-white font-display font-semibold text-lg">K</div>
         )}
-        <button 
+        <button
           onClick={toggleSidebar}
           className="text-zinc-500 hover:text-white transition-colors p-1"
         >
@@ -101,23 +107,24 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation Groups */}
-      <div className="flex-1 overflow-y-auto py-4 scrollbar-thin scrollbar-thumb-zinc-800">
-        <div className="flex flex-col gap-6 px-3">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-4 scrollbar-thin scrollbar-thumb-zinc-800">
+        <div className="flex flex-col gap-5 px-3">
           {NAV_GROUPS.map((group, idx) => (
             <div key={idx} className="flex flex-col gap-1.5">
               {!sidebarCollapsed && (
-                <div className="text-[10px] font-mono font-bold tracking-[0.2em] text-zinc-500 uppercase px-3 mb-1">
+                <div className="text-[10px] font-mono font-medium tracking-[0.08em] text-[var(--text-muted)] uppercase px-3 mb-1">
                   {group.name}
                 </div>
               )}
               {sidebarCollapsed && (
                 <div className="h-px bg-zinc-800 mx-2 my-2" />
               )}
-              
+
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
-                
+                const exactOnly = item.href === '/' || item.href === '/science';
+                const isActive = pathname === item.href || (!exactOnly && pathname.startsWith(item.href));
+
                 return (
                   <Link
                     key={item.name}
@@ -136,17 +143,17 @@ export default function Sidebar() {
       </div>
 
       {/* User Profile Footer */}
-      <div className="p-4 border-t border-[rgba(0,180,216,0.1)]">
+      <div className="p-4 border-t border-[var(--border-subtle)]">
         <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'gap-3'}`}>
-          <img 
-            src="/avatar_kumar.png" 
-            alt="Kumar Gourav" 
-            className="w-8 h-8 rounded-full border border-[#D4A017]/50 object-cover flex-shrink-0"
+          <img
+            src="/avatar_kumar.png"
+            alt="Kumar Gourav"
+            className="w-8 h-8 rounded-full border border-white/10 object-cover flex-shrink-0"
           />
           {!sidebarCollapsed && (
             <div className="flex flex-col truncate">
-              <span className="text-sm font-bold text-white uppercase tracking-wider truncate">Kumar Gourav</span>
-              <span className="text-[10px] text-[#00B4D8] font-mono truncate">SYSTEM ARCHITECT</span>
+              <span className="text-sm font-medium text-white truncate">Kumar Gourav</span>
+              <span className="text-[10px] text-[var(--text-muted)] font-mono truncate">Personal workspace</span>
             </div>
           )}
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -26,7 +26,7 @@ export default function PhDTrackerPage() {
   const [generatingOutline, setGeneratingOutline] = useState(false);
 
   // Queries
-  const notes = useLiveQuery(() => 
+  const notes = useLiveQuery(() =>
     db.knowledgeNotes.where('category').equals('Research').toArray()
   ) ?? [];
 
@@ -142,12 +142,12 @@ export default function PhDTrackerPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
-      
+
       {/* Header */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <GraduationCap className="w-6 h-6 text-[#00B4D8]" /> PHD APPLICATION PORTAL
+            <GraduationCap className="w-6 h-6 text-[#66d9bd]" /> PHD APPLICATION PORTAL
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Track university deadlines, monitor scholarship targets, and edit statements of purpose.
@@ -155,7 +155,7 @@ export default function PhDTrackerPage() {
         </div>
         <button
           onClick={() => setShowUnivForm(!showUnivForm)}
-          className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+          className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
         >
           <Plus className="w-4 h-4" />
           {showUnivForm ? 'CLOSE FORM' : 'ADD TARGET UNIVERSITY'}
@@ -163,15 +163,15 @@ export default function PhDTrackerPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Side: University & Funding Lists */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Add University Form */}
           {showUnivForm && (
             <Card header={
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-sm tracking-wider">
-                <Plus className="w-4 h-4 text-[#00B4D8]" /> LOG GRADUATE APPLICATION PIPELINE
+                <Plus className="w-4 h-4 text-[#66d9bd]" /> LOG GRADUATE APPLICATION PIPELINE
               </span>
             }>
               <form onSubmit={handleSaveUniversity} className="space-y-4 text-xs">
@@ -184,7 +184,7 @@ export default function PhDTrackerPage() {
                       value={univName}
                       onChange={e => setUnivName(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -196,7 +196,7 @@ export default function PhDTrackerPage() {
                       value={programName}
                       onChange={e => setProgramName(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export default function PhDTrackerPage() {
                       placeholder="Professor Name"
                       value={advisorName}
                       onChange={e => setAdvisorName(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -220,7 +220,7 @@ export default function PhDTrackerPage() {
                       placeholder="prof@university.edu"
                       value={advisorEmail}
                       onChange={e => setAdvisorEmail(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -231,7 +231,7 @@ export default function PhDTrackerPage() {
                       value={deadline}
                       onChange={e => setDeadline(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors font-mono"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors font-mono"
                     />
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export default function PhDTrackerPage() {
                       placeholder="e.g. DBT Fellowship"
                       value={scholarshipName}
                       onChange={e => setScholarshipName(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -253,7 +253,7 @@ export default function PhDTrackerPage() {
                     <select
                       value={scholarshipStatus}
                       onChange={e => setScholarshipStatus(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
                     >
                       <option value="Not Applied">Not Applied</option>
                       <option value="In Progress">In Progress</option>
@@ -267,7 +267,7 @@ export default function PhDTrackerPage() {
                     <select
                       value={appStatus}
                       onChange={e => setAppStatus(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
                     >
                       <option value="Researching">Researching</option>
                       <option value="Contacted">Contacted</option>
@@ -289,7 +289,7 @@ export default function PhDTrackerPage() {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                   >
                     SAVE UNIVERSITY
                   </button>
@@ -303,7 +303,7 @@ export default function PhDTrackerPage() {
             <span className="text-[10px] font-mono font-bold text-[#D4A017] tracking-wider flex items-center gap-1.5 uppercase">
               <GraduationCap className="w-4 h-4 text-[#D4A017]" /> GRADUATE APPLICATIONS PIPELINE ({phdApplications.length})
             </span>
-            
+
             {phdApplications.length === 0 ? (
               <div className="text-center py-12 bg-zinc-950 border border-zinc-850 rounded-xl text-zinc-500 font-mono flex flex-col items-center gap-2">
                 <AlertCircle className="w-8 h-8 text-zinc-700" />
@@ -317,7 +317,7 @@ export default function PhDTrackerPage() {
                     <div className="flex justify-between items-start">
                       <div>
                         <h3 className="font-semibold text-white text-sm font-display tracking-wide">{app.university}</h3>
-                        <p className="text-[10px] text-[#00B4D8] font-mono mt-1">{app.program}</p>
+                        <p className="text-[10px] text-[#66d9bd] font-mono mt-1">{app.program}</p>
                       </div>
                       <select
                         value={app.status}

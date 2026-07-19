@@ -16,7 +16,7 @@ const NAV_ITEMS = [
   { id: 'dashboard',  label: 'Command Center',       icon: Compass,     href: '/',                      section: 'Navigation'    },
   { id: 'business',   label: 'Business OS',           icon: Briefcase,   href: '/business',              section: 'Navigation'    },
   { id: 'leads',      label: 'CRM Leads',             icon: Target,      href: '/business/crm/leads',    section: 'Navigation'    },
-  { id: 'kafs',       label: 'Formulation Lab',       icon: FlaskConical,href: '/formulation-lab',       section: 'Navigation'    },
+  { id: 'kafs',       label: 'KAFS HUB',              icon: FlaskConical,href: '/science',               section: 'Navigation'    },
   { id: 'research',   label: 'Research OS',           icon: BookOpen,    href: '/research',              section: 'Navigation'    },
   { id: 'exams',      label: 'Exam OS',               icon: Brain,       href: '/exams',                 section: 'Navigation'    },
   { id: 'brand',      label: 'Brand OS',              icon: FileText,    href: '/brand/linkedin',        section: 'Navigation'    },
@@ -127,14 +127,14 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       role="presentation"
     >
       <div
-        className="w-full max-w-2xl mx-4 bg-[#0F172A] border border-[rgba(0,180,216,0.2)] rounded-xl shadow-2xl overflow-hidden animate-slide-up"
+        className="w-full max-w-2xl mx-4 bg-[var(--bg-card)] border border-[var(--border-hover)] rounded-xl shadow-2xl overflow-hidden animate-slide-up"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Command Palette"
       >
         {/* Search Input */}
-        <div className="flex items-center px-4 py-3 border-b border-[rgba(0,180,216,0.1)]">
+        <div className="flex items-center px-4 py-3 border-b border-[var(--border-subtle)]">
           <Search className="w-5 h-5 text-zinc-400 mr-3 flex-shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -201,7 +201,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                     aria-selected={isSelected}
                     className={`flex items-center w-full px-4 py-3 text-left rounded-lg transition-colors ${
                       isSelected
-                        ? 'bg-[rgba(0,109,119,0.3)] border border-[rgba(0,180,216,0.3)]'
+                        ? 'bg-white/[0.08] border border-white/[0.14]'
                         : 'hover:bg-zinc-800/50 border border-transparent'
                     }`}
                     onMouseEnter={() => setSelectedIndex(index)}
@@ -209,7 +209,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                     tabIndex={-1}
                   >
                     <Icon
-                      className={`w-5 h-5 mr-3 flex-shrink-0 ${isSelected ? 'text-[#00B4D8]' : 'text-zinc-400'}`}
+                      className={`w-5 h-5 mr-3 flex-shrink-0 ${isSelected ? 'text-[#66d9bd]' : 'text-zinc-400'}`}
                       aria-hidden="true"
                     />
                     <div className="flex flex-col min-w-0">
@@ -236,7 +236,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
         </div>
 
         {/* Footer */}
-        <div className="px-4 py-2 border-t border-[rgba(0,180,216,0.08)] flex items-center gap-4 text-[10px] font-mono text-zinc-600">
+        <div className="px-4 py-2 border-t border-[var(--border-subtle)] flex items-center gap-4 text-[10px] font-mono text-zinc-600">
           <span><kbd aria-hidden="true">↑↓</kbd> navigate</span>
           <span><kbd aria-hidden="true">↵</kbd> select</span>
           <span><kbd aria-hidden="true">ESC</kbd> close</span>

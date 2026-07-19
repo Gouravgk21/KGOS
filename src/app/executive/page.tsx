@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import Card from '@/components/ui/Card';
 import { db } from '@/db/database';
 import {
@@ -29,8 +29,8 @@ export default function ExecutiveConsolePage() {
   const activeLeadsCount = leads.length;
   const pipelineValue = leads.reduce((sum, l) => sum + (l.opportunityValue || 0), 0);
   const closedWonValue = leads.filter(l => l.status === 'Customer' || l.status === 'Trial').reduce((sum, l) => sum + (l.opportunityValue || 0), 0);
-  const winRate = activeLeadsCount > 0 
-    ? Math.round((leads.filter(l => l.status === 'Customer').length / activeLeadsCount) * 100) 
+  const winRate = activeLeadsCount > 0
+    ? Math.round((leads.filter(l => l.status === 'Customer').length / activeLeadsCount) * 100)
     : 0;
 
   // 3. Compute Research Metrics
@@ -50,7 +50,7 @@ export default function ExecutiveConsolePage() {
 
   // 5. Compute Health Metrics
   const recentSleeps = healthLogs.map(l => l.sleepHours || 0).filter(s => s > 0);
-  const avgSleep = recentSleeps.length > 0 
+  const avgSleep = recentSleeps.length > 0
     ? (recentSleeps.reduce((sum, s) => sum + s, 0) / recentSleeps.length).toFixed(1)
     : '6.5';
   const recentEnergies = healthLogs.map(l => l.energyLevel || 0).filter(e => e > 0);
@@ -64,7 +64,7 @@ export default function ExecutiveConsolePage() {
 
   // 7. Dynamic Risk Assessment
   const risks: { id: string; domain: string; title: string; severity: 'CRITICAL' | 'WARNING' | 'STABLE'; message: string; actionText: string; link: string }[] = [];
-  
+
   // Risk 1: Overdue Tasks
   const overdueTasks = tasks.filter(t => t.status !== 'DONE' && t.dueDate && new Date(t.dueDate) < new Date());
   if (overdueTasks.length > 0) {
@@ -179,8 +179,8 @@ export default function ExecutiveConsolePage() {
       rank: 3,
       title: 'Compare Formulation Trial v3 Costs',
       reason: 'Unit cost per kg exceeds target threshold (₹350/kg). Optimization required in stabilizer mix ratios.',
-      color: 'border-l-4 border-l-[#00B4D8]',
-      actionLink: '/formulation-lab'
+      color: 'border-l-4 border-l-[#66d9bd]',
+      actionLink: '/science/formulations'
     },
     {
       rank: 4,
@@ -193,7 +193,7 @@ export default function ExecutiveConsolePage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
-      
+
       {/* Header */}
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
@@ -212,7 +212,7 @@ export default function ExecutiveConsolePage() {
 
       {/* KPI Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
-        
+
         {/* Business */}
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-850 flex flex-col justify-between h-28 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500" />
@@ -228,10 +228,10 @@ export default function ExecutiveConsolePage() {
 
         {/* Science */}
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-850 flex flex-col justify-between h-28 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-1 h-full bg-[#00B4D8]" />
+          <div className="absolute top-0 left-0 w-1 h-full bg-[#66d9bd]" />
           <div className="flex justify-between items-center text-zinc-500">
             <span className="text-[10px] font-mono font-bold tracking-wider">SCIENCE (KAFS)</span>
-            <Zap className="w-4 h-4 text-[#00B4D8]" />
+            <Zap className="w-4 h-4 text-[#66d9bd]" />
           </div>
           <div>
             <div className="text-lg font-bold font-mono text-zinc-100">{referencedPapers + 3} active</div>
@@ -297,32 +297,32 @@ export default function ExecutiveConsolePage() {
 
       {/* Main Panel grid (2/3 dashboard charts & priorities, 1/3 risks) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left columns (Charts & Decisions) */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Projections & Charts tabbed card */}
           <Card header={
             <div className="flex justify-between items-center">
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-xs tracking-wider">
-                <Activity className="w-4 h-4 text-[#00B4D8]" /> REAL-TIME TREND MONITORING
+                <Activity className="w-4 h-4 text-[#66d9bd]" /> REAL-TIME TREND MONITORING
               </span>
               <div className="flex bg-zinc-950 p-1 rounded border border-zinc-855 text-[9px] font-mono">
                 <button
                   onClick={() => setChartTab('velocity')}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${chartTab === 'velocity' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'}`}
+                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${chartTab === 'velocity' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'}`}
                 >
                   Study Velocity
                 </button>
                 <button
                   onClick={() => setChartTab('finance')}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${chartTab === 'finance' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'}`}
+                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${chartTab === 'finance' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'}`}
                 >
                   Spend Variance
                 </button>
                 <button
                   onClick={() => setChartTab('brand')}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${chartTab === 'brand' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'}`}
+                  className={`px-2 py-0.5 rounded transition-all cursor-pointer ${chartTab === 'brand' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'}`}
                 >
                   Subscribers
                 </button>
@@ -336,7 +336,7 @@ export default function ExecutiveConsolePage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#222" />
                     <XAxis dataKey="name" stroke="#64748B" fontSize={10} />
                     <YAxis stroke="#64748B" fontSize={10} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0B1220', borderColor: '#1F2937' }} />
+                    <Tooltip contentStyle={{ backgroundColor: '#171717', borderColor: '#1F2937' }} />
                     <Line type="monotone" dataKey="study" stroke="#F97316" strokeWidth={2} name="Study (hrs)" activeDot={{ r: 8 }} />
                     <Line type="monotone" dataKey="sleep" stroke="#EF4444" strokeWidth={2} name="Sleep (hrs)" />
                     <Line type="monotone" dataKey="energy" stroke="#10B981" strokeWidth={1} strokeDasharray="5 5" name="Energy rating (1-10)" />
@@ -346,7 +346,7 @@ export default function ExecutiveConsolePage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#222" />
                     <XAxis dataKey="name" stroke="#64748B" fontSize={10} />
                     <YAxis stroke="#64748B" fontSize={10} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0B1220', borderColor: '#1F2937' }} />
+                    <Tooltip contentStyle={{ backgroundColor: '#171717', borderColor: '#1F2937' }} />
                     <Bar dataKey="limit" fill="#374151" name="Budget Limit" />
                     <Bar dataKey="spent" fill="#EAB308" name="Actual Spent" />
                   </BarChart>
@@ -355,7 +355,7 @@ export default function ExecutiveConsolePage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#222" />
                     <XAxis dataKey="name" stroke="#64748B" fontSize={10} />
                     <YAxis stroke="#64748B" fontSize={10} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0B1220', borderColor: '#1F2937' }} />
+                    <Tooltip contentStyle={{ backgroundColor: '#171717', borderColor: '#1F2937' }} />
                     <defs>
                       <linearGradient id="colorSub" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.4}/>
@@ -379,7 +379,7 @@ export default function ExecutiveConsolePage() {
               <p className="text-[10px] text-zinc-550 leading-normal uppercase font-mono">
                 Decisions ranked dynamically by ROI score, deadline urgency, and physical fatigue constraints.
               </p>
-              
+
               <div className="space-y-3">
                 {priorityActions.map((act) => (
                   <div key={act.rank} className={`p-3 bg-zinc-950 border border-zinc-850 rounded-lg flex gap-3 ${act.color}`}>
@@ -389,7 +389,7 @@ export default function ExecutiveConsolePage() {
                     <div className="flex-1 space-y-1 text-xs">
                       <div className="flex justify-between items-center">
                         <span className="font-semibold text-zinc-200">{act.title}</span>
-                        <Link href={act.actionLink} className="text-[#00B4D8] hover:text-white flex items-center gap-0.5 text-[10px] font-mono cursor-pointer">
+                        <Link href={act.actionLink} className="text-[#66d9bd] hover:text-white flex items-center gap-0.5 text-[10px] font-mono cursor-pointer">
                           GO TO <ChevronRight className="w-3 h-3" />
                         </Link>
                       </div>

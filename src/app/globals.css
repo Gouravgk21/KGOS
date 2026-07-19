@@ -7,31 +7,31 @@
 /* ─── KGOS 2031 DESIGN TOKENS ──────────────────────────────────────────────── */
 :root {
   /* Brand Colors */
-  --color-teal: #006D77;
-  --color-turquoise: #00B4D8;
-  --color-gold: #D4A017;
-  --color-gold-muted: rgba(212, 160, 23, 0.15);
+  --color-teal: #10a37f;
+  --color-turquoise: #66d9bd;
+  --color-gold: #e6b84d;
+  --color-gold-muted: rgba(230, 184, 77, 0.12);
 
   /* Background Layers */
-  --bg-primary: #0B1220;
-  --bg-secondary: #111827;
-  --bg-card: #0F172A;
-  --bg-elevated: #1a2332;
-  --bg-sidebar: #021E26;
-  --bg-topbar: rgba(11, 18, 32, 0.95);
+  --bg-primary: #171717;
+  --bg-secondary: #1c1c1c;
+  --bg-card: #202020;
+  --bg-elevated: #2a2a2a;
+  --bg-sidebar: #111111;
+  --bg-topbar: rgba(23, 23, 23, 0.92);
 
   /* Borders */
-  --border-subtle: rgba(0, 180, 216, 0.08);
-  --border-accent: rgba(212, 160, 23, 0.20);
-  --border-hover: rgba(0, 180, 216, 0.25);
-  --border-active: rgba(0, 180, 216, 0.50);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(255, 255, 255, 0.13);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  --border-active: rgba(255, 255, 255, 0.38);
 
   /* Text */
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --text-code: #00B4D8;
-  --text-gold: #D4A017;
+  --text-primary: #f4f4f4;
+  --text-secondary: #b6b6b6;
+  --text-muted: #858585;
+  --text-code: #7de2c8;
+  --text-gold: #e6b84d;
 
   /* Semantic Status */
   --color-success: #16A34A;
@@ -42,20 +42,20 @@
   --color-error-muted: rgba(220, 38, 38, 0.10);
 
   /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
+  --radius-xs: 5px;
+  --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-xl: 18px;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --shadow-teal: 0 4px 12px rgba(0, 180, 216, 0.25);
-  --shadow-gold: 0 4px 12px rgba(212, 160, 23, 0.25);
-  --shadow-glow: 0 0 30px rgba(0, 180, 216, 0.12);
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.22);
+  --shadow-teal: 0 6px 16px rgba(16, 163, 127, 0.18);
+  --shadow-gold: 0 6px 16px rgba(230, 184, 77, 0.16);
+  --shadow-glow: none;
 
   /* Transitions */
   --transition-fast: 150ms ease;
@@ -64,54 +64,54 @@
   --transition-spring: 500ms cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Layout */
-  --sidebar-width: 240px;
+  --sidebar-width: 264px;
   --sidebar-collapsed: 72px;
   --topbar-height: 3.5rem;
   --aibar-height: 3rem;
 
   /* shadcn compatibility — mapped to KGOS tokens */
-  --background: #0B1220;
-  --foreground: #F1F5F9;
-  --card: #0F172A;
-  --card-foreground: #F1F5F9;
-  --popover: #111827;
-  --popover-foreground: #F1F5F9;
-  --primary: #00B4D8;
-  --primary-foreground: #0B1220;
-  --secondary: #1a2332;
-  --secondary-foreground: #94A3B8;
-  --muted: #1a2332;
-  --muted-foreground: #64748B;
-  --accent: rgba(0, 180, 216, 0.10);
-  --accent-foreground: #00B4D8;
+  --background: #171717;
+  --foreground: #f4f4f4;
+  --card: #202020;
+  --card-foreground: #f4f4f4;
+  --popover: #242424;
+  --popover-foreground: #f4f4f4;
+  --primary: #f4f4f4;
+  --primary-foreground: #171717;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #b6b6b6;
+  --muted: #2a2a2a;
+  --muted-foreground: #858585;
+  --accent: rgba(255, 255, 255, 0.08);
+  --accent-foreground: #f4f4f4;
   --destructive: #DC2626;
-  --border: rgba(0, 180, 216, 0.08);
-  --input: #1a2332;
-  --ring: rgba(0, 180, 216, 0.40);
+  --border: rgba(255, 255, 255, 0.09);
+  --input: #2a2a2a;
+  --ring: rgba(255, 255, 255, 0.42);
   --radius: 0.625rem;
 
   /* Chart colors — KGOS brand palette */
-  --chart-1: #00B4D8;
+  --chart-1: #66d9bd;
   --chart-2: #D4A017;
   --chart-3: #16A34A;
-  --chart-4: #006D77;
+  --chart-4: #10a37f;
   --chart-5: #F59E0B;
 
   /* Sidebar tokens */
-  --sidebar: #021E26;
-  --sidebar-foreground: #94A3B8;
-  --sidebar-primary: #00B4D8;
-  --sidebar-primary-foreground: #0B1220;
-  --sidebar-accent: rgba(0, 109, 119, 0.15);
-  --sidebar-accent-foreground: #F1F5F9;
-  --sidebar-border: rgba(212, 160, 23, 0.15);
-  --sidebar-ring: rgba(0, 180, 216, 0.40);
+  --sidebar: #111111;
+  --sidebar-foreground: #b6b6b6;
+  --sidebar-primary: #f4f4f4;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent-foreground: #f4f4f4;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-ring: rgba(255, 255, 255, 0.42);
 
   /* Legacy aliases — keep for backward compat */
-  --accent-teal: #006D77;
-  --accent-teal-light: #00B4D8;
-  --accent-gold: #D4A017;
-  --accent-gold-muted: rgba(212, 160, 23, 0.15);
+  --accent-teal: #10a37f;
+  --accent-teal-light: #66d9bd;
+  --accent-gold: #e6b84d;
+  --accent-gold-muted: rgba(230, 184, 77, 0.12);
   --success: #16A34A;
   --warning: #F59E0B;
   --error: #DC2626;
@@ -766,6 +766,247 @@
 .animate-pulse-glow { animation: pulseGlow 2s infinite; }
 .animate-border-glow { animation: borderGlow 3s ease-in-out infinite; }
 .animate-spin       { animation: spin 1s linear infinite; }
+
+/* ─── MINIMAL WORKSPACE UI ──────────────────────────────────────────────── */
+/* These overrides deliberately sit after the legacy component layer so every
+   existing module inherits the new interface without changing its behavior. */
+@layer components {
+  body {
+    background: var(--bg-primary);
+    font-size: 14px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .app-shell {
+    background: var(--bg-primary);
+  }
+
+  .main-area {
+    background: var(--bg-primary);
+  }
+
+  .main-content {
+    background: var(--bg-primary);
+  }
+
+  .main-content > * {
+    max-width: 1480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Compact, readable application typography. The existing pages use a mix of
+     Tailwind micro-utilities, so normalize their rendered scale here instead
+     of changing the meaning of individual labels or controls. */
+  .main-content {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .main-content h1 {
+    font-size: clamp(1.625rem, 2vw, 2rem) !important;
+    line-height: 1.18;
+  }
+
+  .main-content [class*='text-xs'] {
+    font-size: 0.8125rem !important;
+  }
+
+  .main-content [class*='text-sm'] {
+    font-size: 0.875rem !important;
+  }
+
+  .main-content [class*='text-[10px]'] {
+    font-size: 0.75rem !important;
+  }
+
+  .main-content [class*='text-[9px]'],
+  .main-content [class*='text-[8px]'] {
+    font-size: 0.6875rem !important;
+  }
+
+  .sidebar {
+    height: 100%;
+    background: var(--bg-sidebar);
+    border-right-color: var(--border-subtle);
+    min-height: 0;
+  }
+
+  .sidebar-link {
+    gap: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    color: var(--text-secondary);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 450;
+  }
+
+  .sidebar-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.065);
+    border-color: transparent;
+  }
+
+  .sidebar-link.active {
+    background: rgba(255, 255, 255, 0.11);
+    color: #fff;
+    border-left: 0;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .topbar {
+    height: 56px;
+    padding: 0 1.5rem;
+    background: var(--bg-topbar);
+    border-bottom-color: var(--border-subtle);
+  }
+
+  .topbar,
+  .topbar button {
+    font-size: 0.875rem;
+  }
+
+  .card,
+  .card-elevated {
+    background: var(--bg-card);
+    border-color: var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    box-shadow: none;
+  }
+
+  .card-elevated {
+    background: var(--bg-secondary);
+  }
+
+  .metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left-width: 1px;
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+
+  .metric-card::before { display: none; }
+
+  .metric-card:hover {
+    transform: none;
+    border-color: var(--border-hover);
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    background: #f4f4f4;
+    color: #171717;
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-size: 0.8125rem;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    filter: none;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-gold {
+    background: var(--color-teal);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+  }
+
+  .btn-gold:hover {
+    background: #0c8b6c;
+    filter: none;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost,
+  .btn-danger {
+    border-color: var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.065); }
+
+  .input,
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    background: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  .input:focus,
+  input:not([type='checkbox']):not([type='radio']):focus,
+  select:focus,
+  textarea:focus {
+    border-color: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  }
+
+  .data-table th {
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom-color: var(--border-subtle);
+  }
+
+  .data-table td { border-bottom-color: var(--border-subtle); }
+  .data-table tr:hover td { background: rgba(255, 255, 255, 0.035); }
+
+  .page-header {
+    gap: 0.35rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom-color: var(--border-subtle);
+  }
+
+  .page-header h1 {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 1.875rem;
+    font-weight: 650;
+  }
+
+  .page-header .subtitle,
+  .page-header .eyebrow {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .badge {
+    border-radius: 6px;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .section-label {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .section-label,
+  .data-table th {
+    font-size: 0.6875rem;
+  }
+}
 
 /* Skeleton shimmer */
 .skeleton {

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -298,7 +298,7 @@ export default function ReportingPage() {
       <div className="page-header flex flex-col sm:flex-row justify-between items-start gap-4 no-print">
         <div>
           <h1 className="text-2xl font-bold text-zinc-100 flex items-center gap-2 font-display">
-            <BarChart3 className="w-6 h-6 text-[#00B4D8]" />
+            <BarChart3 className="w-6 h-6 text-[#66d9bd]" />
             ENTERPRISE REPORTING & ANALYTICS
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
@@ -311,7 +311,7 @@ export default function ReportingPage() {
           <button
             onClick={() => setActiveTab('analytics')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'analytics' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'
+              activeTab === 'analytics' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
@@ -320,7 +320,7 @@ export default function ReportingPage() {
           <button
             onClick={() => setActiveTab('compiler')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'compiler' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'
+              activeTab === 'compiler' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ export default function ReportingPage() {
                   key={r}
                   onClick={() => setRange(r)}
                   className={`px-3 py-1 text-[10px] font-bold rounded-lg uppercase transition-all cursor-pointer ${
-                    range === r ? 'bg-[#006D77] text-white' : 'text-zinc-500 hover:text-zinc-300'
+                    range === r ? 'bg-[#10a37f] text-white' : 'text-zinc-500 hover:text-zinc-300'
                   }`}
                 >
                   {r === 'all' ? 'All Time' : r}
@@ -603,7 +603,7 @@ export default function ReportingPage() {
               <select
                 value={reportType}
                 onChange={e => setReportType(e.target.value as ReportType)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
               >
                 <option value="daily">Daily System Audit (24h)</option>
                 <option value="weekly">Weekly Executive Review (7 Days)</option>
@@ -616,7 +616,7 @@ export default function ReportingPage() {
               <select
                 value={domainFocus}
                 onChange={e => setDomainFocus(e.target.value as DomainFocus)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors cursor-pointer"
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors cursor-pointer"
               >
                 <option value="all">All Domains (Pillars 1-14)</option>
                 <option value="business">Business OS (CRM, Forecasts)</option>
@@ -629,7 +629,7 @@ export default function ReportingPage() {
               <button
                 onClick={handleCompileReport}
                 disabled={compiling}
-                className="w-full bg-[#006D77] hover:bg-[#00B4D8] text-white py-2 rounded-lg text-xs font-semibold font-mono tracking-wide flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                className="w-full bg-[#10a37f] hover:bg-[#66d9bd] text-white py-2 rounded-lg text-xs font-semibold font-mono tracking-wide flex items-center justify-center gap-1.5 transition-all cursor-pointer"
               >
                 {compiling ? (
                   <><RefreshCw className="w-3.5 h-3.5 animate-spin" /> Compiling Telemetry...</>
@@ -694,7 +694,7 @@ export default function ReportingPage() {
                 <h3 className="text-xs font-bold text-zinc-400 font-mono tracking-wide flex items-center gap-1.5 uppercase print-title">
                   <Clock className="w-4 h-4 text-zinc-400 no-print" /> DAILY TELEMETRY AUDIT SHEET
                 </h3>
-                
+
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs font-mono">
                     <thead>

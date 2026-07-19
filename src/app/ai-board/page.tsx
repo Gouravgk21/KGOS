@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import Card from '@/components/ui/Card';
 import { db } from '@/db/database';
 import { useAppStore } from '@/store/useAppStore';
+import { requestAI } from '@/lib/aiClient';
 import {
   Cpu, Terminal, ShieldAlert, Sparkles, Send, Bot, ChevronRight,
   Brain, TrendingUp, Users, Beaker, BookOpen, Heart, DollarSign,
@@ -202,29 +203,6 @@ const AGENTS: Agent[] = [
   }
 ];
 
-const AGENT_RESPONSES: Record<string, string[]> = {
-  ceo: [
-    "AI CEO: Our primary focus is expanding KAFS stabilizers brand authority. Ensure your LinkedIn posting schedule aligns with recent formulation trial insights.",
-    "AI CEO: Long-term compounding demands that we shortlist R&D facility spots this quarter. Review regional tax incentives before locking the final location."
-  ],
-  coo: [
-    "AI COO: Average sleep is currently 6.2 hours. Recommend setting screen downtime at 10:30 PM to recover cognitive focus.",
-    "AI COO: We have 3 critical tasks overdue. Re-rank priorities and delegate low-leverage steps to automation scripts."
-  ],
-  sales: [
-    "AI Sales: Follow up with Dr. Ramesh Kumar at Heritage Foods today. The sample dispatch trial window closes shortly.",
-    "AI Sales: Pipeline is currently ₹13 Lakhs. High value B2B opportunities require structured pitch slide decks."
-  ],
-  research: [
-    "AI Research: Lit review is 2 weeks behind. Dedicate 2 hours of solid writing time tomorrow morning.",
-    "AI Research: The DBT grant application deadline is approaching. Ensure your formulation abstract draft is formatted correctly."
-  ],
-  scientist: [
-    "AI Scientist: Viscosity tests on Kappa-Iota blends show a shear-thinning behavior. Recommended processing temperature is 80°C for complete hydration.",
-    "AI Scientist: Adjusting Locust Bean Gum percentage to 0.4% in the stabilizer blend will yield a cohesive gel without syneresis under pasteurization."
-  ]
-};
-
 export default function AIBoardPage() {
   const isLoggedIn = useAppStore((state) => state.isLoggedIn);
   const [activeAgentId, setActiveAgentId] = useState('ceo');
@@ -243,6 +221,7 @@ export default function AIBoardPage() {
     }
   ]);
   const [chatInput, setChatInput] = useState('');
+  const [isChatLoading, setIsChatLoading] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const activeAgent = AGENTS.find(a => a.id === activeAgentId)!;
@@ -262,7 +241,7 @@ export default function AIBoardPage() {
   const switchAgent = (agentId: string) => {
     const agent = AGENTS.find(a => a.id === agentId)!;
     setActiveAgentId(agentId);
-    
+
     if (isLoggedIn) {
       setChatLogs(prev => [...prev, {
         agentId: agentId,
@@ -293,37 +272,63 @@ export default function AIBoardPage() {
     }
   };
 
-  const handleSend = (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!chatInput.trim() || !isLoggedIn) return;
+    if (!chatInput.trim() || !isLoggedIn || isChatLoading) return;
+
+    const message = chatInput.trim();
 
     const userMsg: ChatMessage = {
       agentId: activeAgentId,
       from: 'user',
-      text: chatInput,
+      text: message,
       timestamp: new Date().toLocaleTimeString(),
     };
 
-    const responses = AGENT_RESPONSES[activeAgentId] ?? [];
-    const responseText = responses[Math.floor(Math.random() * responses.length)] ??
-      `${activeAgent.name}: Analyzing your query based on domain rules and current memory...`;
-
-    const agentMsg: ChatMessage = {
-      agentId: activeAgentId,
-      from: 'agent',
-      text: responseText,
-      timestamp: new Date().toLocaleTimeString(),
-    };
-
-    setChatLogs(prev => [...prev, userMsg, agentMsg]);
+    setChatLogs(prev => [...prev, userMsg]);
     setChatInput('');
+    setIsChatLoading(true);
+
+    const history = chatLogs
+      .filter(log => log.from !== 'system' && log.agentId === activeAgentId)
+      .slice(-6)
+      .map(log => ({
+        role: log.from === 'user' ? 'user' as const : 'assistant' as const,
+        content: log.text,
+      }));
+    const context = `You are ${activeAgent.name}. Role: ${activeAgent.role} Domain: ${activeAgent.domain}. Memory: ${activeAgent.memory} Inputs: ${activeAgent.inputs} Rules: ${activeAgent.rules} Escalation: ${activeAgent.escalation}. Give direct, actionable guidance. Do not claim access to live systems unless data is provided.`;
+
+    try {
+      const response = await requestAI({
+        message,
+        agentId: 'atlas',
+        agentName: activeAgent.name,
+        context,
+        history,
+      });
+      setChatLogs(prev => [...prev, {
+        agentId: activeAgentId,
+        from: 'agent',
+        text: response,
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } catch (error) {
+      setChatLogs(prev => [...prev, {
+        agentId: 'system',
+        from: 'system',
+        text: error instanceof Error ? error.message : 'AI request failed.',
+        timestamp: new Date().toLocaleTimeString(),
+      }]);
+    } finally {
+      setIsChatLoading(false);
+    }
   };
 
   // ─── Public View Layout (isLoggedIn === false) ───
   if (!isLoggedIn) {
     return (
       <div className="min-h-screen bg-[#F9F8F5] text-[#2E3A47] pb-24">
-        
+
         {/* Subheader */}
         <section className="bg-[#1B2B3B] text-[#F9F8F5] py-16 px-6 md:px-12 relative overflow-hidden border-b border-[#F9F8F5]/10">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,107,110,0.12),transparent_70%)] pointer-events-none" />
@@ -340,7 +345,7 @@ export default function AIBoardPage() {
 
         {/* Board Display Grid */}
         <section className="py-12 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
-          
+
           {/* Agent Selection Sidebar */}
           <div className="lg:col-span-1 flex flex-col gap-2">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#2E3A47]/40 block mb-2 px-1">Board Members ({AGENTS.length})</span>
@@ -376,7 +381,7 @@ export default function AIBoardPage() {
 
           {/* Details & locked console */}
           <div className="lg:col-span-3 flex flex-col gap-8">
-            
+
             {/* Agent details */}
             <div className="bg-[#F9F8F5] border border-[#1B2B3B]/10 rounded-xl p-6 shadow-sm flex flex-col gap-5">
               <div className="flex justify-between items-center border-b border-[#1B2B3B]/5 pb-3">
@@ -390,7 +395,7 @@ export default function AIBoardPage() {
               </div>
 
               <div className="flex flex-col gap-4 text-xs font-serif text-[#2E3A47]/80 leading-relaxed">
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 border border-[#1B2B3B]/10 rounded-xl bg-[#1B2B3B]/5">
                     <span className="text-[9px] font-mono uppercase tracking-widest text-[#2E3A47]/40 block mb-1">Agent Memory Profile</span>
@@ -631,13 +636,15 @@ export default function AIBoardPage() {
                   onChange={e => setChatInput(e.target.value)}
                   className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-xs text-zinc-200 outline-none flex-1 focus:border-blue-600 transition-colors"
                   placeholder={`Ask ${activeAgent.shortName} anything about ${activeAgent.domain.toLowerCase()}...`}
+                  disabled={isChatLoading}
                 />
                 <button
                   type="submit"
+                  disabled={isChatLoading}
                   className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-505 text-white flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Send
+                  {isChatLoading ? 'Thinking…' : 'Send'}
                 </button>
               </form>
             </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import Link from 'next/link';
@@ -143,7 +143,7 @@ export default function BrandOSPage() {
       {/* KPI Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Posts', value: stats.total, icon: <FileText className="w-4 h-4" />, color: '#00B4D8' },
+          { label: 'Total Posts', value: stats.total, icon: <FileText className="w-4 h-4" />, color: '#66d9bd' },
           { label: 'Published', value: stats.published, icon: <CheckCircle2 className="w-4 h-4" />, color: '#10b981' },
           { label: 'Avg Impressions', value: stats.avgImpressions.toLocaleString(), icon: <Eye className="w-4 h-4" />, color: '#D4A017' },
           { label: 'Newsletter Subs', value: stats.newsletterSubs.toLocaleString(), icon: <Mail className="w-4 h-4" />, color: '#8b5cf6' },

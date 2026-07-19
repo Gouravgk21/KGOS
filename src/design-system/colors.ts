@@ -1,6 +1,6 @@
 export const COLORS = {
-  TEAL: '#006D77',
-  TURQUOISE: '#00B4D8',
+  TEAL: '#10a37f',
+  TURQUOISE: '#66d9bd',
   GOLD: '#D4A017',
 
   INK: '#1A1A1A',
@@ -9,9 +9,9 @@ export const COLORS = {
 
   ASH: '#F9F8F5',
 
-  NIGHT: '#0B1220',
-  STEEL: '#111827',
-  DEEP: '#0F172A',
+  NIGHT: '#171717',
+  STEEL: '#1c1c1c',
+  DEEP: '#202020',
 
   SUCCESS: '#16A34A',
   WARNING: '#F59E0B',
@@ -26,8 +26,8 @@ export const SEMANTIC = {
   bgPrimary: COLORS.NIGHT,
   bgSecondary: COLORS.STEEL,
   bgCard: COLORS.DEEP,
-  bgElevated: '#1a2332',
-  bgSidebar: '#021E26',
+  bgElevated: '#2a2a2a',
+  bgSidebar: '#111111',
 
   // Borders
   borderSubtle: 'rgba(0, 180, 216, 0.08)',

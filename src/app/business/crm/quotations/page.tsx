@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { db } from '@/db/database';
 import { FileText, Search, Plus, ExternalLink } from 'lucide-react';
 
 export default function Quotations() {
@@ -16,7 +17,13 @@ export default function Quotations() {
             Quotations & Proposals
           </h1>
         </div>
-        <button className="btn-primary !bg-[#D4A017] hover:!bg-[#FBBF24]">
+        <button className="btn-primary !bg-[#D4A017] hover:!bg-[#FBBF24]" onClick={async () => {
+          const quotationNumber = window.prompt('Quotation number', `QT-${new Date().getFullYear()}-${Date.now().toString().slice(-4)}`);
+          if (!quotationNumber?.trim()) return;
+          const totalAmount = Number(window.prompt('Total amount (INR)', '0')) || 0;
+          await (db as any).quotations.add({ quotationNumber: quotationNumber.trim(), totalAmount, status: 'DRAFT', issueDate: new Date().toISOString() });
+          window.alert('Quotation draft created.');
+        }}>
           <Plus className="w-4 h-4" /> Create Quote
         </button>
       </div>

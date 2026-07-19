@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Habit, type Skill, type Project, type Lead, type Product } from '../db/database';
 import { calculateHealthScore, calculatePipelineValue } from '../utils/kpi';
 
@@ -47,9 +47,9 @@ export function useDashboardKPIs(): DashboardKPIs | undefined {
       const stage = (l.status || l.stage || 'Lead').toLowerCase();
       return stage !== 'customer' && stage !== 'repeat_customer' && stage !== 'repeat';
     }).length;
-    
+
     const pipelineValue = calculatePipelineValue(leads);
-    
+
     const activeCustomersCount = leads.filter((l: Lead) => {
       const stage = (l.status || l.stage || 'Lead').toLowerCase();
       return stage === 'customer' || stage === 'repeat_customer' || stage === 'repeat';

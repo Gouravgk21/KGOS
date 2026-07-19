@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Habit } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  Flame, Plus, CheckCircle, RefreshCw, Sparkles, Trash2, Calendar, 
+import {
+  Flame, Plus, CheckCircle, RefreshCw, Sparkles, Trash2, Calendar,
   Dumbbell, Brain, Briefcase, Award, Zap, Compass, Check
 } from 'lucide-react';
 
@@ -28,7 +28,7 @@ export default function HabitsTrackerPage() {
       const count = await db.habits.count();
       if (count === 0) {
         const todayStr = new Date().toISOString().split('T')[0];
-        
+
         // Seed 4 habits
         await db.habits.add({ name: 'Log Health Metrics', isActive: true, completedDates: [todayStr], createdAt: new Date().toISOString() });
         await db.habits.add({ name: '120-min Study Session', isActive: true, completedDates: [], createdAt: new Date().toISOString() });
@@ -115,7 +115,7 @@ export default function HabitsTrackerPage() {
       const d = new Date();
       d.setDate(d.getDate() - i);
       const dateStr = d.toISOString().split('T')[0];
-      
+
       // count how many habits were completed on this day
       const completionsCount = habits.filter(h => h.completedDates.includes(dateStr)).length;
       days.push({
@@ -134,7 +134,7 @@ export default function HabitsTrackerPage() {
       setAdviceLoading(false);
       // Simulated custom advice based on habits completion
       const incomplete = habits.filter(h => !h.completedDates.includes(new Date().toISOString().split('T')[0]));
-      
+
       if (incomplete.length > 0) {
         setAiAdvice(
           `AI HABIT ADVISOR (SIMULATED GPT-4o):\n\nStreak Protection Alert:\n• You have ${incomplete.length} pending habits today, including "${incomplete[0].name.split(' [')[0]}".\n\nPreservation Recommendation:\n• Don't break the chain. Scale down target scopes. Instead of a 120-minute study session, study for just 5 minutes today. Marking it complete preserves your mental momentum.\n• Stack habits: execute your brand composition immediately after reviewing your daily health dashboard logs.`
@@ -148,14 +148,14 @@ export default function HabitsTrackerPage() {
   };
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100 font-sans">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100 font-sans">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Self Mastery Hub</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Self Mastery Hub</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <Flame className="w-8 h-8 text-[#00B4D8]" />
+            <Flame className="w-8 h-8 text-[#66d9bd]" />
             HABIT OS
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -173,7 +173,7 @@ export default function HabitsTrackerPage() {
 
       {/* Heatmap Grid & Coach Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Heatmap Contribution Grid (2/3 width) */}
         <div className="lg:col-span-2">
           <Card header={<span className="text-xs font-mono tracking-widest text-[#D4A017] uppercase">Consistency Matrix (Last 30 Days)</span>}>
@@ -182,12 +182,12 @@ export default function HabitsTrackerPage() {
                 {heatmapDays.map((day, idx) => {
                   // Determine green intensity based on completions count
                   let opacityClass = 'bg-slate-900 border-slate-850';
-                  if (day.count === 1) opacityClass = 'bg-[#00B4D8]/20 border-[#00B4D8]/20 text-[#00B4D8]';
-                  else if (day.count === 2) opacityClass = 'bg-[#00B4D8]/40 border-[#00B4D8]/30 text-white';
-                  else if (day.count >= 3) opacityClass = 'bg-[#00B4D8] border-[#00B4D8]/50 text-[#0B1220]';
+                  if (day.count === 1) opacityClass = 'bg-[#66d9bd]/20 border-[#66d9bd]/20 text-[#66d9bd]';
+                  else if (day.count === 2) opacityClass = 'bg-[#66d9bd]/40 border-[#66d9bd]/30 text-white';
+                  else if (day.count >= 3) opacityClass = 'bg-[#66d9bd] border-[#66d9bd]/50 text-[#171717]';
 
                   return (
-                    <div 
+                    <div
                       key={idx}
                       className={`h-11 rounded-lg border flex flex-col justify-center items-center text-[10px] font-mono font-bold transition-all ${opacityClass}`}
                       title={`${day.count} habits completed on ${day.dateStr}`}
@@ -198,14 +198,14 @@ export default function HabitsTrackerPage() {
                   );
                 })}
               </div>
-              
+
               <div className="flex justify-between items-center text-[10px] text-slate-500 font-mono border-t border-slate-850/40 pt-3">
                 <div className="flex gap-2 items-center">
                   <span>Less completions</span>
                   <span className="w-3.5 h-3.5 rounded bg-slate-900 border border-slate-800" />
-                  <span className="w-3.5 h-3.5 rounded bg-[#00B4D8]/20" />
-                  <span className="w-3.5 h-3.5 rounded bg-[#00B4D8]/50" />
-                  <span className="w-3.5 h-3.5 rounded bg-[#00B4D8]" />
+                  <span className="w-3.5 h-3.5 rounded bg-[#66d9bd]/20" />
+                  <span className="w-3.5 h-3.5 rounded bg-[#66d9bd]/50" />
+                  <span className="w-3.5 h-3.5 rounded bg-[#66d9bd]" />
                   <span>More completions</span>
                 </div>
                 <span>Heatmap Grid</span>
@@ -218,7 +218,7 @@ export default function HabitsTrackerPage() {
         <div className="lg:col-span-1">
           <Card header={
             <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#00B4D8] animate-pulse" />
+              <Sparkles className="w-4 h-4 text-[#66d9bd] animate-pulse" />
               AI Habit Coach
             </span>
           }>
@@ -226,18 +226,18 @@ export default function HabitsTrackerPage() {
               <p className="text-slate-400">
                 Facing low energy or time constraints? Get a custom recommendation to protect your daily chains.
               </p>
-              
+
               <button
                 onClick={handleRequestAdvice}
                 disabled={adviceLoading}
-                className="w-full bg-[#0F172A] border border-slate-800 hover:bg-slate-800 py-2.5 rounded-lg font-mono text-[10px] text-slate-300 font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full bg-[#202020] border border-slate-800 hover:bg-slate-800 py-2.5 rounded-lg font-mono text-[10px] text-slate-300 font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
                 {adviceLoading ? 'Consulting Advisor...' : 'Consult Habit Coach'}
               </button>
 
               {aiAdvice && (
-                <div className="bg-[#1A2332]/50 border border-[#00B4D8]/20 p-4 rounded-xl text-xs font-mono text-[#00B4D8] whitespace-pre-line leading-relaxed relative animate-fade-in">
-                  <button 
+                <div className="bg-[#1A2332]/50 border border-[#66d9bd]/20 p-4 rounded-xl text-xs font-mono text-[#66d9bd] whitespace-pre-line leading-relaxed relative animate-fade-in">
+                  <button
                     onClick={() => setAiAdvice('')}
                     className="absolute top-2 right-3 text-slate-500 hover:text-slate-350"
                   >
@@ -254,7 +254,7 @@ export default function HabitsTrackerPage() {
 
       {/* Habit Lists Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Active habits checklist (2/3 width) */}
         <div className="lg:col-span-2">
           <Card header={<span className="text-sm font-semibold text-slate-200">Compounding Habit Checklist</span>}>
@@ -265,26 +265,26 @@ export default function HabitsTrackerPage() {
                 const streaks = getStreakData(habit);
 
                 return (
-                  <div 
+                  <div
                     key={habit.id}
                     className={`p-3.5 border rounded-xl flex items-center justify-between gap-4 transition-all ${
-                      isCompletedToday 
-                        ? 'bg-slate-900 border-[#00B4D8]/20 shadow-sm' 
-                        : 'bg-[#0F172A] border-slate-850 hover:border-slate-800'
+                      isCompletedToday
+                        ? 'bg-slate-900 border-[#66d9bd]/20 shadow-sm'
+                        : 'bg-[#202020] border-slate-850 hover:border-slate-800'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => handleToggleToday(habit)}
                         className={`w-6 h-6 rounded-lg border flex items-center justify-center cursor-pointer transition-all ${
-                          isCompletedToday 
-                            ? 'bg-[#00B4D8]/10 border-[#00B4D8]/30 text-[#00B4D8]' 
-                            : 'bg-[#0B1220] border-slate-800 text-slate-700 hover:border-slate-700'
+                          isCompletedToday
+                            ? 'bg-[#66d9bd]/10 border-[#66d9bd]/30 text-[#66d9bd]'
+                            : 'bg-[#171717] border-slate-800 text-slate-700 hover:border-slate-700'
                         }`}
                       >
                         {isCompletedToday && <Check className="w-4 h-4 font-bold" />}
                       </button>
-                      
+
                       <div>
                         <span className={`text-xs font-bold font-serif block ${
                           isCompletedToday ? 'text-slate-400 line-through' : 'text-slate-200'
@@ -327,7 +327,7 @@ export default function HabitsTrackerPage() {
 
         {/* Quick Tips */}
         <div className="lg:col-span-1">
-          <Card header={<span className="text-xs font-mono tracking-widest text-[#00B4D8] uppercase">Consistency Rules</span>}>
+          <Card header={<span className="text-xs font-mono tracking-widest text-[#66d9bd] uppercase">Consistency Rules</span>}>
             <div className="flex flex-col gap-3.5 text-xs text-slate-400 leading-relaxed">
               <div className="flex gap-3">
                 <Zap className="w-5 h-5 text-[#D4A017] flex-shrink-0 mt-0.5" />
@@ -336,7 +336,7 @@ export default function HabitsTrackerPage() {
                 </p>
               </div>
               <div className="flex gap-3">
-                <Compass className="w-5 h-5 text-[#00B4D8] flex-shrink-0 mt-0.5" />
+                <Compass className="w-5 h-5 text-[#66d9bd] flex-shrink-0 mt-0.5" />
                 <p>
                   <strong>Syllabus alignment:</strong> Connect study habits to FSSAI mock tests. Logging sessions updates progress.
                 </p>
@@ -350,12 +350,12 @@ export default function HabitsTrackerPage() {
       {/* CREATE HABIT DIALOG */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">Track New Habit Target</h3>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer">✕</button>
             </div>
-            
+
             <form onSubmit={handleCreateHabit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">Habit Description</label>
@@ -364,7 +364,7 @@ export default function HabitsTrackerPage() {
                   placeholder="e.g. Read 1 Scientific Paper"
                   value={newHabitName}
                   onChange={e => setNewHabitName(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   required
                 />
               </div>
@@ -374,7 +374,7 @@ export default function HabitsTrackerPage() {
                 <select
                   value={newHabitCategory}
                   onChange={e => setNewHabitCategory(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
                 >
                   {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                 </select>

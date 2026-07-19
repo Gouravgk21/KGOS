@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type ResearchPaper } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
+import {
   Microscope, Plus, FileText, ChevronDown, ChevronUp, Copy, ExternalLink,
   Search, Filter, BookOpen, Trash2, Edit2, Calendar, Clipboard, Check
 } from 'lucide-react';
@@ -53,7 +53,7 @@ export default function PapersLibraryPage() {
   const [expandedPaperIds, setExpandedPaperIds] = useState<number[]>([]);
 
   const toggleExpand = (id: number) => {
-    setExpandedPaperIds(prev => 
+    setExpandedPaperIds(prev =>
       prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
     );
   };
@@ -164,7 +164,7 @@ export default function PapersLibraryPage() {
 
   // Filter papers
   const filteredPapers = papers.filter(p => {
-    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           (p.abstract && p.abstract.toLowerCase().includes(searchQuery.toLowerCase())) ||
                           (p.authors && p.authors.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesTopic = selectedTopic === 'All' || p.topic === selectedTopic;
@@ -174,18 +174,18 @@ export default function PapersLibraryPage() {
   });
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Page Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-[#00B4D8] text-xs font-mono mb-1">
+          <div className="flex items-center gap-2 text-[#66d9bd] text-xs font-mono mb-1">
             <a href="/research" className="hover:underline">Research OS</a>
             <span>/</span>
             <span>Papers Library</span>
           </div>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <BookOpen className="w-8 h-8 text-[#00B4D8]" />
+            <BookOpen className="w-8 h-8 text-[#66d9bd]" />
             LITERATURE DATABASE
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -196,7 +196,7 @@ export default function PapersLibraryPage() {
         <div className="flex gap-3">
           <button
             onClick={() => setIsBulkOpen(true)}
-            className="px-4 py-2 border border-slate-800 bg-[#0F172A] hover:bg-[#1A2332] text-xs rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-slate-300"
+            className="px-4 py-2 border border-slate-800 bg-[#202020] hover:bg-[#1A2332] text-xs rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-slate-300"
           >
             Bulk DOI Import
           </button>
@@ -211,12 +211,12 @@ export default function PapersLibraryPage() {
 
       {/* Workspace Content */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        
+
         {/* Sidebar Filters */}
         <div className="lg:col-span-1 flex flex-col gap-6">
           <Card header={<span className="text-xs font-mono tracking-widest text-[#D4A017] uppercase">Filter Library</span>}>
             <div className="flex flex-col gap-4">
-              
+
               {/* Search input */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">Keywords</label>
@@ -227,7 +227,7 @@ export default function PapersLibraryPage() {
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
                     placeholder="Search text..."
-                    className="w-full bg-[#0B1220] border border-slate-800 rounded-lg py-2 pl-9 pr-3 text-xs outline-none text-slate-200 focus:border-slate-700"
+                    className="w-full bg-[#171717] border border-slate-800 rounded-lg py-2 pl-9 pr-3 text-xs outline-none text-slate-200 focus:border-slate-700"
                   />
                 </div>
               </div>
@@ -238,7 +238,7 @@ export default function PapersLibraryPage() {
                 <select
                   value={selectedTopic}
                   onChange={e => setSelectedTopic(e.target.value)}
-                  className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                  className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                 >
                   <option value="All">All Domains</option>
                   {TOPICS.map(topic => (
@@ -253,7 +253,7 @@ export default function PapersLibraryPage() {
                 <select
                   value={selectedStatus}
                   onChange={e => setSelectedStatus(e.target.value)}
-                  className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                  className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Planned">Planned</option>
@@ -271,7 +271,7 @@ export default function PapersLibraryPage() {
                 <select
                   value={selectedYear}
                   onChange={e => setSelectedYear(e.target.value)}
-                  className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                  className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                 >
                   <option value="All">All Years</option>
                   {availableYears.map(year => (
@@ -289,7 +289,7 @@ export default function PapersLibraryPage() {
                     setSelectedStatus('All');
                     setSelectedYear('All');
                   }}
-                  className="text-center text-xs text-[#00B4D8] hover:underline pt-2 cursor-pointer font-semibold"
+                  className="text-center text-xs text-[#66d9bd] hover:underline pt-2 cursor-pointer font-semibold"
                 >
                   Reset Filters
                 </button>
@@ -299,7 +299,7 @@ export default function PapersLibraryPage() {
           </Card>
 
           {/* Quick Metrics */}
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl p-5 flex flex-col gap-3 text-xs">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl p-5 flex flex-col gap-3 text-xs">
             <h4 className="font-mono font-bold uppercase text-slate-400 tracking-wider">Index Metrics</h4>
             <div className="flex justify-between border-b border-slate-850 pb-2">
               <span className="text-slate-400">Total Cataloged:</span>
@@ -307,7 +307,7 @@ export default function PapersLibraryPage() {
             </div>
             <div className="flex justify-between border-b border-slate-850 pb-2">
               <span className="text-slate-400">Filtered View:</span>
-              <span className="font-bold text-[#00B4D8]">{filteredPapers.length}</span>
+              <span className="font-bold text-[#66d9bd]">{filteredPapers.length}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Mean Citation Count:</span>
@@ -324,11 +324,11 @@ export default function PapersLibraryPage() {
             {filteredPapers.map(p => {
               const isExpanded = expandedPaperIds.includes(p.id!);
               return (
-                <div key={p.id} className="bg-[#0F172A] border border-slate-850 rounded-xl p-5 hover:border-slate-800 transition-all flex flex-col gap-3">
+                <div key={p.id} className="bg-[#202020] border border-slate-850 rounded-xl p-5 hover:border-slate-800 transition-all flex flex-col gap-3">
                   <div className="flex justify-between items-start gap-4">
                     <div className="flex-1 flex flex-col gap-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2 py-0.5 text-[9px] font-mono tracking-wider bg-[#006D77]/20 border border-[#006D77]/30 text-[#00B4D8] rounded">
+                        <span className="px-2 py-0.5 text-[9px] font-mono tracking-wider bg-[#10a37f]/20 border border-[#10a37f]/30 text-[#66d9bd] rounded">
                           {p.topic}
                         </span>
                         <span className={`px-2 py-0.5 text-[9px] font-mono tracking-wider rounded border ${
@@ -339,7 +339,7 @@ export default function PapersLibraryPage() {
                           {p.status}
                         </span>
                       </div>
-                      
+
                       <h3 className="text-base font-bold text-slate-100 font-serif leading-snug">{p.title}</h3>
                       <p className="text-xs text-slate-400 italic">By: {p.authors || 'Unknown'}</p>
                     </div>
@@ -357,10 +357,10 @@ export default function PapersLibraryPage() {
                       <p className={isExpanded ? '' : 'line-clamp-3'}>
                         {p.abstract}
                       </p>
-                      
+
                       <button
                         onClick={() => toggleExpand(p.id!)}
-                        className="text-[10px] text-[#00B4D8] hover:underline flex items-center gap-1 mt-1 font-mono cursor-pointer"
+                        className="text-[10px] text-[#66d9bd] hover:underline flex items-center gap-1 mt-1 font-mono cursor-pointer"
                       >
                         {isExpanded ? (
                           <>Collapse Abstract <ChevronUp className="w-3 h-3" /></>
@@ -375,18 +375,18 @@ export default function PapersLibraryPage() {
                   <div className="flex justify-between items-center border-t border-slate-850 pt-3 mt-1 text-[11px]">
                     <div className="flex items-center gap-4">
                       {p.doi ? (
-                        <a 
+                        <a
                           href={`https://doi.org/${p.doi}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#00B4D8] hover:underline flex items-center gap-1 font-mono"
+                          className="text-[#66d9bd] hover:underline flex items-center gap-1 font-mono"
                         >
                           DOI Reference <ExternalLink className="w-3 h-3" />
                         </a>
                       ) : (
                         <span className="text-slate-600 font-mono">No External Link</span>
                       )}
-                      
+
                       <button
                         onClick={() => copyToClipboard(getAPACitation(p), p.id!)}
                         className="text-slate-400 hover:text-slate-200 flex items-center gap-1 font-mono cursor-pointer"
@@ -421,7 +421,7 @@ export default function PapersLibraryPage() {
             })}
 
             {filteredPapers.length === 0 && (
-              <div className="bg-[#0F172A] border border-slate-850 p-12 text-center text-slate-400 rounded-xl">
+              <div className="bg-[#202020] border border-slate-850 p-12 text-center text-slate-400 rounded-xl">
                 No literature cataloged matching criteria. Click "Add Paper" to catalog a paper.
               </div>
             )}
@@ -433,13 +433,13 @@ export default function PapersLibraryPage() {
       {/* PAPER ADD/EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-2xl p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-2xl p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {editId !== null ? 'Modify Literature Record' : 'Index New Research Literature'}
               </h3>
-              <button 
-                onClick={() => setIsModalOpen(false)} 
+              <button
+                onClick={() => setIsModalOpen(false)}
                 className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer"
               >
                 ✕ Close
@@ -454,7 +454,7 @@ export default function PapersLibraryPage() {
                     type="text"
                     value={title}
                     onChange={e => setTitle(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
                     placeholder="e.g. Synergistic effects of alginate mixtures"
                     required
                   />
@@ -465,7 +465,7 @@ export default function PapersLibraryPage() {
                     type="text"
                     value={authors}
                     onChange={e => setAuthors(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
                     placeholder="e.g. Kumar Gourav, A. Gupta"
                   />
                 </div>
@@ -478,7 +478,7 @@ export default function PapersLibraryPage() {
                     type="text"
                     value={journal}
                     onChange={e => setJournal(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                     placeholder="e.g. Food Hydrocolloids"
                   />
                 </div>
@@ -488,7 +488,7 @@ export default function PapersLibraryPage() {
                     type="text"
                     value={year}
                     onChange={e => setYear(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -497,7 +497,7 @@ export default function PapersLibraryPage() {
                     type="text"
                     value={doi}
                     onChange={e => setDoi(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                     placeholder="e.g. 10.1016/..."
                   />
                 </div>
@@ -507,7 +507,7 @@ export default function PapersLibraryPage() {
                     type="number"
                     value={citations}
                     onChange={e => setCitations(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-zinc-700 outline-none"
                   />
                 </div>
               </div>
@@ -518,7 +518,7 @@ export default function PapersLibraryPage() {
                   <select
                     value={topic}
                     onChange={e => setTopic(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
                   >
                     {TOPICS.map(t => (
                       <option key={t} value={t}>{t}</option>
@@ -530,7 +530,7 @@ export default function PapersLibraryPage() {
                   <select
                     value={status}
                     onChange={e => setStatus(e.target.value as any)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-300 focus:border-zinc-700 outline-none"
                   >
                     <option value="Planned">Planned</option>
                     <option value="Reading">Reading</option>
@@ -547,7 +547,7 @@ export default function PapersLibraryPage() {
                 <textarea
                   value={abstract}
                   onChange={e => setAbstract(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 h-28 text-xs text-slate-200 focus:border-zinc-700 outline-none resize-none leading-relaxed font-mono"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 h-28 text-xs text-slate-200 focus:border-zinc-700 outline-none resize-none leading-relaxed font-mono"
                   placeholder="Paste abstract or outline key scientific equations and sensory properties here..."
                 />
               </div>
@@ -575,12 +575,12 @@ export default function PapersLibraryPage() {
       {/* BULK IMPORT MODAL */}
       {isBulkOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">Bulk DOI Reference Indexer</h3>
               <button onClick={() => setIsBulkOpen(false)} className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer">✕</button>
             </div>
-            
+
             <form onSubmit={handleBulkImport} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">List of DOIs (One per line)</label>
@@ -589,7 +589,7 @@ export default function PapersLibraryPage() {
                   onChange={e => setBulkDois(e.target.value)}
                   rows={6}
                   placeholder="10.1016/j.jfoodhyd.2024.10892&#10;10.1111/1471-0307.13120&#10;10.56042/ijms.v52i02.7214"
-                  className="bg-[#0B1220] border border-slate-800 rounded p-2 text-xs font-mono text-slate-200 outline-none focus:border-slate-700"
+                  className="bg-[#171717] border border-slate-800 rounded p-2 text-xs font-mono text-slate-200 outline-none focus:border-slate-700"
                   required
                 />
                 <p className="text-[10px] text-slate-500 italic">
@@ -613,16 +613,16 @@ export default function PapersLibraryPage() {
       {/* PAPER MATRIX DETAIL MODAL */}
       {selectedPaper && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-2xl p-6 flex flex-col gap-4 shadow-2xl animate-slide-up overflow-y-auto max-h-[90vh]">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-2xl p-6 flex flex-col gap-4 shadow-2xl animate-slide-up overflow-y-auto max-h-[90vh]">
             <div className="flex justify-between items-start border-b border-slate-800 pb-3">
               <div>
-                <span className="text-[9px] font-mono text-[#00B4D8] uppercase tracking-wider block">
+                <span className="text-[9px] font-mono text-[#66d9bd] uppercase tracking-wider block">
                   {selectedPaper.topic} • {selectedPaper.year}
                 </span>
                 <h2 className="text-lg font-bold font-serif text-slate-200 mt-1">{selectedPaper.title}</h2>
               </div>
-              <button 
-                onClick={() => setSelectedPaper(null)} 
+              <button
+                onClick={() => setSelectedPaper(null)}
                 className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer"
               >
                 ✕ Close
@@ -630,7 +630,7 @@ export default function PapersLibraryPage() {
             </div>
 
             <div className="flex flex-col gap-4 text-xs text-slate-300">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#0B1220]/60 p-3 rounded-lg border border-slate-850">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#171717]/60 p-3 rounded-lg border border-slate-850">
                 <div>
                   <span className="text-slate-500 font-mono block text-[9px]">AUTHORS</span>
                   <span className="font-semibold text-slate-300">{selectedPaper.authors || 'Unknown'}</span>
@@ -651,7 +651,7 @@ export default function PapersLibraryPage() {
 
               <div className="flex flex-col gap-1.5">
                 <h4 className="font-bold text-slate-200 font-mono uppercase text-[10px]">Academic Abstract</h4>
-                <div className="bg-[#0B1220] p-3 rounded border border-slate-850 whitespace-pre-line leading-relaxed">
+                <div className="bg-[#171717] p-3 rounded border border-slate-850 whitespace-pre-line leading-relaxed">
                   {selectedPaper.abstract || 'No abstract text logged.'}
                 </div>
               </div>
@@ -660,9 +660,9 @@ export default function PapersLibraryPage() {
               <div className="flex flex-col gap-1.5">
                 <h4 className="font-bold text-slate-200 font-mono uppercase text-[10px] flex items-center gap-1.5">
                   <span>AI Summary Synthesis</span>
-                  <span className="bg-[#00B4D8]/10 text-[#00B4D8] px-1.5 py-0.5 rounded text-[8px]">GPT-4o Simulation</span>
+                  <span className="bg-[#66d9bd]/10 text-[#66d9bd] px-1.5 py-0.5 rounded text-[8px]">GPT-4o Simulation</span>
                 </h4>
-                <div className="bg-[#1A2332]/40 p-4 border border-[#00B4D8]/20 rounded-lg text-slate-300 font-mono whitespace-pre-line leading-relaxed">
+                <div className="bg-[#1A2332]/40 p-4 border border-[#66d9bd]/20 rounded-lg text-slate-300 font-mono whitespace-pre-line leading-relaxed">
                   {selectedPaper.abstract ? (
                     (() => {
                       const sents = selectedPaper.abstract.match(/[^.!?]+[.!?]+/g) || [selectedPaper.abstract];
@@ -680,7 +680,7 @@ export default function PapersLibraryPage() {
               <span className="text-[10px] font-mono text-slate-500">
                 Created: {new Date(selectedPaper.createdAt || '').toLocaleDateString()}
               </span>
-              
+
               <div className="flex gap-2">
                 {selectedPaper.doi && (
                   <a

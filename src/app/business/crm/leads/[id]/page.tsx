@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -87,7 +87,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
 
     const currentNotes = lead.notes ? lead.notes + '\n\n' : '';
     const newNoteBlock = `[${new Date().toLocaleDateString()}] ${noteText.trim()}`;
-    
+
     await db.leads.update(leadId, {
       notes: currentNotes + newNoteBlock
     });
@@ -172,7 +172,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                       <span className="text-lg font-bold font-mono text-zinc-100">₹{(lead.opportunityValue || 0).toLocaleString()}</span>
                       <button
                         onClick={() => { setEditingValue(true); setNewValue((lead.opportunityValue || 0).toString()); }}
-                        className="text-[10px] text-[#00B4D8] hover:text-white cursor-pointer"
+                        className="text-[10px] text-[#66d9bd] hover:text-white cursor-pointer"
                       >
                         Edit
                       </button>
@@ -202,7 +202,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                       onClick={() => handleUpdateStatus(stage)}
                       className={`px-3 py-1.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-all border ${
                         isActive
-                          ? 'bg-[#006D77] border-transparent text-white'
+                          ? 'bg-[#10a37f] border-transparent text-white'
                           : 'bg-zinc-950 border-zinc-850 text-zinc-500 hover:text-zinc-300 hover:border-zinc-750'
                       }`}
                     >
@@ -228,11 +228,11 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                   placeholder="Record call outcome, WhatsApp log, or meeting note..."
                   value={noteText}
                   onChange={e => setNoteText(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#00B4D8]"
+                  className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#66d9bd]"
                 />
                 <button
                   type="submit"
-                  className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold font-mono flex items-center gap-1 cursor-pointer flex-shrink-0"
+                  className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold font-mono flex items-center gap-1 cursor-pointer flex-shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" /> LOG NOTE
                 </button>
@@ -270,7 +270,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                   <span className="text-[10px] text-purple-400 font-mono font-bold block uppercase tracking-wider">Win Probability</span>
                   <div className="text-xl font-bold font-mono text-white mt-1">{winRate}%</div>
                 </div>
-                <div className="w-12 h-12 rounded-full border-2 border-purple-500/25 flex items-center justify-center font-bold text-[#00B4D8]">
+                <div className="w-12 h-12 rounded-full border-2 border-purple-500/25 flex items-center justify-center font-bold text-[#66d9bd]">
                   {winRate}%
                 </div>
               </div>
@@ -305,7 +305,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                 <span className="text-zinc-300">{winRate}%</span>
               </div>
               <div className="flex justify-between text-sm font-bold">
-                <span className="text-[#00B4D8] uppercase">Weighted Value</span>
+                <span className="text-[#66d9bd] uppercase">Weighted Value</span>
                 <span className="text-emerald-400">₹{weightedValue.toLocaleString()}</span>
               </div>
             </div>

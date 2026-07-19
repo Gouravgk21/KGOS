@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type KnowledgeNote } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
+import {
   Brain, Search, BookOpen, Lightbulb, FileText, Sparkles, ArrowRight,
   TrendingUp, Calendar, Compass, List, HelpCircle, ArrowUpRight
 } from 'lucide-react';
@@ -37,8 +37,8 @@ export default function KnowledgeOSDashboard() {
     setTimeout(() => {
       // Find matching keywords from notes database
       const queryLower = qaInput.toLowerCase();
-      const matches = notes.filter(n => 
-        n.title.toLowerCase().includes(queryLower) || 
+      const matches = notes.filter(n =>
+        n.title.toLowerCase().includes(queryLower) ||
         (n.content && n.content.toLowerCase().includes(queryLower))
       );
 
@@ -57,14 +57,14 @@ export default function KnowledgeOSDashboard() {
   };
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Obsidian Cognitive Hub</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Obsidian Cognitive Hub</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <Brain className="w-8 h-8 text-[#00B4D8]" />
+            <Brain className="w-8 h-8 text-[#66d9bd]" />
             KNOWLEDGE OS
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -80,9 +80,9 @@ export default function KnowledgeOSDashboard() {
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block mb-1">TOTAL NOTES</span>
-                <span className="text-3xl font-bold font-serif text-[#00B4D8]">{noteItems.length} Files</span>
+                <span className="text-3xl font-bold font-serif text-[#66d9bd]">{noteItems.length} Files</span>
               </div>
-              <FileText className="w-8 h-8 text-[#00B4D8]/20" />
+              <FileText className="w-8 h-8 text-[#66d9bd]/20" />
             </div>
             <span className="text-[10px] text-slate-500 font-mono mt-3 block flex items-center gap-1">
               Open editor workspace <ArrowUpRight className="w-3 h-3" />
@@ -138,12 +138,12 @@ export default function KnowledgeOSDashboard() {
 
       {/* Semantic QA and Recent Captures Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left: AI Q&A Engine (2/3 width) */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           <Card header={
             <span className="text-sm font-semibold text-slate-200 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#00B4D8] animate-pulse" />
+              <Sparkles className="w-4 h-4 text-[#66d9bd] animate-pulse" />
               Semantic Brain Retrieval Engine
             </span>
           }>
@@ -157,7 +157,7 @@ export default function KnowledgeOSDashboard() {
                   value={qaInput}
                   onChange={e => setQaInput(e.target.value)}
                   placeholder="e.g. What is my formulation research on carrageenan and plant-milk stability?"
-                  className="flex-1 bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="flex-1 bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   required
                 />
                 <button
@@ -170,8 +170,8 @@ export default function KnowledgeOSDashboard() {
               </div>
 
               {qaResponse && (
-                <div className="bg-[#1A2332]/50 border border-[#00B4D8]/20 p-4 rounded-xl text-xs font-mono text-slate-300 whitespace-pre-line leading-relaxed relative animate-fade-in">
-                  <button 
+                <div className="bg-[#1A2332]/50 border border-[#66d9bd]/20 p-4 rounded-xl text-xs font-mono text-slate-300 whitespace-pre-line leading-relaxed relative animate-fade-in">
+                  <button
                     type="button"
                     onClick={() => setQaResponse('')}
                     className="absolute top-2 right-3 text-slate-500 hover:text-slate-300"
@@ -186,18 +186,18 @@ export default function KnowledgeOSDashboard() {
 
           {/* Quick Concept Navigation Tips */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-[#0F172A] border border-slate-850 p-4 rounded-xl flex flex-col gap-2">
+            <div className="bg-[#202020] border border-slate-850 p-4 rounded-xl flex flex-col gap-2">
               <h4 className="text-xs font-bold font-serif text-slate-200 flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-[#00B4D8]" /> 
+                <Compass className="w-4 h-4 text-[#66d9bd]" />
                 Second Brain Workflow
               </h4>
               <p className="text-[11px] text-slate-400 leading-relaxed">
                 When reading literature in <strong>Research OS</strong>, capture key quotes as notes and tag them as <code className="bg-slate-900 px-1 py-0.5 rounded text-slate-300">#literature-ref</code>. Link them to active KAFS projects.
               </p>
             </div>
-            <div className="bg-[#0F172A] border border-slate-850 p-4 rounded-xl flex flex-col gap-2">
+            <div className="bg-[#202020] border border-slate-850 p-4 rounded-xl flex flex-col gap-2">
               <h4 className="text-xs font-bold font-serif text-slate-200 flex items-center gap-1.5">
-                <HelpCircle className="w-4 h-4 text-[#D4A017]" /> 
+                <HelpCircle className="w-4 h-4 text-[#D4A017]" />
                 Spaced Repetition
               </h4>
               <p className="text-[11px] text-slate-400 leading-relaxed">
@@ -212,7 +212,7 @@ export default function KnowledgeOSDashboard() {
           <Card header={<span className="text-sm font-semibold text-slate-200">Recent Captures</span>}>
             <div className="flex flex-col gap-3">
               {recentNotes.map(note => (
-                <div key={note.id} className="p-3 border border-slate-850 bg-[#0B1220]/60 rounded-xl flex flex-col gap-1.5">
+                <div key={note.id} className="p-3 border border-slate-850 bg-[#171717]/60 rounded-xl flex flex-col gap-1.5">
                   <div className="flex justify-between items-start gap-2">
                     <span className="text-xs font-bold text-slate-200 truncate">{note.title}</span>
                     <span className="text-[8px] font-mono text-slate-500 uppercase flex-shrink-0">{note.category}</span>
@@ -228,14 +228,14 @@ export default function KnowledgeOSDashboard() {
                         note.tags.includes('book') ? '/knowledge-os/books' :
                         '/knowledge-os/notes'
                       }
-                      className="text-[#00B4D8] hover:underline flex items-center gap-0.5 font-bold"
+                      className="text-[#66d9bd] hover:underline flex items-center gap-0.5 font-bold"
                     >
                       Open <ArrowRight className="w-2.5 h-2.5" />
                     </Link>
                   </div>
                 </div>
               ))}
-              
+
               {recentNotes.length === 0 && (
                 <div className="text-center py-12 text-slate-500 text-xs">
                   No concept notes created yet.

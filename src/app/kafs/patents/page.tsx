@@ -24,7 +24,7 @@ export default function PatentIntel() {
         <p className="text-zinc-400 max-w-md mx-auto mb-6">
           Connect to WIPO or Google Patents API to fetch live patent data. Currently tracking 4 white space opportunities locally.
         </p>
-        <button className="btn-primary !bg-[#EC4899] hover:!bg-[#F472B6]">
+        <button className="btn-primary !bg-[#EC4899] hover:!bg-[#F472B6]" onClick={() => window.open('https://patents.google.com/', '_blank', 'noopener,noreferrer')}>
           <Search className="w-4 h-4" /> Manual Search
         </button>
       </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useCallback } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type HealthLog, type HealthGoal } from '@/db/database';
 import Card from '@/components/ui/Card';
 import {
@@ -56,7 +56,7 @@ interface SliderFieldProps {
   invert?: boolean;
 }
 
-function SliderField({ label, value, min, max, step = 1, unit = '', onChange, color = '#00B4D8', invert = false }: SliderFieldProps) {
+function SliderField({ label, value, min, max, step = 1, unit = '', onChange, color = '#66d9bd', invert = false }: SliderFieldProps) {
   const pct = ((value - min) / (max - min)) * 100;
   const displayColor = invert
     ? pct > 70 ? '#ef4444' : pct > 40 ? '#f59e0b' : '#10b981'

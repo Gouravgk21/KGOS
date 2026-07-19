@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Project } from '@/db/database';
 import { useProjectStore } from '@/store/useProjectStore';
 import { useAppStore } from '@/store/useAppStore';
 import Card from '@/components/ui/Card';
 import KPICard from '@/components/ui/KPICard';
-import { 
-  FolderKanban, Plus, Trash2, Edit2, Calendar, Target, 
+import {
+  FolderKanban, Plus, Trash2, Edit2, Calendar, Target,
   Search, Sliders, ChevronDown, CheckCircle, Clock,
   Zap, Compass, TrendingUp, ChevronRight
 } from 'lucide-react';
@@ -100,8 +100,8 @@ export default function ProjectsPage() {
     const active = projects.filter(p => p.status === 'ACTIVE').length;
     const planning = projects.filter(p => p.status === 'PLANNING').length;
     const completed = projects.filter(p => p.status === 'COMPLETED').length;
-    const avgProgress = total > 0 
-      ? Math.round(projects.reduce((acc, p) => acc + (p.progress || 0), 0) / total) 
+    const avgProgress = total > 0
+      ? Math.round(projects.reduce((acc, p) => acc + (p.progress || 0), 0) / total)
       : 0;
 
     return { total, active, planning, completed, avgProgress };
@@ -185,7 +185,7 @@ export default function ProjectsPage() {
   // ─── Public View (isLoggedIn === false) ───
   if (!isLoggedIn) {
     const publicFiltered = PUBLIC_PROJECTS.filter(p => {
-      const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             p.desc.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === 'ALL' || p.category === selectedCategory;
       return matchesSearch && matchesCategory;
@@ -193,7 +193,7 @@ export default function ProjectsPage() {
 
     return (
       <div className="min-h-screen bg-[#F9F8F5] text-[#2E3A47] pb-24">
-        
+
         {/* Subheader */}
         <section className="bg-[#1B2B3B] text-[#F9F8F5] py-16 px-6 md:px-12 relative overflow-hidden border-b border-[#F9F8F5]/10">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,107,110,0.12),transparent_70%)] pointer-events-none" />
@@ -230,7 +230,7 @@ export default function ProjectsPage() {
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded text-[9px] font-mono tracking-widest uppercase transition-all cursor-pointer ${
-                    selectedCategory === cat 
+                    selectedCategory === cat
                       ? 'bg-[#1B2B3B] text-[#F9F8F5] shadow-sm'
                       : 'text-[#2E3A47]/60 hover:text-[#2E3A47]'
                   }`}
@@ -532,7 +532,7 @@ export default function ProjectsPage() {
                     <span className="text-zinc-500 uppercase">Progress Status</span>
                     <span className="text-zinc-300 font-bold">{p.progress || 0}%</span>
                   </div>
-                  
+
                   <input
                     type="range"
                     min="0"

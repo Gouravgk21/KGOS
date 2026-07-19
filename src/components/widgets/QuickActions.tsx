@@ -23,7 +23,7 @@ export default function QuickActions() {
   return (
     <div className="quick-actions fixed bottom-20 md:bottom-6 right-6 z-[1000]">
       {isOpen && (
-        <div 
+        <div
           className="quick-actions-menu flex flex-col gap-1 mb-3 bg-zinc-900 border border-zinc-800 rounded-xl p-1.5 shadow-2xl"
         >
           {actions.map((act) => (
@@ -38,7 +38,7 @@ export default function QuickActions() {
           ))}
         </div>
       )}
-      <button 
+      <button
         className="quick-actions-trigger flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/30 border-none transition-transform active:scale-95"
         onClick={() => setIsOpen(!isOpen)}
       >

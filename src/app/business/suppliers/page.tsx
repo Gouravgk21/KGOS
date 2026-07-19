@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Supplier } from '@/db/database';
 import { useSupplierStore } from '@/store/useSupplierStore';
 import Card from '@/components/ui/Card';
-import { 
-  Truck, Search, Plus, Trash2, User, Phone, Mail, 
+import {
+  Truck, Search, Plus, Trash2, User, Phone, Mail,
   MapPin, Globe, ExternalLink, Calendar, ChevronRight
 } from 'lucide-react';
 import Link from 'next/link';
@@ -102,7 +102,7 @@ export default function SuppliersPage() {
                 required
               />
             </div>
-            
+
             <div className="space-y-1">
               <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Contact Person</label>
               <input
@@ -166,7 +166,7 @@ export default function SuppliersPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredSuppliers.map(sup => (
-            <div 
+            <div
               key={sup.id}
               className="p-4 rounded-xl border border-zinc-850 bg-zinc-950/40 flex flex-col justify-between hover:bg-zinc-900/40 transition-all"
             >
@@ -185,7 +185,7 @@ export default function SuppliersPage() {
                     </p>
                   )}
                 </div>
-                
+
                 <div className="space-y-1 pt-2 border-t border-zinc-900/60 text-[11px] text-zinc-450">
                   {sup.email && (
                     <div className="flex items-center gap-1.5">

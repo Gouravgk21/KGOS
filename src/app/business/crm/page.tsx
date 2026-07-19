@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Lead } from '@/db/database';
 import { useCRMStore } from '@/store/useCRMStore';
 import Card from '@/components/ui/Card';
 import { UserPlus, Plus, Search, Trash2, Edit, Mail, Phone, Calendar, ArrowRight, Kanban, List } from 'lucide-react';
 import { LEAD_STAGES } from '@/utils/constants';
 
-const STAGES: Lead['status'][] = ['Lead', 'Contacted', 'Qualified', 'Sample Sent', 'Trial', 'Proposal', 'Customer'];
+const STAGES: Lead['status'][] = ['Lead', 'Contacted', 'Qualified', 'Sample Sent', 'Trial', 'Proposal', 'Customer', 'Lost'];
 
 const STAGE_COLORS: Record<Lead['status'], { border: string; bg: string; text: string }> = {
   'Lead': { border: 'border-zinc-800', bg: 'bg-zinc-900/40', text: 'text-zinc-400' },
@@ -17,7 +17,8 @@ const STAGE_COLORS: Record<Lead['status'], { border: string; bg: string; text: s
   'Sample Sent': { border: 'border-cyan-500/20', bg: 'bg-cyan-500/10', text: 'text-cyan-400' },
   'Trial': { border: 'border-amber-500/20', bg: 'bg-amber-500/10', text: 'text-amber-400' },
   'Proposal': { border: 'border-orange-500/20', bg: 'bg-orange-500/10', text: 'text-orange-400' },
-  'Customer': { border: 'border-emerald-500/20', bg: 'bg-emerald-500/10', text: 'text-emerald-400' }
+  'Customer': { border: 'border-emerald-500/20', bg: 'bg-emerald-500/10', text: 'text-emerald-400' },
+  'Lost': { border: 'border-rose-500/20', bg: 'bg-rose-500/10', text: 'text-rose-400' }
 };
 
 export default function CRMPage() {

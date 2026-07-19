@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Transaction } from '@/db/database';
 import { useTransactionStore } from '@/store/useTransactionStore';
 import Card from '@/components/ui/Card';
@@ -80,7 +80,7 @@ export default function WealthOSPage() {
           </h1>
           <p className="text-sm text-zinc-400">Manage business consulting revenues, manufacturing investments, and track compounding net worth indexes.</p>
         </div>
-        <button 
+        <button
           onClick={() => setIsAddOpen(!isAddOpen)}
           className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors"
         >
@@ -91,8 +91,8 @@ export default function WealthOSPage() {
 
       {/* KPI Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <KPICard 
-          label="Strategic Net Worth" 
+        <KPICard
+          label="Strategic Net Worth"
           value={formatCurrency(metrics.netWorth)}
           trend="positive"
           trendValue="Dynamic assets valuation"
@@ -100,8 +100,8 @@ export default function WealthOSPage() {
           color="#10b981"
           colorDim="rgba(16, 185, 129, 0.15)"
         />
-        <KPICard 
-          label="Monthly Cash Flow" 
+        <KPICard
+          label="Monthly Cash Flow"
           value={formatCurrency(metrics.monthlyFlow)}
           trend={metrics.monthlyFlow >= 0 ? 'positive' : 'negative'}
           trendValue="Inflows vs outflows surplus"
@@ -109,8 +109,8 @@ export default function WealthOSPage() {
           color="#3b82f6"
           colorDim="rgba(59, 130, 246, 0.15)"
         />
-        <KPICard 
-          label="Strategic Investments" 
+        <KPICard
+          label="Strategic Investments"
           value={formatCurrency(metrics.totalInvestment + 2000000)}
           trend="positive"
           trendValue="Lab CapEx & SIP portfolio"
@@ -126,20 +126,20 @@ export default function WealthOSPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Transaction Amount (INR)</label>
-                <input 
-                  type="number" 
-                  value={amount} 
-                  onChange={e => setAmount(e.target.value)} 
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700" 
+                <input
+                  type="number"
+                  value={amount}
+                  onChange={e => setAmount(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700"
                   placeholder="e.g. 50000"
                   required
                 />
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Type</label>
-                <select 
-                  value={type} 
-                  onChange={e => setType(e.target.value as any)} 
+                <select
+                  value={type}
+                  onChange={e => setType(e.target.value as any)}
                   className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-400 focus:border-zinc-700"
                 >
                   <option value="INCOME">Income / Revenue</option>
@@ -151,37 +151,37 @@ export default function WealthOSPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Category</label>
-                <input 
-                  type="text" 
-                  value={category} 
-                  onChange={e => setCategory(e.target.value)} 
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700" 
+                <input
+                  type="text"
+                  value={category}
+                  onChange={e => setCategory(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700"
                   placeholder="e.g. Formulations Consulting, Equipment"
                   required
                 />
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-zinc-400 font-medium">Brief Description</label>
-                <input 
-                  type="text" 
-                  value={desc} 
-                  onChange={e => setDesc(e.target.value)} 
-                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700" 
+                <input
+                  type="text"
+                  value={desc}
+                  onChange={e => setDesc(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm outline-none text-zinc-200 focus:border-zinc-700"
                   placeholder="e.g. Client X sample advisory retainer"
                   required
                 />
               </div>
             </div>
             <div className="flex justify-end gap-2">
-              <button 
-                type="button" 
-                onClick={() => setIsAddOpen(false)} 
+              <button
+                type="button"
+                onClick={() => setIsAddOpen(false)}
                 className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-850 hover:bg-zinc-800 text-zinc-400"
               >
                 Cancel
               </button>
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white"
               >
                 Commit Transaction

@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type ResearchPaper } from '@/db/database';
 import { useResearchStore } from '@/store/useResearchStore';
 import { useAppStore } from '@/store/useAppStore';
 import Card from '@/components/ui/Card';
-import { 
-  FileText, BookOpen, Mail, Calendar, Plus, 
-  Trash2, Edit, CheckCircle2, AlertCircle, Sparkles, Send, 
+import {
+  FileText, BookOpen, Mail, Calendar, Plus,
+  Trash2, Edit, CheckCircle2, AlertCircle, Sparkles, Send,
   Clock, Play, ArrowRight, Save, Share2, Info, Search
 } from 'lucide-react';
 import { formatCurrency, formatNumber } from '@/utils/formatters';
@@ -95,7 +95,7 @@ Stay tuned for the open-source blueprint.`
 export default function PublicationOSPage() {
   const isLoggedIn = useAppStore((state) => state.isLoggedIn);
   const addNotification = useAppStore((state) => state.addNotification);
-  
+
   // Dexie Research Papers
   const papers = useLiveQuery(() => db.researchPapers.toArray()) || [];
   const { addPaper, updatePaper, deletePaper } = useResearchStore();
@@ -106,7 +106,7 @@ export default function PublicationOSPage() {
   const [paperSearch, setPaperSearch] = useState('');
   const [isAddingPaper, setIsAddingPaper] = useState(false);
   const [editingPaperId, setEditingPaperId] = useState<number | null>(null);
-  
+
   const [paperTitle, setPaperTitle] = useState('');
   const [paperJournal, setPaperJournal] = useState('Nature Food');
   const [paperStatus, setPaperStatus] = useState<ResearchPaper['status']>('Planned');
@@ -395,7 +395,7 @@ export default function PublicationOSPage() {
     if (isSendingNl) return;
     setIsSendingNl(true);
     setNlSendProgress(5);
-    
+
     // Simulate compilation & sending progress
     const interval = setInterval(() => {
       setNlSendProgress(p => {
@@ -405,7 +405,7 @@ export default function PublicationOSPage() {
             setIsSendingNl(false);
             setNlSendProgress(0);
             addNotification(`Broadcast completed: ${nlSubject}`);
-            
+
             // Add newsletter log to Gantt as Published
             const newNlGantt: GanttProject = {
               id: `g-nl-${Date.now()}`,
@@ -447,7 +447,7 @@ export default function PublicationOSPage() {
 
   return (
     <div className="page flex flex-col gap-6 animate-fade-in text-[var(--text-primary)]">
-      
+
       {/* Header */}
       <div className="page-header flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-[var(--border-primary)] pb-4">
         <div>
@@ -475,8 +475,8 @@ export default function PublicationOSPage() {
                 setSelectedGanttProject(null);
               }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs font-mono transition-all ${
-                activeTab === tab.id 
-                  ? 'bg-[var(--accent-blue)] text-white font-semibold shadow-sm' 
+                activeTab === tab.id
+                  ? 'bg-[var(--accent-blue)] text-white font-semibold shadow-sm'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-glass)]/20'
               }`}
             >
@@ -499,11 +499,11 @@ export default function PublicationOSPage() {
             </div>
           }>
             <div className="flex flex-col gap-6">
-              
+
               {/* Gantt Timeline Visualization */}
               <div className="overflow-x-auto">
                 <div className="min-w-[700px] border border-[var(--border-glass)] rounded-lg p-4 bg-[var(--bg-secondary)]/30">
-                  
+
                   {/* Timeline Header (Days of June) */}
                   <div className="grid grid-cols-12 gap-1 border-b border-[var(--border-glass)] pb-2 text-[9px] font-mono text-zinc-400 text-center font-bold">
                     <div className="col-span-3 text-left">Publication Task</div>
@@ -534,8 +534,8 @@ export default function PublicationOSPage() {
                       if (proj.stage === 'Drafting') stageBadge = 'bg-blue-500/10 text-blue-700 border-blue-500/20';
 
                       return (
-                        <div 
-                          key={proj.id} 
+                        <div
+                          key={proj.id}
                           onClick={() => setSelectedGanttProject(proj)}
                           className={`grid grid-cols-12 gap-1 items-center py-2 px-1.5 rounded transition-all cursor-pointer hover:bg-white/40 ${
                             selectedGanttProject?.id === proj.id ? 'bg-white shadow-sm border border-[var(--accent-cyan)]/30' : ''
@@ -549,9 +549,9 @@ export default function PublicationOSPage() {
 
                           {/* Time Span representation bar */}
                           <div className="col-span-9 relative h-6 bg-[var(--border-glass)]/20 rounded border border-[var(--border-glass)] flex items-center">
-                            
+
                             {/* Inner progress indicator */}
-                            <div 
+                            <div
                               className={`h-full rounded-l transition-all ${barColor} flex items-center justify-end px-2`}
                               style={{ width: `${proj.progress}%` }}
                             >
@@ -561,7 +561,7 @@ export default function PublicationOSPage() {
                                 </span>
                               )}
                             </div>
-                            
+
                             {/* If progress is small, display progress outside the bar */}
                             {proj.progress <= 15 && (
                               <span className="text-[9px] font-mono font-bold text-zinc-500 pl-2">
@@ -597,7 +597,7 @@ export default function PublicationOSPage() {
                       <span className="font-bold uppercase">Progress: {selectedGanttProject.progress}%</span>
                       <span className="font-semibold text-[var(--accent-blue)]">Stage: {selectedGanttProject.stage}</span>
                     </div>
-                    <input 
+                    <input
                       type="range"
                       min="0"
                       max="100"
@@ -617,7 +617,7 @@ export default function PublicationOSPage() {
       {/* ── TAB 1: RESEARCH ARTICLES LEDGER ── */}
       {activeTab === 'ledger' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
+
           {/* Write / Edit Article Form */}
           <div className="lg:col-span-1">
             <Card header={
@@ -626,13 +626,13 @@ export default function PublicationOSPage() {
               </span>
             }>
               <form onSubmit={handleSavePaper} className="flex flex-col gap-4 text-xs">
-                
+
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Research Title</label>
-                  <input 
-                    type="text" 
-                    value={paperTitle} 
-                    onChange={e => setPaperTitle(e.target.value)} 
+                  <input
+                    type="text"
+                    value={paperTitle}
+                    onChange={e => setPaperTitle(e.target.value)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)]"
                     placeholder="e.g. Viscosity Transitions in Cocoa Suspension"
                     required
@@ -641,8 +641,8 @@ export default function PublicationOSPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Target Journal / publisher</label>
-                  <select 
-                    value={paperJournal} 
+                  <select
+                    value={paperJournal}
                     onChange={e => setPaperJournal(e.target.value)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)]"
                   >
@@ -656,18 +656,18 @@ export default function PublicationOSPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Primary Authors</label>
-                  <input 
-                    type="text" 
-                    value={paperAuthors} 
-                    onChange={e => setPaperAuthors(e.target.value)} 
+                  <input
+                    type="text"
+                    value={paperAuthors}
+                    onChange={e => setPaperAuthors(e.target.value)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Pipeline Stage</label>
-                  <select 
-                    value={paperStatus} 
+                  <select
+                    value={paperStatus}
                     onChange={e => setPaperStatus(e.target.value as any)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)]"
                   >
@@ -679,25 +679,25 @@ export default function PublicationOSPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Executive Synthesis / Abstract</label>
-                  <textarea 
+                  <textarea
                     rows={4}
-                    value={paperSummary} 
-                    onChange={e => setPaperSummary(e.target.value)} 
+                    value={paperSummary}
+                    onChange={e => setPaperSummary(e.target.value)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)]"
                     placeholder="Provide a synthesis of the research findings, gel characteristics, or key thixotropic data."
                   />
                 </div>
 
                 <div className="flex gap-2">
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     className="flex-1 py-2 bg-[var(--accent-blue)] hover:bg-[var(--accent-blue)]/90 text-white font-mono text-[10px] uppercase font-bold tracking-wider rounded transition-colors"
                   >
                     {editingPaperId !== null ? 'Save Changes' : 'Log Article'}
                   </button>
                   {editingPaperId !== null && (
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       onClick={() => {
                         setEditingPaperId(null);
                         setPaperTitle('');
@@ -719,13 +719,13 @@ export default function PublicationOSPage() {
             <Card header={
               <div className="flex justify-between items-center w-full">
                 <span className="text-xs font-mono uppercase tracking-wider font-bold">Research Papers Database</span>
-                
+
                 {/* Search */}
                 <div className="relative w-48">
                   <Search className="w-3.5 h-3.5 absolute left-2 top-2.5 text-zinc-400" />
-                  <input 
-                    type="text" 
-                    placeholder="Search articles..." 
+                  <input
+                    type="text"
+                    placeholder="Search articles..."
                     value={paperSearch}
                     onChange={e => setPaperSearch(e.target.value)}
                     className="w-full pl-7 pr-2 py-1 border border-[var(--border-glass)] rounded bg-white text-xs outline-none focus:border-[var(--accent-cyan)]"
@@ -771,14 +771,14 @@ export default function PublicationOSPage() {
                             </td>
                             <td className="py-3 text-right">
                               <div className="flex justify-end gap-1.5">
-                                <button 
+                                <button
                                   onClick={() => handleEditPaper(paper)}
                                   className="p-1 hover:bg-[var(--border-glass)] rounded text-zinc-600 transition-colors"
                                   title="Edit Paper"
                                 >
                                   <Edit className="w-3.5 h-3.5" />
                                 </button>
-                                <button 
+                                <button
                                   onClick={() => handleDeletePaper(paper.id)}
                                   className="p-1 hover:bg-rose-500/10 rounded text-rose-600 transition-colors"
                                   title="Delete Record"
@@ -802,7 +802,7 @@ export default function PublicationOSPage() {
       {/* ── TAB 2: LINKEDIN ARTICLE COMPOSER ── */}
       {activeTab === 'linkedin' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
+
           {/* Editor Form */}
           <div className="lg:col-span-2">
             <Card header={
@@ -811,12 +811,12 @@ export default function PublicationOSPage() {
               </span>
             }>
               <form onSubmit={handleQueueLinkedIn} className="flex flex-col gap-4 text-xs">
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
                     <label className="font-semibold text-[var(--text-secondary)]">Strategic Brand Pillar</label>
-                    <select 
-                      value={liPillar} 
+                    <select
+                      value={liPillar}
                       onChange={e => setLiPillar(e.target.value)}
                       className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] text-xs"
                     >
@@ -826,8 +826,8 @@ export default function PublicationOSPage() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="font-semibold text-[var(--text-secondary)]">Scheduled Release (Optional)</label>
-                    <input 
-                      type="datetime-local" 
+                    <input
+                      type="datetime-local"
                       value={liSchedule}
                       onChange={e => setLiSchedule(e.target.value)}
                       className="p-1.5 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] text-xs font-mono"
@@ -840,22 +840,22 @@ export default function PublicationOSPage() {
                   <span className="text-[10px] font-mono text-zinc-450 uppercase py-1 mr-2 flex items-center gap-0.5">
                     <Sparkles className="w-3 h-3 text-[var(--accent-cyan)]" /> AI Helpers:
                   </span>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => applyAIEnhancer('hook')}
                     className="px-2.5 py-1 bg-[var(--bg-secondary)] border border-[var(--border-glass)] hover:bg-[var(--border-glass)]/20 text-[10px] font-mono uppercase rounded flex items-center gap-1"
                   >
                     🪄 Hook Builder
                   </button>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => applyAIEnhancer('hashtags')}
                     className="px-2.5 py-1 bg-[var(--bg-secondary)] border border-[var(--border-glass)] hover:bg-[var(--border-glass)]/20 text-[10px] font-mono uppercase rounded flex items-center gap-1"
                   >
                     🏷️ Insert Tags
                   </button>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => applyAIEnhancer('formatting')}
                     className="px-2.5 py-1 bg-[var(--bg-secondary)] border border-[var(--border-glass)] hover:bg-[var(--border-glass)]/20 text-[10px] font-mono uppercase rounded flex items-center gap-1"
                   >
@@ -868,10 +868,10 @@ export default function PublicationOSPage() {
                     <label className="font-semibold text-xs text-[var(--text-secondary)] uppercase">Draft Content Body</label>
                     <span>{liContent.length} / 3000 chars ({wordCount} words · {readingTime} min read)</span>
                   </div>
-                  <textarea 
+                  <textarea
                     rows={8}
-                    value={liContent} 
-                    onChange={e => setLiContent(e.target.value)} 
+                    value={liContent}
+                    onChange={e => setLiContent(e.target.value)}
                     className="p-3 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] font-sans text-xs leading-relaxed"
                     placeholder="Write a high-density, insight-driven LinkedIn post. Use the AI helpers to insert hooks or format paragraphs dynamically..."
                     maxLength={3000}
@@ -880,8 +880,8 @@ export default function PublicationOSPage() {
                 </div>
 
                 <div className="flex justify-end gap-2">
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     className="px-4 py-2 bg-[var(--accent-blue)] hover:bg-[var(--accent-blue)]/90 text-white font-mono text-[10px] uppercase font-bold tracking-wider rounded transition-colors flex items-center gap-1"
                   >
                     <Clock className="w-3.5 h-3.5" />
@@ -932,15 +932,15 @@ export default function PublicationOSPage() {
                         </p>
 
                         <div className="flex justify-between items-center mt-1 border-t border-[var(--border-glass)]/60 pt-2 text-[10px]">
-                          <button 
+                          <button
                             onClick={() => handleDeleteLinkedIn(draft.id)}
                             className="text-rose-600 hover:underline font-mono"
                           >
                             Delete
                           </button>
-                          
+
                           {draft.status !== 'Published' && (
-                            <button 
+                            <button
                               onClick={() => handlePublishLinkedInNow(draft.id)}
                               className="text-emerald-600 hover:underline font-mono font-bold flex items-center gap-0.5"
                             >
@@ -962,7 +962,7 @@ export default function PublicationOSPage() {
       {/* ── TAB 3: CONTENT NEWSLETTER BUILDER ── */}
       {activeTab === 'newsletter' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
+
           {/* Form */}
           <div className="flex flex-col gap-4">
             <Card header={
@@ -971,10 +971,10 @@ export default function PublicationOSPage() {
               </span>
             }>
               <div className="flex flex-col gap-4 text-xs">
-                
+
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Load Template Preset</label>
-                  <select 
+                  <select
                     onChange={e => handleLoadTemplate(e.target.value)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] text-xs"
                     defaultValue="Weekly Hydrocolloid Digest"
@@ -985,10 +985,10 @@ export default function PublicationOSPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)]">Broadcast Subject</label>
-                  <input 
-                    type="text" 
-                    value={nlSubject} 
-                    onChange={e => setNlSubject(e.target.value)} 
+                  <input
+                    type="text"
+                    value={nlSubject}
+                    onChange={e => setNlSubject(e.target.value)}
                     className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] font-serif text-[13px] font-bold"
                     placeholder="Enter newsletter subject..."
                     required
@@ -998,8 +998,8 @@ export default function PublicationOSPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
                     <label className="font-semibold text-[var(--text-secondary)]">Focus Category</label>
-                    <select 
-                      value={nlCategory} 
+                    <select
+                      value={nlCategory}
                       onChange={e => setNlCategory(e.target.value)}
                       className="p-2 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] text-xs"
                     >
@@ -1011,8 +1011,8 @@ export default function PublicationOSPage() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="font-semibold text-[var(--text-secondary)]">Target Send Date/Time</label>
-                    <input 
-                      type="datetime-local" 
+                    <input
+                      type="datetime-local"
                       value={nlSchedule}
                       onChange={e => setNlSchedule(e.target.value)}
                       className="p-1.5 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] text-xs font-mono"
@@ -1022,18 +1022,18 @@ export default function PublicationOSPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <label className="font-semibold text-[var(--text-secondary)] uppercase text-[10px] tracking-wider font-mono">Newsletter Content Body (Markdown supported)</label>
-                  <textarea 
+                  <textarea
                     rows={12}
-                    value={nlContent} 
-                    onChange={e => setNlContent(e.target.value)} 
+                    value={nlContent}
+                    onChange={e => setNlContent(e.target.value)}
                     className="p-3 border border-[var(--border-glass)] rounded-md bg-white outline-none focus:border-[var(--accent-cyan)] font-mono text-xs leading-relaxed"
                     required
                   />
                 </div>
 
                 <div className="flex gap-2">
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={handleSendNewsletter}
                     disabled={isSendingNl}
                     className="flex-1 py-2 bg-[var(--accent-blue)] hover:bg-[var(--accent-blue)]/90 text-white font-mono text-[10px] uppercase font-bold tracking-wider rounded transition-colors flex items-center justify-center gap-1 disabled:opacity-50"
@@ -1065,7 +1065,7 @@ export default function PublicationOSPage() {
               <span className="text-xs font-mono uppercase tracking-wider font-bold">Email Inbox Preview</span>
             }>
               <div className="border border-zinc-200 rounded-xl bg-white shadow-sm overflow-hidden text-xs">
-                
+
                 {/* Inbox Headers */}
                 <div className="bg-zinc-50 border-b border-zinc-200 p-4 space-y-1.5 font-mono text-[10px] text-zinc-500">
                   <div className="flex justify-between">

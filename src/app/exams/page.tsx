@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Exam, type StudySession } from '@/db/database';
 import { useExamStore } from '@/store/useExamStore';
 import Card from '@/components/ui/Card';
@@ -195,7 +195,7 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
   return null;
 };
 
-const PIE_COLORS = ['#006D77', '#00B4D8', '#D4A017', '#10b981', '#8b5cf6', '#f43f5e', '#f59e0b'];
+const PIE_COLORS = ['#10a37f', '#66d9bd', '#D4A017', '#10b981', '#8b5cf6', '#f43f5e', '#f59e0b'];
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 
@@ -489,7 +489,7 @@ export default function ExamsPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Total Study Time', value: `${Math.round(totalStudyMinutes / 60)}h`, icon: Hourglass, color: '#D4A017' },
-          { label: "Today's Minutes", value: `${todayMinutes}m`, icon: Zap, color: '#00B4D8' },
+          { label: "Today's Minutes", value: `${todayMinutes}m`, icon: Zap, color: '#66d9bd' },
           { label: 'Active Exams', value: exams.filter(e => e.status === 'Active').length, icon: Target, color: '#10b981' },
           { label: 'Total Sessions', value: sessions.length, icon: FlaskConical, color: '#8b5cf6' },
         ].map(({ label, value, icon: Icon, color }) => (

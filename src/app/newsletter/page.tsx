@@ -71,11 +71,11 @@ export default function NewsletterPage() {
 
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#2E3A47] pb-24">
-      
+
       {/* ─── Editorial Cover ─── */}
       <section className="bg-[#1B2B3B] text-[#F9F8F5] py-24 px-6 md:px-12 relative overflow-hidden border-b border-[#F9F8F5]/10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,107,110,0.15),transparent_70%)] pointer-events-none" />
-        
+
         <div className="max-w-4xl mx-auto relative z-10 flex flex-col gap-6 text-center">
           <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#C4892A] font-bold">EDITORIAL PUBLICATION // JOURNAL</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif tracking-widest uppercase leading-none">
@@ -90,10 +90,10 @@ export default function NewsletterPage() {
 
       {/* ─── Two-Column Feed ─── */}
       <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16">
-        
+
         {/* Left Column: Subscriptions & Manifest */}
         <div className="lg:col-span-1 flex flex-col gap-8">
-          
+
           {/* Magazine Masthead */}
           <div className="border border-[#1B2B3B]/10 bg-[#F9F8F5] rounded-xl p-6 shadow-sm flex flex-col gap-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold">JOURNAL MASTHEAD</span>
@@ -111,7 +111,7 @@ export default function NewsletterPage() {
           {/* Subscription Card */}
           <div className="border border-[#C4892A]/30 bg-[#1B2B3B] text-[#F9F8F5] rounded-xl p-6 shadow-md flex flex-col gap-5 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-24 h-24 bg-[#C4892A]/5 rounded-full blur-2xl pointer-events-none" />
-            
+
             <div className="flex items-center gap-2 text-[#C4892A]">
               <Mail className="w-5 h-5" />
               <span className="text-[10px] font-mono uppercase tracking-widest font-bold">SUBSCRIBE DIRECTLY</span>
@@ -154,7 +154,7 @@ export default function NewsletterPage() {
 
         {/* Right Column: Articles Grid (2 cols equivalent) */}
         <div className="lg:col-span-2 flex flex-col gap-12">
-          
+
           <div className="border-b border-[#1B2B3B]/10 pb-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold">01 / RECENT JOURNAL ISSUES</span>
             <h2 className="text-2xl font-serif text-[#1B2B3B] font-bold uppercase mt-1">Research & Formulation Logs</h2>

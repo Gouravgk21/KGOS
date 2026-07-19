@@ -1,21 +1,21 @@
 'use client';
 
 import React from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import { DollarSign, TrendingUp, BarChart3, AlertCircle } from 'lucide-react';
 import { formatCurrency } from '@/utils/formatters';
 
 export default function SalesForecast() {
   const leads = useLiveQuery(() => db.leads.toArray()) || [];
-  
+
   // Basic calculations
   const activeLeads = leads.filter(l => !['Customer', 'Lost'].includes(l.status));
-  const totalPipeline = activeLeads.reduce((acc, l) => acc + (l.opportunityValue || 0), 0);
-  
+  const totalPipeline = activeLeads.reduce((acc, l) => acc + (Number(l.opportunityValue) || 0), 0);
+
   // Weighted pipeline (mock win rates: Trial=80%, Proposal=50%, Qualified=20%, Lead=5%)
   const getWeightedValue = (lead: any) => {
-    const val = lead.opportunityValue || 0;
+    const val = Number(lead.opportunityValue) || 0;
     switch(lead.status) {
       case 'Trial': return val * 0.8;
       case 'Proposal': return val * 0.5;
@@ -26,7 +26,7 @@ export default function SalesForecast() {
       default: return 0;
     }
   };
-  
+
   const weightedPipeline = activeLeads.reduce((acc, l) => acc + getWeightedValue(l), 0);
 
   return (
@@ -44,12 +44,12 @@ export default function SalesForecast() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="card-elevated border-l-4 border-l-[#00B4D8] flex flex-col justify-center items-center py-10">
+        <div className="card-elevated border-l-4 border-l-[#66d9bd] flex flex-col justify-center items-center py-10">
           <div className="text-sm font-mono text-zinc-400 uppercase tracking-widest mb-2">Total Pipeline Value</div>
           <div className="text-5xl font-bold text-white mb-2">{formatCurrency(totalPipeline)}</div>
           <div className="text-sm text-zinc-500">Unweighted raw opportunity value</div>
         </div>
-        
+
         <div className="card-elevated border-l-4 border-l-[#16A34A] flex flex-col justify-center items-center py-10">
           <div className="text-sm font-mono text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
             Weighted Forecast <span title="Based on historical win rates per stage"><AlertCircle className="w-4 h-4 text-zinc-500" /></span>

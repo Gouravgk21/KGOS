@@ -48,11 +48,11 @@ export default function SpeakingPage() {
 
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#2E3A47] pb-24">
-      
+
       {/* ─── Editorial Header ─── */}
       <section className="bg-[#1B2B3B] text-[#F9F8F5] py-24 px-6 md:px-12 relative overflow-hidden border-b border-[#F9F8F5]/10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,107,110,0.15),transparent_70%)] pointer-events-none" />
-        
+
         <div className="max-w-4xl mx-auto relative z-10 flex flex-col gap-6 text-center">
           <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#C4892A] font-bold">SPEAKING // PRESENTATIONS</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif tracking-widest uppercase leading-none">
@@ -67,7 +67,7 @@ export default function SpeakingPage() {
 
       {/* ─── Content Grid ─── */}
       <section className="py-20 px-6 md:px-12 max-w-6xl mx-auto flex flex-col gap-12">
-        
+
         <div className="border-b border-[#1B2B3B]/10 pb-4">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold">01 / EVENTS LEDGER</span>
           <h2 className="text-2xl font-serif text-[#1B2B3B] font-bold uppercase mt-1">Presentation History</h2>
@@ -91,7 +91,7 @@ export default function SpeakingPage() {
                   <td className="py-6 px-6 font-mono text-xs font-bold text-[#C4892A]">
                     {item.date}
                   </td>
-                  
+
                   {/* Type Badge Column */}
                   <td className="py-6 px-6">
                     <span className={`px-2.5 py-1 rounded text-[9px] font-mono font-bold tracking-wider ${

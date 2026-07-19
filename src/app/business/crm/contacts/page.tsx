@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import { Users, Search, Phone, Mail, Building2, Plus } from 'lucide-react';
 import { Linkedin } from '@/components/icons/Linkedin';
@@ -10,8 +10,8 @@ export default function CRMContacts() {
   const contacts = useLiveQuery(() => db.contacts.toArray()) || [];
   const [search, setSearch] = useState('');
 
-  const filtered = contacts.filter(c => 
-    c.name.toLowerCase().includes(search.toLowerCase()) || 
+  const filtered = contacts.filter(c =>
+    c.name.toLowerCase().includes(search.toLowerCase()) ||
     (c.role && c.role.toLowerCase().includes(search.toLowerCase()))
   );
 
@@ -30,15 +30,20 @@ export default function CRMContacts() {
         <div className="flex items-center gap-4">
           <div className="relative w-64">
             <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
-            <input 
-              type="text" 
-              placeholder="Search contacts..." 
+            <input
+              type="text"
+              placeholder="Search contacts..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-zinc-900 border border-zinc-700 rounded-lg pl-9 pr-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-[#8B5CF6] text-sm transition-colors"
             />
           </div>
-          <button className="btn-primary !bg-[#8B5CF6] hover:!bg-[#A78BFA]">
+          <button className="btn-primary !bg-[#8B5CF6] hover:!bg-[#A78BFA]" onClick={async () => {
+            const name = window.prompt('Contact name');
+            if (!name?.trim()) return;
+            const role = window.prompt('Role', 'Customers') || 'Customers';
+            await db.contacts.add({ name: name.trim(), role: role as 'Customers', interactionScore: 5, lastContact: new Date().toISOString(), createdAt: new Date().toISOString() });
+          }}>
             <Plus className="w-4 h-4" /> Add Contact
           </button>
         </div>
@@ -79,8 +84,8 @@ export default function CRMContacts() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
-                      <button className="p-1.5 rounded hover:bg-zinc-700 text-zinc-400 transition-colors"><Linkedin className="w-4 h-4" /></button>
-                      <button className="p-1.5 rounded hover:bg-zinc-700 text-zinc-400 transition-colors"><Mail className="w-4 h-4" /></button>
+                      <button className="p-1.5 rounded hover:bg-zinc-700 text-zinc-400 transition-colors disabled:opacity-40" disabled={!contact.linkedIn} onClick={() => contact.linkedIn && window.open(contact.linkedIn, '_blank', 'noopener,noreferrer')} aria-label={`Open ${contact.name} on LinkedIn`}><Linkedin className="w-4 h-4" /></button>
+                      <button className="p-1.5 rounded hover:bg-zinc-700 text-zinc-400 transition-colors disabled:opacity-40" disabled={!contact.email} onClick={() => contact.email && (window.location.href = `mailto:${contact.email}`)} aria-label={`Email ${contact.name}`}><Mail className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>

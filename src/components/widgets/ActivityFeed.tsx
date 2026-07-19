@@ -34,9 +34,9 @@ export default function ActivityFeed({ items = [], maxItems = 5 }: ActivityFeedP
           const Icon = item.icon;
           return (
             <div className="activity-item flex items-start" key={item.id || idx}>
-              <div 
-                className="activity-dot flex items-center justify-center flex-shrink-0" 
-                style={{ 
+              <div
+                className="activity-dot flex items-center justify-center flex-shrink-0"
+                style={{
                   backgroundColor: item.colorDim || 'rgba(59, 130, 246, 0.15)',
                   color: item.color || '#3b82f6',
                   width: 28,

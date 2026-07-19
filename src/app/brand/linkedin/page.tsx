@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type ContentPiece } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
-  Plus, Sparkles, Calendar, TrendingUp, BarChart3, Edit2, 
+import { requestAI } from '@/lib/aiClient';
+import {
+  Plus, Sparkles, Calendar, TrendingUp, BarChart3, Edit2,
   Trash2, Smile, Award, CheckCircle2, AlertTriangle, Eye, Send, BarChart
 } from 'lucide-react';
 import { Linkedin } from '@/components/icons/Linkedin';
@@ -16,7 +17,7 @@ const CATEGORIES = ['Educational', 'Personal Story', 'Product/Company', 'Industr
 const TONES = ['Professional', 'Personal', 'Educational', 'Inspirational'];
 
 export default function LinkedInStudioPage() {
-  const posts = useLiveQuery(() => 
+  const posts = useLiveQuery(() =>
     db.contentPieces.where('type').equals('LinkedIn').toArray()
   ) || [];
 
@@ -33,6 +34,8 @@ export default function LinkedInStudioPage() {
   const [aiHooks, setAiHooks] = useState<string[]>([]);
   const [selectedTone, setSelectedTone] = useState('Professional');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [aiAction, setAiAction] = useState<'hooks' | 'expand' | 'cta' | null>(null);
+  const [aiError, setAiError] = useState('');
 
   // Performance log modal states
   const [performancePost, setPerformancePost] = useState<ContentPiece | null>(null);
@@ -124,33 +127,80 @@ export default function LinkedInStudioPage() {
   };
 
   // AI Helper: Generate Hooks
-  const handleGenerateHooks = () => {
+  const linkedInContext = `Act as a LinkedIn content strategist for Kumar Advanced Food Systems (KAFS), a food science and hydrocolloid business. Write credible, specific copy for food-industry professionals. Selected tone: ${selectedTone}. Do not invent statistics, trial results, or claims that the user did not provide.`;
+
+  const handleGenerateHooks = async () => {
     if (!aiTopicInput.trim()) {
       alert('Provide a topic or keyword first.');
       return;
     }
-    const templates = [
-      `Question Hook: "Are you still using gelatin? Here's why seaweed carrageenan is taking over ${aiTopicInput}..."`,
-      `Statistic Hook: "84% of food processors lose yield in pasteurization. Here is the math to solve ${aiTopicInput}..."`,
-      `Story Hook: "My custom hydrocolloid formulation failed at 3:00 AM. It taught me this about ${aiTopicInput}..."`,
-      `Controversial Hook: "Unpopular opinion: Stop relying on standard stabilizers. You need custom viscosity modeling for ${aiTopicInput}."`,
-      `How-To Hook: "How to design heat-resistant protein matrices using ${aiTopicInput} in 5 steps..."`
-    ];
-    setAiHooks(templates);
+    setAiAction('hooks');
+    setAiError('');
+    try {
+      const result = await requestAI({
+        message: `Create exactly five distinct LinkedIn opening hooks about: ${aiTopicInput.trim()}. Return only the hooks, one per line, with no introduction.`,
+        agentId: 'atlas',
+        agentName: 'LinkedIn Copywriter',
+        context: linkedInContext,
+      });
+      const hooks = result
+        .split('\n')
+        .map(line => line.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim())
+        .filter(Boolean)
+        .slice(0, 5);
+      setAiHooks(hooks.length ? hooks : [result]);
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Could not generate hooks.');
+    } finally {
+      setAiAction(null);
+    }
   };
 
   // AI Helper: Expand Content
-  const handleExpandContent = () => {
-    if (!composerContent.trim()) {
-      setComposerContent(`Viscoelastic properties in protein-stabilizer networks dictate commercial mouthfeel. When formulation batches cool, carrageenan forms rigid crystalline structures. Overcoming syneresis requires adjusting pH boundaries and potassium concentration levels. \n\nThrough KAFS simulations, we modeled cacao suspension velocity under rapid pasteurization cooling cycles, proving a 22% increase in yield stability.`);
-    } else {
-      setComposerContent(prev => prev + `\n\nThis macromolecular synergy is the foundation of Kumar Advanced Food Systems (KAFS). By modeling molecular alignments, we predict phase separation days before production begins.`);
+  const handleExpandContent = async () => {
+    const source = composerContent.trim() || aiTopicInput.trim();
+    if (!source) {
+      alert('Write a draft or enter a topic first.');
+      return;
+    }
+    setAiAction('expand');
+    setAiError('');
+    try {
+      const result = await requestAI({
+        message: `Expand the following into a polished LinkedIn post of 120-220 words. Preserve all factual details, use short readable paragraphs, and return only the post body:\n\n${source}`,
+        agentId: 'atlas',
+        agentName: 'LinkedIn Copywriter',
+        context: linkedInContext,
+      });
+      setComposerContent(result);
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Could not expand the post.');
+    } finally {
+      setAiAction(null);
     }
   };
 
   // AI Helper: Add Call to Action (CTA)
-  const handleAddCTA = () => {
-    setComposerContent(prev => prev + `\n\nFollow for weekly breakdowns of food engineering, hydrocolloids, and automation models. 🚀`);
+  const handleAddCTA = async () => {
+    if (!composerContent.trim()) {
+      alert('Write or generate the post before adding a call to action.');
+      return;
+    }
+    setAiAction('cta');
+    setAiError('');
+    try {
+      const result = await requestAI({
+        message: `Write one concise, natural call to action for this LinkedIn post. Return only the CTA and do not repeat the post:\n\n${composerContent.trim()}`,
+        agentId: 'atlas',
+        agentName: 'LinkedIn Copywriter',
+        context: linkedInContext,
+      });
+      setComposerContent(prev => `${prev.trim()}\n\n${result}`);
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Could not generate a call to action.');
+    } finally {
+      setAiAction(null);
+    }
   };
 
   // Content Calendar Strip calculations (Next 7 Days)
@@ -197,14 +247,14 @@ export default function LinkedInStudioPage() {
   }, [posts]);
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Brand Factory</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Brand Factory</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <Linkedin className="w-8 h-8 text-[#00B4D8]" />
+            <Linkedin className="w-8 h-8 text-[#66d9bd]" />
             LINKEDIN STUDIO
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -215,10 +265,10 @@ export default function LinkedInStudioPage() {
 
       {/* Main Workspace Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Column: Composer & AI Tools (2/3 width) */}
         <div className="lg:col-span-2 flex flex-col gap-6">
-          
+
           {/* Post Composer Card */}
           <Card header={<span className="text-sm font-semibold text-slate-200">Post Creator Studio</span>}>
             <form onSubmit={handleSavePost} className="flex flex-col gap-4">
@@ -228,7 +278,7 @@ export default function LinkedInStudioPage() {
                   placeholder="Post Reference Title..."
                   value={composerTitle}
                   onChange={e => setComposerTitle(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:border-slate-700 outline-none"
                 />
               </div>
 
@@ -238,14 +288,14 @@ export default function LinkedInStudioPage() {
                   value={composerContent}
                   onChange={e => setComposerContent(e.target.value)}
                   maxLength={3000}
-                  className="w-full h-64 bg-[#0B1220] border border-slate-800 rounded-lg p-4 text-xs text-slate-200 focus:border-slate-700 outline-none font-sans leading-relaxed resize-none"
+                  className="w-full h-64 bg-[#171717] border border-slate-800 rounded-lg p-4 text-xs text-slate-200 focus:border-slate-700 outline-none font-sans leading-relaxed resize-none"
                   placeholder="What is your scientific insight today? Write content here..."
                 />
-                
+
                 {/* Character Counter & Emoji Toolbar */}
                 <div className="absolute bottom-3 right-3 flex items-center gap-4 text-[10px] text-slate-500 font-mono">
                   <span>{composerContent.length} / 3000</span>
-                  
+
                   {/* Emoji Trigger */}
                   <div className="relative">
                     <button
@@ -257,7 +307,7 @@ export default function LinkedInStudioPage() {
                     </button>
 
                     {showEmojiPicker && (
-                      <div className="absolute right-0 bottom-6 bg-[#0F172A] border border-slate-800 p-2.5 rounded-lg shadow-2xl z-50 grid grid-cols-5 gap-1.5 w-44">
+                      <div className="absolute right-0 bottom-6 bg-[#202020] border border-slate-800 p-2.5 rounded-lg shadow-2xl z-50 grid grid-cols-5 gap-1.5 w-44">
                         {PLATFORM_EMOJIS.map(emoji => (
                           <button
                             key={emoji}
@@ -281,7 +331,7 @@ export default function LinkedInStudioPage() {
                   <select
                     value={composerCategory}
                     onChange={e => setComposerCategory(e.target.value)}
-                    className="py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                    className="py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                   >
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
@@ -292,7 +342,7 @@ export default function LinkedInStudioPage() {
                     type="datetime-local"
                     value={composerScheduleDate}
                     onChange={e => setComposerScheduleDate(e.target.value)}
-                    className="py-1.5 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700 font-mono"
+                    className="py-1.5 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700 font-mono"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -300,7 +350,7 @@ export default function LinkedInStudioPage() {
                   <select
                     value={composerStatus}
                     onChange={e => setComposerStatus(e.target.value as any)}
-                    className="py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                    className="py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                   >
                     <option value="Draft">Draft Mode</option>
                     <option value="Review">Needs Review</option>
@@ -335,38 +385,42 @@ export default function LinkedInStudioPage() {
           </Card>
 
           {/* AI Creative Assistant Section */}
-          <Card header={<span className="text-sm font-semibold text-slate-200 flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#00B4D8]" /> AI Copywriting Toolkit (Simulated)</span>}>
+          <Card header={<span className="text-sm font-semibold text-slate-200 flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#66d9bd]" /> AI Copywriting Toolkit</span>}>
             <div className="flex flex-col gap-4 text-xs">
-              
+
               <div className="flex gap-2">
                 <input
                   type="text"
                   placeholder="Enter hook topic (e.g. food stabilizers, raw seaweed cost model)..."
                   value={aiTopicInput}
                   onChange={e => setAiTopicInput(e.target.value)}
-                  className="flex-1 bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none focus:border-slate-700"
+                  className="flex-1 bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none focus:border-slate-700"
                 />
-                
+
                 <button
+                  type="button"
                   onClick={handleGenerateHooks}
+                  disabled={aiAction !== null}
                   className="bg-slate-800 hover:bg-slate-750 text-slate-200 px-3 py-2 rounded-lg font-semibold border border-slate-700 cursor-pointer"
                 >
-                  Hooks
+                  {aiAction === 'hooks' ? 'Generating…' : 'Hooks'}
                 </button>
               </div>
+
+              {aiError && <p className="text-rose-400 text-[11px]">{aiError}</p>}
 
               {/* Hook lists display */}
               {aiHooks.length > 0 && (
                 <div className="bg-[#0b1220] border border-slate-850 p-4 rounded-xl flex flex-col gap-2 font-mono text-xs text-slate-300">
                   <span className="text-[9px] text-slate-500 uppercase block mb-1">Generated Hooks (Click to select & copy)</span>
                   {aiHooks.map((hook, idx) => (
-                    <div 
-                      key={idx} 
+                    <div
+                      key={idx}
                       onClick={() => {
                         setComposerContent(prev => hook + '\n\n' + prev);
                         setAiHooks([]);
                       }}
-                      className="p-2 border border-slate-900 rounded bg-[#0F172A]/50 hover:bg-[#1A2332]/40 hover:border-slate-800 cursor-pointer transition-all leading-relaxed"
+                      className="p-2 border border-slate-900 rounded bg-[#202020]/50 hover:bg-[#1A2332]/40 hover:border-slate-800 cursor-pointer transition-all leading-relaxed"
                     >
                       {hook}
                     </div>
@@ -377,18 +431,22 @@ export default function LinkedInStudioPage() {
               {/* Expansion actions */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
                 <button
+                  type="button"
                   onClick={handleExpandContent}
+                  disabled={aiAction !== null}
                   className="bg-slate-800 hover:bg-slate-750 text-slate-300 py-2 rounded font-semibold border border-slate-750 cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Expand Content
+                  <Plus className="w-3.5 h-3.5" /> {aiAction === 'expand' ? 'Expanding…' : 'Expand Content'}
                 </button>
                 <button
+                  type="button"
                   onClick={handleAddCTA}
+                  disabled={aiAction !== null}
                   className="bg-slate-800 hover:bg-slate-750 text-slate-300 py-2 rounded font-semibold border border-slate-750 cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Add Standard CTA
+                  <Plus className="w-3.5 h-3.5" /> {aiAction === 'cta' ? 'Writing…' : 'Add CTA'}
                 </button>
-                
+
                 <div className="col-span-2 flex items-center justify-end gap-2">
                   <span className="text-[10px] text-slate-500 font-mono">Tone:</span>
                   <select
@@ -407,16 +465,16 @@ export default function LinkedInStudioPage() {
 
         {/* Right Column: Analytics & Queue (1/3 width) */}
         <div className="flex flex-col gap-6">
-          
+
           {/* Calendar strip preview */}
           <Card header={<span className="text-sm font-semibold text-slate-200">Scheduled Strip (Next 7 Days)</span>}>
             <div className="flex justify-between gap-1.5">
               {calendarPreview.map((day, idx) => (
-                <div key={idx} className="flex-1 flex flex-col items-center bg-[#0B1220]/60 p-2 border border-slate-850 rounded-lg">
+                <div key={idx} className="flex-1 flex flex-col items-center bg-[#171717]/60 p-2 border border-slate-850 rounded-lg">
                   <span className="text-[8px] font-mono text-slate-500 block text-center leading-none">{day.label.split(' ')[0]}</span>
                   <span className="text-[10px] font-bold text-slate-300 block text-center mt-1">{day.label.split(' ')[1]}</span>
                   <span className={`w-2 h-2 rounded-full mt-2 block ${
-                    day.count > 0 ? 'bg-[#00B4D8] animate-pulse' : 'bg-slate-800'
+                    day.count > 0 ? 'bg-[#66d9bd] animate-pulse' : 'bg-slate-800'
                   }`} title={`${day.count} posts scheduled`} />
                 </div>
               ))}
@@ -426,17 +484,17 @@ export default function LinkedInStudioPage() {
           {/* Core Analytics Card */}
           <Card header={<span className="text-sm font-semibold text-slate-200">Asset Engagement Analytics</span>}>
             <div className="flex flex-col gap-4">
-              
+
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="bg-[#0B1220]/80 p-2 border border-slate-850 rounded">
+                <div className="bg-[#171717]/80 p-2 border border-slate-850 rounded">
                   <span className="text-[8px] text-slate-500 block uppercase">Drafts</span>
                   <span className="text-base font-bold text-slate-300">{totalDrafts}</span>
                 </div>
-                <div className="bg-[#0B1220]/80 p-2 border border-slate-850 rounded">
+                <div className="bg-[#171717]/80 p-2 border border-slate-850 rounded">
                   <span className="text-[8px] text-slate-500 block uppercase">Queued</span>
-                  <span className="text-base font-bold text-[#00B4D8]">{totalScheduled}</span>
+                  <span className="text-base font-bold text-[#66d9bd]">{totalScheduled}</span>
                 </div>
-                <div className="bg-[#0B1220]/80 p-2 border border-slate-850 rounded">
+                <div className="bg-[#171717]/80 p-2 border border-slate-850 rounded">
                   <span className="text-[8px] text-slate-500 block uppercase">Posted</span>
                   <span className="text-base font-bold text-emerald-400">{totalPublished}</span>
                 </div>
@@ -464,8 +522,8 @@ export default function LinkedInStudioPage() {
                       <RechartsBarChart data={categoryChartData} margin={{ top: 0, right: 0, left: -40, bottom: 0 }}>
                         <XAxis dataKey="name" stroke="#52525b" tick={{ fill: '#71717a', fontSize: 8 }} axisLine={false} tickLine={false} />
                         <YAxis stroke="#52525b" tick={{ fill: '#71717a', fontSize: 8 }} axisLine={false} tickLine={false} />
-                        <Tooltip contentStyle={{ background: '#0F172A', border: '1px solid #1e293b', borderRadius: 8, fontSize: 10 }} />
-                        <Bar dataKey="value" fill="#00B4D8" radius={[2, 2, 0, 0]} />
+                        <Tooltip contentStyle={{ background: '#202020', border: '1px solid #1e293b', borderRadius: 8, fontSize: 10 }} />
+                        <Bar dataKey="value" fill="#66d9bd" radius={[2, 2, 0, 0]} />
                       </RechartsBarChart>
                     </ResponsiveContainer>
                   </div>
@@ -480,7 +538,7 @@ export default function LinkedInStudioPage() {
             <span className="text-xs font-semibold text-slate-200">Log History Registry</span>
             <div className="flex flex-col gap-3 max-h-[350px] overflow-y-auto scrollbar-thin pr-1">
               {posts.map(p => (
-                <div key={p.id} className="bg-[#0F172A] border border-slate-850 hover:border-slate-800 p-3 rounded-xl flex flex-col gap-2">
+                <div key={p.id} className="bg-[#202020] border border-slate-850 hover:border-slate-800 p-3 rounded-xl flex flex-col gap-2">
                   <div className="flex justify-between items-start gap-2">
                     <span className="px-1.5 py-0.5 rounded text-[8px] font-mono uppercase bg-slate-900 border border-slate-850 text-slate-400">
                       {p.tags || 'General'}
@@ -500,11 +558,11 @@ export default function LinkedInStudioPage() {
 
                   <div className="flex justify-between items-center text-[9px] font-mono text-slate-500 border-t border-slate-850/50 pt-2 mt-1">
                     <span>
-                      {p.status === 'Scheduled' && p.scheduledDate 
-                        ? `Sched: ${p.scheduledDate.replace('T', ' ')}` 
+                      {p.status === 'Scheduled' && p.scheduledDate
+                        ? `Sched: ${p.scheduledDate.replace('T', ' ')}`
                         : `Created: ${new Date(p.createdAt).toLocaleDateString()}`}
                     </span>
-                    
+
                     <div className="flex gap-2">
                       {p.status === 'Published' ? (
                         <button
@@ -528,7 +586,7 @@ export default function LinkedInStudioPage() {
                           Publish Now
                         </button>
                       )}
-                      <button onClick={() => handleEdit(p)} className="text-[#00B4D8] hover:underline">Edit</button>
+                      <button onClick={() => handleEdit(p)} className="text-[#66d9bd] hover:underline">Edit</button>
                       <button onClick={() => handleDelete(p.id!)} className="text-rose-400 hover:underline">Delete</button>
                     </div>
                   </div>
@@ -542,7 +600,7 @@ export default function LinkedInStudioPage() {
                   )}
                 </div>
               ))}
-              
+
               {posts.length === 0 && (
                 <div className="text-center py-8 text-slate-500 text-xs font-mono">No posts drafts registered.</div>
               )}
@@ -556,12 +614,12 @@ export default function LinkedInStudioPage() {
       {/* PERFORMANCE METRICS INPUT DIALOG */}
       {performancePost && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-sm p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-sm p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">Log Engagement Performance</h3>
               <button onClick={() => setPerformancePost(null)} className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer">✕</button>
             </div>
-            
+
             <form onSubmit={handleLogPerformanceSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">Actual Impressions</label>
@@ -570,11 +628,11 @@ export default function LinkedInStudioPage() {
                   placeholder="e.g. 5200"
                   value={logImpressions}
                   onChange={e => setLogImpressions(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   required
                 />
               </div>
-              
+
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">Actual Engagements</label>
                 <input
@@ -582,7 +640,7 @@ export default function LinkedInStudioPage() {
                   placeholder="e.g. 480"
                   value={logEngagements}
                   onChange={e => setLogEngagements(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   required
                 />
               </div>

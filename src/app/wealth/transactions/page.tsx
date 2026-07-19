@@ -1,22 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type Transaction } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
+import {
   IndianRupee, Plus, FileText, Trash2, Edit2, TrendingUp, TrendingDown,
   Upload, Search, Filter, Sparkles, CheckCircle2, ChevronRight, BarChart2
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/formatters';
 
 const CATEGORIES = [
-  'Consulting', 'CapEx Lab', 'Suppliers', 'Mock Test Fees', 
+  'Consulting', 'CapEx Lab', 'Suppliers', 'Mock Test Fees',
   'Subscribers Inflow', 'Server Hosting', 'Travel', 'General Expense'
 ];
 
 export default function TransactionsLedgerPage() {
-  const transactions = useLiveQuery(() => 
+  const transactions = useLiveQuery(() =>
     db.transactions.orderBy('date').reverse().toArray()
   ) || [];
 
@@ -132,7 +132,7 @@ export default function TransactionsLedgerPage() {
 
   // Filter lists
   const filteredTransactions = transactions.filter(t => {
-    const matchesSearch = t.description.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    const matchesSearch = t.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           t.category.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesType = typeFilter === 'All' || t.type === typeFilter;
     const matchesCategory = categoryFilter === 'All' || t.category === categoryFilter;
@@ -141,18 +141,18 @@ export default function TransactionsLedgerPage() {
   });
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100 font-sans">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100 font-sans">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-[#00B4D8] text-xs font-mono mb-1">
+          <div className="flex items-center gap-2 text-[#66d9bd] text-xs font-mono mb-1">
             <a href="/wealth" className="hover:underline">Wealth OS</a>
             <span>/</span>
             <span>Transactions Ledger</span>
           </div>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <IndianRupee className="w-8 h-8 text-[#00B4D8]" />
+            <IndianRupee className="w-8 h-8 text-[#66d9bd]" />
             LEDGER TRANSACTIONS
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -163,11 +163,11 @@ export default function TransactionsLedgerPage() {
         <div className="flex gap-3">
           <button
             onClick={() => setIsBulkOpen(true)}
-            className="px-4 py-2 border border-slate-800 bg-[#0F172A] hover:bg-[#1A2332] text-xs rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-slate-300"
+            className="px-4 py-2 border border-slate-800 bg-[#202020] hover:bg-[#1A2332] text-xs rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-slate-300"
           >
             <Upload className="w-4 h-4" /> Import CSV Report
           </button>
-          
+
           <button
             onClick={() => { setEditId(null); setIsModalOpen(true); }}
             className="btn-primary text-xs px-4 py-2 rounded-lg font-semibold flex items-center gap-2 cursor-pointer"
@@ -179,12 +179,12 @@ export default function TransactionsLedgerPage() {
 
       {/* Main Workspace Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        
+
         {/* Sidebar Filters & AI Panel */}
         <div className="lg:col-span-1 flex flex-col gap-6">
           <Card header={<span className="text-xs font-mono tracking-widest text-[#D4A017] uppercase">Filter Ledger</span>}>
             <div className="flex flex-col gap-4">
-              
+
               {/* Search text */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs text-slate-400 font-semibold font-mono">Description Search</label>
@@ -195,7 +195,7 @@ export default function TransactionsLedgerPage() {
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
                     placeholder="Search ledger..."
-                    className="w-full bg-[#0B1220] border border-slate-800 rounded-lg py-2 pl-9 pr-3 text-xs outline-none text-slate-200 focus:border-slate-700"
+                    className="w-full bg-[#171717] border border-slate-800 rounded-lg py-2 pl-9 pr-3 text-xs outline-none text-slate-200 focus:border-slate-700"
                   />
                 </div>
               </div>
@@ -206,7 +206,7 @@ export default function TransactionsLedgerPage() {
                 <select
                   value={typeFilter}
                   onChange={e => setTypeFilter(e.target.value)}
-                  className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                  className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                 >
                   <option value="All">All Types</option>
                   <option value="INCOME">Income / Revenue</option>
@@ -221,7 +221,7 @@ export default function TransactionsLedgerPage() {
                 <select
                   value={categoryFilter}
                   onChange={e => setCategoryFilter(e.target.value)}
-                  className="w-full py-2 px-3 bg-[#0B1220] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
+                  className="w-full py-2 px-3 bg-[#171717] border border-slate-800 rounded-lg text-xs outline-none text-slate-300 focus:border-slate-700"
                 >
                   <option value="All">All Categories</option>
                   {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
@@ -234,24 +234,24 @@ export default function TransactionsLedgerPage() {
           {/* AI Auditing panel */}
           <Card header={
             <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#00B4D8]" /> AI Audit Helper
+              <Sparkles className="w-4 h-4 text-[#66d9bd]" /> AI Audit Helper
             </span>
           }>
             <div className="flex flex-col gap-3.5 text-xs">
               <p className="text-slate-400 leading-relaxed">
                 Scan transaction categories, classify CAPEX items, and suggest expense optimization rules.
               </p>
-              
+
               <button
                 onClick={handleAICategorize}
-                className="w-full bg-[#0F172A] border border-slate-800 hover:bg-slate-800 py-2 rounded-lg font-mono text-[10px] text-slate-300 font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full bg-[#202020] border border-slate-800 hover:bg-slate-800 py-2 rounded-lg font-mono text-[10px] text-slate-300 font-bold flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 Trigger AI Audit
               </button>
 
               {aiReport && (
-                <div className="bg-[#1A2332]/50 border border-[#00B4D8]/20 p-3.5 rounded-lg text-[#00B4D8] font-mono whitespace-pre-line leading-relaxed relative animate-fade-in">
-                  <button 
+                <div className="bg-[#1A2332]/50 border border-[#66d9bd]/20 p-3.5 rounded-lg text-[#66d9bd] font-mono whitespace-pre-line leading-relaxed relative animate-fade-in">
+                  <button
                     onClick={() => setAiReport('')}
                     className="absolute top-2 right-3 text-slate-500 hover:text-slate-350"
                   >
@@ -308,7 +308,7 @@ export default function TransactionsLedgerPage() {
                         <div className="flex gap-2 justify-end">
                           <button
                             onClick={() => handleEdit(tx)}
-                            className="text-[#00B4D8] hover:underline cursor-pointer"
+                            className="text-[#66d9bd] hover:underline cursor-pointer"
                           >
                             Edit
                           </button>
@@ -340,7 +340,7 @@ export default function TransactionsLedgerPage() {
       {/* LOG TRANSACTION INPUT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {editId !== null ? 'Modify Ledger Transaction' : 'Log New Ledger Transaction'}
@@ -356,7 +356,7 @@ export default function TransactionsLedgerPage() {
                     type="date"
                     value={txDate}
                     onChange={e => setTxDate(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 font-mono outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 font-mono outline-none"
                     required
                   />
                 </div>
@@ -367,7 +367,7 @@ export default function TransactionsLedgerPage() {
                     placeholder="e.g. 25000"
                     value={txAmount}
                     onChange={e => setTxAmount(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none"
                     required
                   />
                 </div>
@@ -379,7 +379,7 @@ export default function TransactionsLedgerPage() {
                   <select
                     value={txType}
                     onChange={e => setTxType(e.target.value as any)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
                   >
                     <option value="INCOME">Income / Revenue</option>
                     <option value="EXPENSE">Expense / Outflow</option>
@@ -391,7 +391,7 @@ export default function TransactionsLedgerPage() {
                   <select
                     value={txCategory}
                     onChange={e => setTxCategory(e.target.value)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
                   >
                     {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
@@ -405,7 +405,7 @@ export default function TransactionsLedgerPage() {
                   placeholder="e.g. Sample supply transaction"
                   value={txDesc}
                   onChange={e => setTxDesc(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 outline-none focus:border-slate-700"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 outline-none focus:border-slate-700"
                   required
                 />
               </div>
@@ -426,7 +426,7 @@ export default function TransactionsLedgerPage() {
       {/* BULK CSV IMPORT DIALOG */}
       {isBulkOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">Import CSV Financial Report</h3>
               <button onClick={() => setIsBulkOpen(false)} className="text-slate-400 hover:text-slate-200 text-xs font-mono cursor-pointer">✕</button>
@@ -440,7 +440,7 @@ export default function TransactionsLedgerPage() {
                   onChange={e => setBulkCsvText(e.target.value)}
                   rows={6}
                   placeholder="2026-06-12,5000,EXPENSE,Server Hosting,Next.js Host&#10;2026-06-13,45000,INCOME,Consulting,Formulations Advisory"
-                  className="bg-[#0B1220] border border-slate-800 rounded p-2 text-xs font-mono text-slate-200 outline-none focus:border-slate-700"
+                  className="bg-[#171717] border border-slate-800 rounded p-2 text-xs font-mono text-slate-200 outline-none focus:border-slate-700"
                   required
                 />
                 <p className="text-[10px] text-slate-500 italic">

@@ -21,7 +21,7 @@ export default function ContactPage() {
     if (!formData.name || !formData.email) return;
 
     setIsSubmitting(true);
-    
+
     // Simulate n8n webhook delay
     await new Promise(resolve => setTimeout(resolve, 1200));
 
@@ -48,11 +48,11 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#2E3A47] pb-24">
-      
+
       {/* ─── Editorial Header ─── */}
       <section className="bg-[#1B2B3B] text-[#F9F8F5] py-24 px-6 md:px-12 relative overflow-hidden border-b border-[#F9F8F5]/10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,107,110,0.15),transparent_70%)] pointer-events-none" />
-        
+
         <div className="max-w-4xl mx-auto relative z-10 flex flex-col gap-6 text-center">
           <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#C4892A] font-bold">CONTACT // RADAR SYSTEM</span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif tracking-widest uppercase leading-none">
@@ -67,10 +67,10 @@ export default function ContactPage() {
 
       {/* ─── Content Grid ─── */}
       <section className="py-20 px-6 md:px-12 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-16">
-        
+
         {/* Left Column: System Status & Info (2 cols) */}
         <div className="lg:col-span-2 flex flex-col gap-8">
-          
+
           <div className="border-b border-[#1B2B3B]/10 pb-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold">SYSTEM METADATA</span>
             <h2 className="text-2xl font-serif text-[#1B2B3B] font-bold uppercase mt-1">Operational Nodes</h2>
@@ -89,10 +89,10 @@ export default function ContactPage() {
               <Link2 className="w-5 h-5 text-[#3A6B6E] flex-shrink-0 mt-0.5" />
               <div>
                 <span className="text-xs font-mono font-bold text-[#1B2B3B] block uppercase tracking-wider">LINKEDIN NETWORK</span>
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="text-xs text-[#3A6B6E] font-mono hover:underline block"
                 >
                   linkedin.com/in/kumargourav
@@ -127,7 +127,7 @@ export default function ContactPage() {
 
         {/* Right Column: Contact Form (3 cols) */}
         <div className="lg:col-span-3">
-          
+
           <div className="border-b border-[#1B2B3B]/10 pb-4 mb-8">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#3A6B6E] font-bold">01 / INBOUND FORM</span>
             <h2 className="text-2xl font-serif text-[#1B2B3B] font-bold uppercase mt-1">Submit Project Parameters</h2>
@@ -149,7 +149,7 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              
+
               {/* Name and Email */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-1.5">

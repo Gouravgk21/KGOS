@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import {
   RadarChart,
@@ -48,7 +48,7 @@ const DOMAINS = [
   { key: 'finance', label: 'Wealth', icon: DollarSign, color: 'var(--color-gold)', route: '/wealth' },
   { key: 'research', label: 'Research', icon: BookOpen, color: 'var(--color-teal)', route: '/research' },
   { key: 'exams', label: 'Exams', icon: Brain, color: 'var(--color-warning)', route: '/exams' },
-  { key: 'kafs', label: 'KAFS', icon: FlaskConical, color: 'var(--color-turquoise)', route: '/kafs' },
+  { key: 'kafs', label: 'KAFS', icon: FlaskConical, color: 'var(--color-turquoise)', route: '/science' },
   { key: 'brand', label: 'Brand', icon: Target, color: 'var(--color-gold)', route: '/brand/linkedin' },
   { key: 'network', label: 'Network', icon: Users, color: 'var(--color-teal)', route: '/relationships' },
 ];
@@ -625,8 +625,8 @@ export default function Dashboard() {
                 color: 'var(--color-gold)',
               },
               {
-                label: 'Formulation Lab',
-                href: '/formulation-lab',
+                label: 'Formulations',
+                href: '/science/formulations',
                 icon: FlaskConical,
                 color: 'var(--color-turquoise)',
               },

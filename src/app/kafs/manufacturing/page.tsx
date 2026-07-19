@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db } from '@/db/database';
 import { Factory, Plus, Clock, CheckCircle, AlertTriangle } from 'lucide-react';
 
@@ -21,7 +21,13 @@ export default function ManufacturingOS() {
             Manufacturing OS
           </h1>
         </div>
-        <button className="btn-primary !bg-[#16A34A] hover:!bg-[#22C55E]">
+        <button className="btn-primary !bg-[#16A34A] hover:!bg-[#22C55E]" onClick={async () => {
+          const batchId = window.prompt('Batch number', `BATCH-${Date.now().toString().slice(-6)}`);
+          if (!batchId?.trim()) return;
+          const productName = window.prompt('Product name', 'New formulation batch') || 'New formulation batch';
+          const targetWeight = Number(window.prompt('Target weight (kg)', '100')) || 0;
+          await db.batchRecords.add({ batchId: batchId.trim(), productName, targetWeight, status: 'Planned', startDate: new Date().toISOString(), createdAt: new Date().toISOString() });
+        }}>
           <Plus className="w-4 h-4" /> Schedule Batch
         </button>
       </div>
@@ -68,9 +74,9 @@ export default function ManufacturingOS() {
             <div>
               <div className="flex justify-between text-sm mb-1">
                 <span className="text-zinc-400">Yield Efficiency</span>
-                <span className="text-[#00B4D8] font-bold">94.2%</span>
+                <span className="text-[#66d9bd] font-bold">94.2%</span>
               </div>
-              <div className="w-full bg-zinc-800 rounded-full h-1.5"><div className="bg-[#00B4D8] h-1.5 rounded-full" style={{width: '94.2%'}}></div></div>
+              <div className="w-full bg-zinc-800 rounded-full h-1.5"><div className="bg-[#66d9bd] h-1.5 rounded-full" style={{width: '94.2%'}}></div></div>
             </div>
           </div>
         </div>

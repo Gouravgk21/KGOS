@@ -1,16 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@/db/useLiveQueryMock';
 import { db, type KnowledgeNote } from '@/db/database';
 import Card from '@/components/ui/Card';
-import { 
+import {
   BookOpen, Plus, Search, Star, Trash2, Edit2, Sparkles, Brain, CheckCircle2,
   Hourglass, FileText, ArrowRight, BarChart2
 } from 'lucide-react';
 
 export default function BooksPage() {
-  const notes = useLiveQuery(() => 
+  const notes = useLiveQuery(() =>
     db.knowledgeNotes.toArray()
   ) || [];
 
@@ -137,7 +137,7 @@ export default function BooksPage() {
       // Simulation parser: split sentences, make bullets
       const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
       const bullets = sentences.slice(0, 3).map((s: string) => `• ${s.trim()}`).join('\n');
-      
+
       const generatedHighlights = `KEY INSIGHTS (AI EXTRACTED):\n${bullets}\n\nRELEVANCE MATRIX:\n• Integrates with concepts in your Knowledge Graph.\n• Syncs structural ideas into your active research journals.`;
 
       data.highlights = generatedHighlights;
@@ -155,14 +155,14 @@ export default function BooksPage() {
   };
 
   return (
-    <div className="page flex flex-col gap-6 p-6 bg-[#0B1220] min-h-screen text-slate-100 font-sans">
-      
+    <div className="page flex flex-col gap-6 p-6 bg-[#171717] min-h-screen text-slate-100 font-sans">
+
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00B4D8]">Second Brain Literature</span>
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#66d9bd]">Second Brain Literature</span>
           <h1 className="text-3xl font-bold font-serif text-slate-100 flex items-center gap-3">
-            <BookOpen className="w-8 h-8 text-[#00B4D8]" />
+            <BookOpen className="w-8 h-8 text-[#66d9bd]" />
             READING LOGS & BOOKS
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -180,7 +180,7 @@ export default function BooksPage() {
 
       {/* Grid workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left Column: Book Cards List (2/3 width) */}
         <div className="lg:col-span-2 flex flex-col gap-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -191,16 +191,16 @@ export default function BooksPage() {
               const isSelected = selectedBook?.id === book.id;
 
               return (
-                <div 
+                <div
                   key={book.id}
                   onClick={() => {
                     setSelectedBook(book);
                     setAiInsights(data.highlights || '');
                   }}
                   className={`p-4 border rounded-2xl cursor-pointer transition-all flex flex-col justify-between gap-4 h-[180px] ${
-                    isSelected 
-                      ? 'bg-slate-900 border-[#00B4D8]/30 shadow-md' 
-                      : 'bg-[#0F172A] border-slate-850 hover:border-slate-800'
+                    isSelected
+                      ? 'bg-slate-900 border-[#66d9bd]/30 shadow-md'
+                      : 'bg-[#202020] border-slate-850 hover:border-slate-800'
                   }`}
                 >
                   <div className="flex flex-col gap-1.5">
@@ -224,8 +224,8 @@ export default function BooksPage() {
                       <span>{data.progress}%</span>
                     </div>
                     <div className="h-1.5 bg-slate-950 border border-slate-850 rounded-full overflow-hidden">
-                      <div 
-                        className="h-full rounded-full bg-gradient-to-r from-[#006D77] to-[#00B4D8]"
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#10a37f] to-[#66d9bd]"
                         style={{ width: `${data.progress}%` }}
                       />
                     </div>
@@ -245,7 +245,7 @@ export default function BooksPage() {
             })}
 
             {books.length === 0 && (
-              <div className="col-span-full py-16 text-center border border-slate-850 rounded-2xl bg-[#0F172A]">
+              <div className="col-span-full py-16 text-center border border-slate-850 rounded-2xl bg-[#202020]">
                 No books registered. Click "Add Book" to catalog your reading library.
               </div>
             )}
@@ -273,7 +273,7 @@ export default function BooksPage() {
 
                   <div>
                     <span className="text-[9px] font-mono text-slate-500 uppercase">Notes & Summaries</span>
-                    <p className="bg-[#0B1220] border border-slate-850 p-2.5 rounded-lg text-slate-300 leading-relaxed font-mono whitespace-pre-wrap max-h-[140px] overflow-y-auto scrollbar-thin">
+                    <p className="bg-[#171717] border border-slate-850 p-2.5 rounded-lg text-slate-300 leading-relaxed font-mono whitespace-pre-wrap max-h-[140px] overflow-y-auto scrollbar-thin">
                       {data.notes || 'No notes created.'}
                     </p>
                   </div>
@@ -282,7 +282,7 @@ export default function BooksPage() {
                   {data.highlights ? (
                     <div className="flex flex-col gap-1.5">
                       <span className="text-[9px] font-mono text-slate-500 uppercase">Highlights & Insights</span>
-                      <div className="bg-[#1A2332]/50 border border-[#00B4D8]/20 p-3 rounded-lg text-[#00B4D8] font-mono whitespace-pre-line leading-relaxed">
+                      <div className="bg-[#1A2332]/50 border border-[#66d9bd]/20 p-3 rounded-lg text-[#66d9bd] font-mono whitespace-pre-line leading-relaxed">
                         {data.highlights}
                       </div>
                     </div>
@@ -291,14 +291,14 @@ export default function BooksPage() {
                       onClick={() => handleExtractHighlights(selectedBook.id!)}
                       className="w-full bg-slate-900 border border-slate-850 hover:bg-slate-800 py-2 rounded-lg font-mono text-[10px] text-slate-300 font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-[#00B4D8]" /> Extract Insights with AI
+                      <Sparkles className="w-3.5 h-3.5 text-[#66d9bd]" /> Extract Insights with AI
                     </button>
                   )}
 
                   <div className="flex gap-2 border-t border-slate-850 pt-3.5">
                     <button
                       onClick={() => handleEdit(selectedBook)}
-                      className="flex-1 border border-[#00B4D8]/20 bg-[#00B4D8]/5 hover:bg-[#00B4D8]/10 text-slate-200 py-1.5 rounded-lg font-semibold text-xs transition-colors cursor-pointer"
+                      className="flex-1 border border-[#66d9bd]/20 bg-[#66d9bd]/5 hover:bg-[#66d9bd]/10 text-slate-200 py-1.5 rounded-lg font-semibold text-xs transition-colors cursor-pointer"
                     >
                       Edit Progress
                     </button>
@@ -313,7 +313,7 @@ export default function BooksPage() {
               </Card>
             );
           })() : (
-            <div className="h-[250px] border border-dashed border-slate-800 rounded-2xl bg-[#0F172A] flex items-center justify-center p-6 text-center text-slate-500 text-xs font-mono">
+            <div className="h-[250px] border border-dashed border-slate-800 rounded-2xl bg-[#202020] flex items-center justify-center p-6 text-center text-slate-500 text-xs font-mono">
               Select a book card to review summaries and extract insights.
             </div>
           )}
@@ -324,7 +324,7 @@ export default function BooksPage() {
       {/* ADD/EDIT BOOK DIALOG */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
+          <div className="bg-[#202020] border border-slate-800 rounded-2xl w-full max-w-md p-6 flex flex-col gap-4 shadow-2xl animate-slide-up">
             <div className="flex justify-between items-center border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold font-serif text-slate-200">
                 {editId !== null ? 'Modify Book Entry' : 'Catalog Book in Vault'}
@@ -339,7 +339,7 @@ export default function BooksPage() {
                   type="text"
                   value={bookTitle}
                   onChange={e => setBookTitle(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   placeholder="e.g. Food Colloids"
                   required
                 />
@@ -351,7 +351,7 @@ export default function BooksPage() {
                   type="text"
                   value={bookAuthor}
                   onChange={e => setBookAuthor(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                   placeholder="e.g. Eric Dickinson"
                   required
                 />
@@ -363,7 +363,7 @@ export default function BooksPage() {
                   <select
                     value={bookStatus}
                     onChange={e => setBookStatus(e.target.value as any)}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
                   >
                     <option value="To Read">To Read</option>
                     <option value="Reading">Currently Reading</option>
@@ -375,7 +375,7 @@ export default function BooksPage() {
                   <select
                     value={bookRating}
                     onChange={e => setBookRating(parseInt(e.target.value))}
-                    className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
+                    className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-350 outline-none"
                   >
                     {[5,4,3,2,1].map(r => <option key={r} value={r}>{r} Stars</option>)}
                   </select>
@@ -390,7 +390,7 @@ export default function BooksPage() {
                   max="100"
                   value={bookProgress}
                   onChange={e => setBookProgress(Math.min(100, Math.max(0, parseInt(e.target.value) || 0)))}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 text-xs text-slate-200 focus:border-slate-700 outline-none"
                 />
               </div>
 
@@ -399,7 +399,7 @@ export default function BooksPage() {
                 <textarea
                   value={bookNotesText}
                   onChange={e => setBookNotesText(e.target.value)}
-                  className="bg-[#0B1220] border border-slate-800 rounded-lg p-2 h-24 text-xs text-slate-200 focus:border-slate-700 outline-none resize-none leading-relaxed font-mono"
+                  className="bg-[#171717] border border-slate-800 rounded-lg p-2 h-24 text-xs text-slate-200 focus:border-slate-700 outline-none resize-none leading-relaxed font-mono"
                   placeholder="Summarize key chapters, quotes or paste snippets here..."
                 />
               </div>

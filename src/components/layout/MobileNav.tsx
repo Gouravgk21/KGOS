@@ -11,7 +11,7 @@ import {
 const PRIMARY_TABS = [
   { name: 'Home',     href: '/',                    icon: LayoutDashboard },
   { name: 'Business', href: '/business/crm/leads',  icon: Briefcase },
-  { name: 'KAFS',     href: '/kafs',                icon: FlaskConical },
+  { name: 'KAFS',     href: '/science',             icon: FlaskConical },
   { name: 'Research', href: '/research',            icon: BookOpen },
   { name: 'More',     href: null,                   icon: MoreHorizontal },
 ] as const;
@@ -70,7 +70,7 @@ export default function MobileNav() {
                     onClick={() => setMoreOpen(false)}
                     className={`flex flex-col items-center gap-1.5 p-3 rounded-[10px] transition-all ${
                       isActive
-                        ? 'bg-[rgba(0,180,216,0.15)] text-[#00B4D8]'
+                        ? 'bg-[rgba(0,180,216,0.15)] text-[#66d9bd]'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--border-subtle)]'
                     }`}
                     aria-current={isActive ? 'page' : undefined}
@@ -89,7 +89,7 @@ export default function MobileNav() {
 
       {/* Bottom Tab Bar */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-[80] bg-[rgba(11,18,32,0.97)] backdrop-blur-md border-t border-[var(--border-subtle)] flex items-stretch md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-[80] bg-[rgba(17,17,17,0.96)] backdrop-blur-md border-t border-[var(--border-subtle)] flex items-stretch md:hidden"
         aria-label="Primary navigation"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
@@ -109,7 +109,7 @@ export default function MobileNav() {
                 onClick={() => setMoreOpen(true)}
                 className={`flex-1 flex flex-col items-center justify-center gap-1 py-2.5 px-2 transition-colors ${
                   moreOpen
-                    ? 'text-[#00B4D8]'
+                    ? 'text-[#66d9bd]'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
                 }`}
                 aria-label="More navigation options"
@@ -130,7 +130,7 @@ export default function MobileNav() {
               href={tab.href!}
               className={`flex-1 flex flex-col items-center justify-center gap-1 py-2.5 px-2 transition-colors relative ${
                 isActive
-                  ? 'text-[#00B4D8]'
+                  ? 'text-[#66d9bd]'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
               }`}
               aria-current={isActive ? 'page' : undefined}
@@ -138,7 +138,7 @@ export default function MobileNav() {
             >
               {isActive && (
                 <span
-                  className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-[#00B4D8]"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-[#66d9bd]"
                   aria-hidden="true"
                 />
               )}

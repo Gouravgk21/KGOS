@@ -2,9 +2,9 @@ import { create } from 'zustand';
 import { db, type Product } from '../db/database';
 
 interface ProductStoreState {
-  addProduct: (product: Omit<Product, 'createdAt'>) => Promise<number>;
-  updateProduct: (id: number, updates: Partial<Product>) => Promise<number>;
-  deleteProduct: (id: number) => Promise<void>;
+  addProduct: (product: Omit<Product, 'createdAt'>) => Promise<string>;
+  updateProduct: (id: string, updates: Partial<Product>) => Promise<string>;
+  deleteProduct: (id: string) => Promise<void>;
 }
 
 export const useProductStore = create<ProductStoreState>(() => ({
@@ -12,10 +12,10 @@ export const useProductStore = create<ProductStoreState>(() => ({
     return await db.products.add({
       ...product,
       createdAt: new Date().toISOString()
-    }) as number;
+    }) as string;
   },
   updateProduct: async (id, updates) => {
-    return await db.products.update(id, updates);
+    return await db.products.update(id, updates) as unknown as string;
   },
   deleteProduct: async (id) => {
     return await db.products.delete(id);

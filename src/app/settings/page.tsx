@@ -4,9 +4,9 @@ import React, { useState, useEffect } from 'react';
 import Card from '@/components/ui/Card';
 import { resetAndReseed } from '@/db/seed';
 import { db } from '@/db/database';
-import { useLiveQuery } from 'dexie-react-hooks';
-import { 
-  Settings, Key, Database, RefreshCw, CheckCircle2, Shield, 
+import { useLiveQuery } from '@/db/useLiveQueryMock';
+import {
+  Settings, Key, Database, RefreshCw, CheckCircle2, Shield,
   Cpu, User, FileText, CloudLightning, Save, Trash2, Sliders,
   Zap, Bot, Plus, Trash, Play, AlertCircle, Sparkles, CheckCircle
 } from 'lucide-react';
@@ -102,12 +102,11 @@ interface ExecutionLog {
 
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState<'system' | 'automations'>('system');
-  
+
   // System Config States
-  const [openAiKey, setOpenAiKey] = useState('');
   const [supabaseUrl, setSupabaseUrl] = useState('');
   const [supabaseAnonKey, setSupabaseAnonKey] = useState('');
-  
+
   // UX triggers
   const [reseeding, setReseeding] = useState(false);
   const [reseedDone, setReseedDone] = useState(false);
@@ -137,7 +136,6 @@ export default function SettingsPage() {
   // Load from local storage on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setOpenAiKey(localStorage.getItem('kgos_openai_api_key') || '');
       setSupabaseUrl(localStorage.getItem('kgos_supabase_url') || '');
       setSupabaseAnonKey(localStorage.getItem('kgos_supabase_anon_key') || '');
     }
@@ -171,7 +169,6 @@ export default function SettingsPage() {
   const handleSaveAPI = (e: React.FormEvent) => {
     e.preventDefault();
     if (typeof window !== 'undefined') {
-      localStorage.setItem('kgos_openai_api_key', openAiKey.trim());
       localStorage.setItem('kgos_supabase_url', supabaseUrl.trim());
       localStorage.setItem('kgos_supabase_anon_key', supabaseAnonKey.trim());
       setSaved(true);
@@ -301,7 +298,7 @@ export default function SettingsPage() {
     setEditingRuleId(rule.id);
     setRuleName(rule.name);
     setRuleTrigger(rule.trigger);
-    
+
     try {
       const conds = JSON.parse(rule.conditions);
       if (conds && conds[0]) {
@@ -325,7 +322,7 @@ export default function SettingsPage() {
     } catch (e) {
       console.error(e);
     }
-    
+
     setShowBuilder(true);
   };
 
@@ -380,7 +377,7 @@ export default function SettingsPage() {
         runCount: 0,
         createdAt: new Date().toISOString()
       });
-      
+
       const newLog: ExecutionLog = {
         id: Date.now().toString(),
         timestamp: new Date().toISOString().replace('T', ' ').slice(0, 19),
@@ -400,7 +397,7 @@ export default function SettingsPage() {
       <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2 font-display">
-            <Settings className="w-6 h-6 text-[#00B4D8]" /> SYSTEM CONTROLS
+            <Settings className="w-6 h-6 text-[#66d9bd]" /> SYSTEM CONTROLS
           </h1>
           <p className="text-xs text-zinc-500 mt-1 uppercase font-mono tracking-wider">
             Configure local API variables, database migrations, and workflow automation rules.
@@ -412,7 +409,7 @@ export default function SettingsPage() {
           <button
             onClick={() => setActiveTab('system')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'system' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'
+              activeTab === 'system' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
@@ -421,7 +418,7 @@ export default function SettingsPage() {
           <button
             onClick={() => setActiveTab('automations')}
             className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === 'automations' ? 'bg-[#006D77] text-white' : 'text-zinc-400 hover:text-white'
+              activeTab === 'automations' ? 'bg-[#10a37f] text-white' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
@@ -432,7 +429,7 @@ export default function SettingsPage() {
 
       {activeTab === 'system' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
+
           {/* Left column (2 cols wide) */}
           <div className="lg:col-span-2 space-y-6">
             {/* Profile overview */}
@@ -451,7 +448,7 @@ export default function SettingsPage() {
                     <p className="text-[10px] text-zinc-500 font-mono">Founder & Chief Operating Officer · KAFS</p>
                   </div>
                 </div>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   <div className="p-3 rounded bg-zinc-900/60 border border-zinc-800">
                     <span className="font-semibold text-zinc-300 font-display tracking-wider text-[10px]">ENGINEERING & FOOD SCIENCE</span>
@@ -468,24 +465,32 @@ export default function SettingsPage() {
             {/* API Keys Configuration */}
             <Card header={
               <span className="text-zinc-200 font-semibold flex items-center gap-2 font-display text-sm tracking-wider">
-                <Key className="w-4 h-4 text-amber-400" /> LOCAL API KEYS & SYNC ENDPOINT
+                <Key className="w-4 h-4 text-amber-400" /> INTEGRATIONS & SYNC ENDPOINT
               </span>
             }>
               <form onSubmit={handleSaveAPI} className="space-y-4">
                 <p className="text-[10px] text-zinc-500 leading-normal uppercase font-mono">
-                  All keys are stored locally in sandbox storage for privacy. Local integrations run client-side.
+                  Supabase client settings are stored locally. The Gemini key stays securely on the server.
                 </p>
-                
+
                 <div className="space-y-3">
-                  <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-mono">OpenAI API Key</label>
-                    <input
-                      type="password"
-                      placeholder="sk-proj-..."
-                      value={openAiKey}
-                      onChange={e => setOpenAiKey(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
-                    />
+                  <div className="space-y-1 rounded-lg border border-zinc-800 bg-zinc-950 p-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider font-mono">Gemini AI</p>
+                        <p className="mt-1 text-[10px] text-zinc-500">
+                          Add <code className="text-zinc-300">GEMINI_API_KEY</code> to <code className="text-zinc-300">.env.local</code>, then restart the app.
+                        </p>
+                      </div>
+                      <a
+                        href="https://aistudio.google.com/app/apikey"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shrink-0 rounded-md border border-[#10a37f]/40 px-3 py-1.5 text-[10px] font-semibold text-[#66d9bd] hover:bg-[#10a37f]/10"
+                      >
+                        GET FREE KEY
+                      </a>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -496,7 +501,7 @@ export default function SettingsPage() {
                         placeholder="https://your-project.supabase.co"
                         value={supabaseUrl}
                         onChange={e => setSupabaseUrl(e.target.value)}
-                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                       />
                     </div>
 
@@ -507,7 +512,7 @@ export default function SettingsPage() {
                         placeholder="eyJhbGciOi..."
                         value={supabaseAnonKey}
                         onChange={e => setSupabaseAnonKey(e.target.value)}
-                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                       />
                     </div>
                   </div>
@@ -516,7 +521,7 @@ export default function SettingsPage() {
                 <div className="flex justify-end pt-2">
                   <button
                     type="submit"
-                    className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+                    className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer font-mono"
                   >
                     <Save className="w-3.5 h-3.5" />
                     {saved ? 'SAVED SUCCESSFULLY!' : 'SAVE INTEGRATIONS'}
@@ -631,13 +636,13 @@ export default function SettingsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main workspace */}
           <div className="lg:col-span-2 space-y-6">
-            
+
             {/* Interactive Workflow Builder */}
             {showBuilder ? (
               <Card header={
                 <div className="flex justify-between items-center">
                   <span className="text-zinc-100 font-semibold flex items-center gap-2 font-display text-sm">
-                    <Plus className="w-4 h-4 text-[#00B4D8]" /> 
+                    <Plus className="w-4 h-4 text-[#66d9bd]" />
                     {editingRuleId !== null ? 'EDIT AUTOMATION RULE' : 'CREATE NEW AUTOMATION RULE'}
                   </span>
                   <button onClick={resetBuilder} className="text-xs text-zinc-400 hover:text-white cursor-pointer font-mono">
@@ -654,7 +659,7 @@ export default function SettingsPage() {
                       value={ruleName}
                       onChange={e => setRuleName(e.target.value)}
                       required
-                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                      className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                     />
                   </div>
 
@@ -675,7 +680,7 @@ export default function SettingsPage() {
                           else if (e.target.value === 'Habit Streak Broken') setCondField('streak');
                           else setCondField('value');
                         }}
-                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                       >
                         <option value="Lead Status Changed">Lead Status Changed</option>
                         <option value="Health Log Updated">Health Log Updated</option>
@@ -696,7 +701,7 @@ export default function SettingsPage() {
                         value={condField}
                         onChange={e => setCondField(e.target.value)}
                         placeholder="field name"
-                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                       />
                     </div>
                   </div>
@@ -707,7 +712,7 @@ export default function SettingsPage() {
                       <select
                         value={condOperator}
                         onChange={e => setCondOperator(e.target.value)}
-                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                       >
                         <option value="greaterThan">Greater Than (&gt;)</option>
                         <option value="lessThan">Less Than (&lt;)</option>
@@ -724,7 +729,7 @@ export default function SettingsPage() {
                         onChange={e => setCondValue(e.target.value)}
                         placeholder="Value (e.g. 500000 or 6.0)"
                         required
-                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                       />
                     </div>
                   </div>
@@ -732,14 +737,14 @@ export default function SettingsPage() {
                   {/* Actions */}
                   <div className="border-t border-zinc-850 pt-4 space-y-4">
                     <h4 className="font-semibold text-zinc-300 font-display text-[10px] tracking-wide">THEN EXECUTE ACTIONS</h4>
-                    
+
                     <div className="space-y-3">
                       <div className="space-y-1">
                         <label className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider font-mono">Action Type</label>
                         <select
                           value={actType}
                           onChange={e => setActType(e.target.value)}
-                          className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                          className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                         >
                           <option value="notifyCOO">Dispatch Notification Alert</option>
                           <option value="triggerN8N">Trigger n8n Webhook Endpoint</option>
@@ -757,7 +762,7 @@ export default function SettingsPage() {
                             placeholder="Type alert description here..."
                             rows={3}
                             required
-                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                           />
                         </div>
                       )}
@@ -771,7 +776,7 @@ export default function SettingsPage() {
                             onChange={e => setActWebhook(e.target.value)}
                             placeholder="https://n8n.kgos.local/webhook/..."
                             required
-                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                           />
                         </div>
                       )}
@@ -785,7 +790,7 @@ export default function SettingsPage() {
                             onChange={e => setActTaskTitle(e.target.value)}
                             placeholder="e.g. Review formulation trial failures"
                             required
-                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                           />
                         </div>
                       )}
@@ -799,7 +804,7 @@ export default function SettingsPage() {
                             placeholder="e.g. User logged poor recovery. Advocate for rest."
                             rows={3}
                             required
-                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#00B4D8] transition-colors"
+                            className="w-full bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#66d9bd] transition-colors"
                           />
                         </div>
                       )}
@@ -816,7 +821,7 @@ export default function SettingsPage() {
                     </button>
                     <button
                       type="submit"
-                      className="bg-[#006D77] hover:bg-[#00B4D8] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
+                      className="bg-[#10a37f] hover:bg-[#66d9bd] text-white px-4 py-1.5 rounded text-xs font-semibold font-mono cursor-pointer"
                     >
                       {editingRuleId !== null ? 'UPDATE RULE' : 'ACTIVATE RULE'}
                     </button>
@@ -834,7 +839,7 @@ export default function SettingsPage() {
                 {!showBuilder && (
                   <button
                     onClick={() => setShowBuilder(true)}
-                    className="bg-zinc-950 border border-zinc-850 text-[#00B4D8] hover:text-white px-3 py-1 rounded text-[10px] font-mono flex items-center gap-1 cursor-pointer transition-all hover:bg-zinc-900"
+                    className="bg-zinc-950 border border-zinc-850 text-[#66d9bd] hover:text-white px-3 py-1 rounded text-[10px] font-mono flex items-center gap-1 cursor-pointer transition-all hover:bg-zinc-900"
                   >
                     <Plus className="w-3.5 h-3.5" /> CREATE RULE
                   </button>
@@ -869,7 +874,7 @@ export default function SettingsPage() {
                     return (
                       <div key={rule.id} className="py-4 first:pt-0 last:pb-0 flex items-start gap-4">
                         {/* Status light */}
-                        <div className={`w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 ${rule.isActive ? 'bg-[#00B4D8] animate-pulse' : 'bg-zinc-800'}`} />
+                        <div className={`w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 ${rule.isActive ? 'bg-[#66d9bd] animate-pulse' : 'bg-zinc-800'}`} />
 
                         {/* Details */}
                         <div className="flex-1 space-y-1 text-xs">
@@ -890,8 +895,8 @@ export default function SettingsPage() {
                               <button
                                 onClick={() => handleToggleRule(rule)}
                                 className={`px-2 py-0.5 rounded text-[9px] font-mono cursor-pointer border ${
-                                  rule.isActive 
-                                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
+                                  rule.isActive
+                                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                                     : 'bg-zinc-900 border-zinc-800 text-zinc-500'
                                 }`}
                               >

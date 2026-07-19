@@ -11,7 +11,7 @@ export function calculateHealthScore(logs: HealthLog[] = []): number {
     const hours = log.sleep || log.sleepHours || 7;
     // Derive quality from energy level if not present
     const sleepQuality = (log.sleepQuality || log.energy || 5) * 10;
-    
+
     let sleepDurationScore = 100;
     if (hours < 6) sleepDurationScore = 60;
     else if (hours < 7) sleepDurationScore = 85;
